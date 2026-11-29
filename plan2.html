@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 캐나다·시애틀 여행 2안</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 가족 여행 안내서 2안 — 1안과 같은 형식, 바뀐 점이 먼저 보이게
+   IDEA: 로키 호수 엽서 + 시애틀 스카이라인, 탑승권처럼 정리된 일정
+   PICTURE: 산·호수 장면 오른쪽에 스페이스 니들, 아래에 개념 동선 지도
+   COLOUR and TYPE: 흰 바탕, 빙하 호수 청록 주색, 팀색 파랑/빨강/주황, 시애틀 남색; Noto Sans KR
+   LAYOUT: 세로 한 줄, 고정 탭, 날짜별 카드에 큰 시각 */
+:root{color-scheme:light;--bg:#fff;--ink:#14212b;--mute:#5b6b76;--line:#e5eaee;--soft:#f4f7f8;
+--lake:#0b7a83;--lake2:#e3f3f4;--hw:#1f63c6;--lim:#cf2f3c;--yg:#e06f12;--car:#2f8a4c;--fer:#7b4bb0;--sea:#24406b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;overflow-x:clip;word-break:keep-all}
+.wrap{max-width:560px;margin:0 auto}
+.hero{background:linear-gradient(#cfe9f5,#eaf6fb 55%,#fff)}
+.hero svg{display:block;width:100%;height:auto}
+.htxt{padding:4px 20px 22px}
+.badgeX{display:inline-block;background:var(--sea);color:#fff;font-weight:900;font-size:13px;border-radius:6px;padding:2px 8px;margin-right:6px;vertical-align:2px}
+h1{font-size:32px;line-height:1.15;margin:6px 0 6px;font-weight:900;text-wrap:balance;letter-spacing:-.5px}
+.sub{color:var(--mute);margin:0 0 14px;font-size:15px}
+.dday{display:inline-flex;gap:8px;align-items:baseline;background:var(--lake);color:#fff;border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px}
+.dday b{font-size:20px}
+.other{display:inline-block;margin-left:8px;font-size:14px;font-weight:700;color:var(--lake);text-decoration:none;padding:8px 4px}
+nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;overflow-x:auto;scrollbar-width:none;max-width:560px;margin:0 auto;padding:0 8px}
+nav .in::-webkit-scrollbar{display:none}
+nav a{flex:none;padding:14px 14px;color:var(--mute);text-decoration:none;font-weight:700;font-size:15px;border-bottom:3px solid transparent}
+nav a.on{color:var(--lake);border-color:var(--lake)}
+section{padding:26px 16px 8px}
+h2{font-size:22px;margin:0 0 4px;font-weight:900}
+.lead{color:var(--mute);margin:0 0 16px;font-size:15px}
+.card{border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;background:#fff}
+.diff{list-style:none;margin:0;padding:0}
+.diff li{display:grid;grid-template-columns:1fr 18px 1fr;gap:6px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.diff li:last-child{border:0}
+.diff .a{color:var(--mute);text-decoration:line-through;text-decoration-color:#b8c2c8}
+.diff .b{font-weight:700;color:var(--sea)}
+.diff .ar{color:var(--mute);text-align:center}
+.teams{display:grid;gap:10px}
+.team{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
+.dot{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:15px}
+.team h3{margin:0;font-size:17px}
+.team p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.route{font-weight:700;font-size:13px;margin-top:6px;letter-spacing:.3px}
+.c-hw{background:var(--hw)}.c-lim{background:var(--lim)}.c-yg{background:var(--yg)}
+.t-hw{color:var(--hw)}.t-lim{color:var(--lim)}.t-yg{color:var(--yg)}
+.sum{list-style:none;margin:0;padding:0}
+.sum li{display:grid;grid-template-columns:52px 1fr auto;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.sum li:last-child{border:0}
+.sum a{color:inherit;text-decoration:none}
+.sum .d{font-weight:900;color:var(--lake)}
+.sum .s{font-size:13px;color:var(--mute);white-space:nowrap}
+.tz{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center}
+.tz div{background:var(--soft);border-radius:10px;padding:8px 2px}
+.tz b{display:block;font-size:14px;line-height:1.3}.tz span{font-size:12px;color:var(--mute)}
+.note{background:var(--lake2);border-radius:12px;padding:12px 14px;font-size:14px;color:#164a50;margin-top:10px}
+.warn{background:#fff4e8;color:#7a3e05}
+.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 0 14px;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.days a{flex:none;scroll-snap-align:start;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:8px 12px;text-align:center;min-width:64px}
+.days a small{display:block;font-size:12px;color:var(--mute)}
+.days a b{font-size:17px}
+.days a.new{border-color:var(--sea);background:#eef2f8}
+.day{border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:16px}
+.day.new{border-color:#b9c6da}
+.dh{padding:14px 16px;background:var(--soft);display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.day.new .dh{background:#eef2f8}
+.dh .n{font-size:13px;color:var(--lake);font-weight:700}
+.dh h3{margin:2px 0 0;font-size:19px;line-height:1.3}
+.stay{flex:none;font-size:12px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--mute);white-space:nowrap}
+.tl{list-style:none;margin:0;padding:6px 16px 10px}
+.tl li{display:grid;grid-template-columns:86px 1fr;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.tl li:last-child{border:0}
+.tm{font-weight:900;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tm small{display:block;font-weight:500;color:var(--mute);font-size:12px}
+.ev{font-size:15px}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;border-radius:6px;padding:1px 7px;margin:0 4px 2px 0;vertical-align:1px}
+.t-all{background:var(--lake)}.t-car{background:var(--car)}.t-fer{background:var(--fer)}
+.fl{font-size:12px;font-weight:700;color:var(--mute);margin-left:4px;white-space:nowrap}
+.day .note{margin:0 16px 16px}
+.filt{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.filt button{font:inherit;font-size:14px;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:9px 14px;min-height:40px;cursor:pointer}
+.filt button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pass{border:1px solid var(--line);border-radius:16px;margin-bottom:10px;overflow:hidden;display:grid;grid-template-columns:6px 1fr}
+.pass .bd{padding:12px 14px}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
+.ph b{color:var(--ink);font-size:14px}
+.st{font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px;white-space:nowrap}
+.st.ok{background:#e4f4ea;color:#1d6b38}.st.c{background:#fff1e2;color:#9a4b07}.st.n{background:#eef2f8;color:var(--sea)}
+.leg{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin-top:8px}
+.ap b{display:block;font-size:24px;font-weight:900;letter-spacing:.5px;line-height:1.1}
+.ap span{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.ap.r{text-align:right}
+.mid{text-align:center;font-size:12px;color:var(--mute);white-space:nowrap}
+.mid i{display:block;height:2px;background:var(--line);margin:4px 0;position:relative}
+.mid i::after{content:attr(data-i);position:absolute;right:-4px;top:-10px;font-style:normal;color:var(--lake);font-size:14px}
+.fig{border:1px solid var(--line);border-radius:14px;background:#f2f7f9;overflow:hidden}
+.fig svg{display:block;width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin-top:10px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:14px;height:4px;border-radius:2px;background:var(--c);margin-right:5px;vertical-align:3px}
+.chk{list-style:none;margin:0;padding:0}
+.chk label{display:flex;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line);min-height:48px;cursor:pointer;font-size:15px}
+.chk input{width:22px;height:22px;accent-color:var(--lake);flex:none}
+.chk input:checked+span{color:var(--mute);text-decoration:line-through}
+.chk em{font-style:normal;font-size:11px;font-weight:700;color:#fff;background:var(--sea);border-radius:5px;padding:1px 6px;margin-left:6px;vertical-align:1px}
+.prog{height:8px;background:var(--soft);border-radius:4px;overflow:hidden;margin:4px 0 6px}
+.prog i{display:block;height:100%;background:var(--lake);width:0;transition:width .3s}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.links a{display:block;text-align:center;padding:12px;border:1px solid var(--line);border-radius:12px;color:var(--lake);font-weight:700;text-decoration:none;font-size:14px}
+footer{padding:20px 16px 40px;color:var(--mute);font-size:13px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #7cc6cc;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:360px){h1{font-size:28px}.tl li{grid-template-columns:72px 1fr}.ap b{font-size:20px}}
+.ap em{display:block;font-style:normal;font-size:12px;color:var(--mute);line-height:1.3;margin:2px 0}
+.apt{width:100%;border-collapse:collapse;font-size:15px}.apt td{padding:8px 4px;border-bottom:1px solid var(--line)}.apt tr:last-child td{border:0}.apt td:first-child{width:56px;font-weight:900;letter-spacing:.5px}
+.homel{display:inline-block;font-size:14px;font-weight:700;color:var(--mute);text-decoration:none;padding:8px 4px;margin-left:4px}
+.badge{display:inline-block;background:var(--lake);color:#fff;font-weight:900;font-size:13px;border-radius:6px;padding:2px 8px;margin-right:6px;vertical-align:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<svg viewBox="0 0 400 210" role="img" aria-label="로키산맥, 호수와 시애틀 스페이스 니들 그림">
+<defs>
+<linearGradient id="lk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1aa6ad"/><stop offset="1" stop-color="#0b6f78"/></linearGradient>
+<linearGradient id="mt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d8796"/><stop offset="1" stop-color="#3f5663"/></linearGradient>
+<linearGradient id="mt2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fb3bf"/><stop offset="1" stop-color="#7a909d"/></linearGradient>
+<g id="tree"><path d="M0 0 L-6 16 L-3 16 L-8 28 L8 28 L3 16 L6 16Z" fill="#1f4d3a"/></g>
+</defs>
+<circle cx="70" cy="40" r="15" fill="#fff6d8"/>
+<path d="M-5 140 L50 72 L90 104 L140 42 L195 112 L230 86 L270 126 L300 100 L330 132 L405 132 L405 150 L-5 150Z" fill="url(#mt2)"/>
+<path d="M-5 150 L40 100 L75 124 L128 64 L182 132 L238 96 L280 140 L405 140 L405 160 L-5 160Z" fill="url(#mt)"/>
+<path d="M128 64 L143 80 L134 78 L126 86 L117 76Z M40 100 L51 111 L43 110 L33 108Z" fill="#fff"/>
+<g fill="#24406b">
+<rect x="300" y="118" width="10" height="38"/><rect x="312" y="108" width="12" height="48"/><rect x="326" y="124" width="9" height="32"/><rect x="368" y="116" width="11" height="40"/><rect x="381" y="126" width="10" height="30"/>
+<path d="M350 58 l-3 98 h6z"/><path d="M341 66 h18 l-4 6 h-10z"/><rect x="345" y="72" width="10" height="3"/><path d="M349 50 h2 v8 h-2z"/>
+<path d="M344 156 l6 -60 l6 60z" opacity=".55"/>
+</g>
+<path d="M-5 156 L405 156 L405 210 L-5 210Z" fill="url(#lk)"/>
+<path d="M30 168 h70 M180 176 h90 M300 166 h60 M90 190 h120" stroke="#7fd3d7" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+<path d="M-5 150 Q60 146 120 156 L-5 162Z" fill="#2a5a45"/>
+<use href="#tree" x="12" y="128"/><use href="#tree" x="28" y="122"/><use href="#tree" x="46" y="130"/><use href="#tree" x="64" y="126"/><use href="#tree" x="84" y="132"/>
+<path d="M220 182 h40 l-6 8 h-30z" fill="#fff"/><rect x="230" y="175" width="18" height="7" rx="2" fill="#fff"/><path d="M218 190 h44" stroke="#0b5b62" stroke-width="1.5"/>
+</svg>
+<div class="htxt">
+<div class="sub" style="margin:0;font-weight:700;color:var(--lake)"><span class="badge" style="background:var(--sea)">2안</span>HWANG · LIM · Young</div>
+<h1>2027 캐나다 로키&nbsp;·<br>시애틀&nbsp;·&nbsp;빅토리아</h1>
+<p class="sub">2027년 9월 11일 – 17일 · 현지 6박 7일<br>캘거리/밴프 3박 · 시애틀 2박 · 밴쿠버/빅토리아 1박</p>
+<span class="dday" id="dday">출발까지 <b>–</b>일</span><a class="other" href="plan1.html">1안 보기 →</a><a class="homel" href="index.html">안 선택</a>
+</div>
+</header>
+
+<nav aria-label="섹션"><div class="in">
+<a href="#overview">개요</a><a href="#plan">일정</a><a href="#flights">이동편</a><a href="#map">지도</a><a href="#prep">준비</a>
+</div></nav>
+
+<section id="overview">
+<h2>1안과 달라진 점</h2>
+<p class="lead">로키에서 하루를 줄이고, 하루 일찍 시애틀로 넘어가 시내를 하루 본 뒤 배로 빅토리아를 거쳐 밴쿠버에서 귀국해요.</p>
+<div class="card"><ul class="diff">
+<li><span class="a">밴프 4박</span><span class="ar">→</span><span class="b">밴프 3박</span></li>
+<li><span class="a">9/15 캘거리 → 밴쿠버</span><span class="ar">→</span><span class="b">9/14 캘거리 → 시애틀</span></li>
+<li><span class="a">밴쿠버 2박</span><span class="ar">→</span><span class="b">시애틀 2박 · 밴쿠버 1박</span></li>
+<li><span class="a">밴쿠버 왕복 페리로 빅토리아</span><span class="ar">→</span><span class="b">시애틀 → 빅토리아 → 밴쿠버 편도</span></li>
+<li><span class="a">밴쿠버 시내 반나절</span><span class="ar">→</span><span class="b">9/17 오전 짧게</span></li>
+</ul></div>
+
+<div class="teams">
+<div class="card team"><div class="dot c-hw">H</div><div><h3 class="t-hw">HWANG 팀 · 한국</h3><p>미국(시애틀)에 들어가므로 ESTA가 필요해요</p><div class="route">ICN 인천 → YVR 밴쿠버 → YYC 캘거리 → SEA 시애틀 → 빅토리아(배) → YVR 밴쿠버 → ICN 인천</div></div></div>
+<div class="card team"><div class="dot c-lim">L</div><div><h3 class="t-lim">LIM 팀 (2명) · 뉴왁</h3><p>9/10 캘거리 먼저 도착, 렌터카 준비</p><div class="route">EWR 뉴왁 → YYC 캘거리 → SEA 시애틀 → 빅토리아(배) → YVR 밴쿠버 → EWR 뉴왁</div></div></div>
+<div class="card team"><div class="dot c-yg">Y</div><div><h3 class="t-yg">Young 팀 (1명) · 달라스</h3><p>9/11 밴쿠버에서 HWANG 팀과 합류</p><div class="route">DFW 달라스 → YVR 밴쿠버 → YYC 캘거리 → SEA 시애틀 → 빅토리아(배) → YVR 밴쿠버 → DFW 달라스</div></div></div>
+</div>
+<div class="note">LIM·Young 팀은 9/16 시애틀에서 바로 귀국하는 방법도 있어요. 이 페이지는 세 팀이 함께 밴쿠버까지 가는 기준이에요.</div>
+
+<div class="card" style="margin-top:12px"><ul class="sum" id="sum"></ul></div>
+
+<div class="card"><div style="font-weight:700;margin-bottom:6px">공항 약자</div><table class="apt"><tr><td>ICN</td><td>인천국제공항</td></tr><tr><td>YVR</td><td>밴쿠버 국제공항</td></tr><tr><td>YYC</td><td>캘거리 국제공항</td></tr><tr><td>SEA</td><td>시애틀 타코마 국제공항</td></tr><tr><td>EWR</td><td>뉴왁 리버티 국제공항</td></tr><tr><td>DFW</td><td>달라스 포트워스 국제공항</td></tr></table></div>
+<div class="card">
+<div style="font-weight:700;margin-bottom:8px">9월 시차 <span style="font-weight:400;color:var(--mute);font-size:14px">· 모든 시간은 현지 시각</span></div>
+<div class="tz">
+<div><b>밴쿠버<br>시애틀</b><span>UTC−7</span></div><div><b>캘거리</b><span>UTC−6</span></div><div><b>달라스</b><span>UTC−5</span></div><div><b>뉴왁</b><span>UTC−4</span></div>
+</div>
+<div style="font-size:13px;color:var(--mute);margin-top:6px">인천 UTC+9 · 시애틀과 밴쿠버는 같은 시간대예요.</div>
+</div>
+</section>
+
+<section id="plan">
+<h2>날짜별 일정</h2>
+<p class="lead">모든 관광 시간은 계획안이에요. 남색 날짜가 1안과 달라진 날이에요.</p>
+<div class="days" id="days"></div>
+<div id="dayList"></div>
+</section>
+
+<section id="flights">
+<h2>항공편 · 배편</h2>
+<p class="lead">현지 시각 기준이에요. 대한항공 왕복만 예약 완료이고, 나머지는 후보예요.</p>
+<div class="filt" id="filt" role="group" aria-label="팀 선택">
+<button data-f="all" aria-pressed="true">전체</button><button data-f="hw" aria-pressed="false">HWANG</button><button data-f="lim" aria-pressed="false">LIM</button><button data-f="yg" aria-pressed="false">Young</button>
+</div>
+<div id="flist"></div>
+<div class="note warn">캘거리 → 시애틀은 WestJet과 Alaska 직항이 있어요. 17:50 출발은 2026년 WestJet 예시 시간이고 편명은 아직 몰라요. 빅토리아 클리퍼와 BC 페리 시간도 2027년 9월 시간표가 나오면 다시 확인해야 해요.</div>
+<div class="note">YYC 캘거리 국제공항에는 미국 입국 사전심사(Preclearance)가 있어서, 미국 입국 심사를 캘거리에서 마치고 시애틀에는 국내선처럼 도착해요. 공항에 3시간 전 도착을 권장해요.</div>
+</section>
+
+<section id="map">
+<h2>이동 동선</h2>
+<p class="lead">실제 축척이 아닌 개념도예요.</p>
+<div class="fig"><svg id="mapsvg" viewBox="0 0 400 330" role="img" aria-label="2안 이동 동선 개념도"></svg></div>
+<div class="legend">
+<span style="--c:var(--hw)">항공 (세 팀 함께)</span><span style="--c:var(--car)">렌터카</span><span style="--c:var(--fer)">배</span>
+</div>
+</section>
+
+<section id="prep">
+<h2>사전 예약 및 준비</h2>
+<p class="lead" id="progTxt">체크한 항목은 이 휴대폰에 기억돼요.</p>
+<div class="prog"><i id="progBar"></i></div>
+<ul class="chk" id="chk"></ul>
+<div style="font-weight:700;margin:20px 0 8px">검색 및 예약</div>
+<div class="links">
+<a href="https://www.koreanair.com">대한항공</a><a href="https://www.westjet.com">WestJet</a><a href="https://www.alaskaair.com">Alaska</a><a href="https://www.aa.com">American</a><a href="https://www.clippervacations.com">빅토리아 클리퍼</a><a href="https://www.bcferries.com">BC 페리</a><a href="https://esta.cbp.dhs.gov">ESTA (미국 공식)</a><a href="https://www.aircanada.com">Air Canada</a>
+</div>
+</section>
+
+<footer>HWANG · LIM · Young | CANADA 2027 · 2안<br>항공편, 배편과 관광 시간은 계획안이에요. 예약 전에 꼭 다시 확인하세요.</footer>
+</div>
+
+<script>
+{
+const AP={ICN:'인천국제공항',YVR:'밴쿠버 국제공항',YYC:'캘거리 국제공항',SEA:'시애틀 타코마 국제공항',EWR:'뉴왁 리버티 국제공항',DFW:'달라스 포트워스 국제공항'};
+const T={hw:['HWANG','c-hw'],lim:['LIM','c-lim'],yg:['Young','c-yg'],all:['전원','t-all'],car:['렌터카','t-car'],fer:['배','t-fer']};
+const tag=k=>`<span class="tag ${T[k][1]}">${T[k][0]}</span>`;
+const days=[
+{d:'9/11',w:'토',t:'인천 → 밴쿠버 → 캘거리 → 밴프',sub:'세 팀 합류의 날 (1안과 같음)',stay:'밴프',items:[
+['08:21','',['yg'],'DFW 달라스 포트워스 국제공항 출발','AA1415'],
+['10:45','',['yg'],'YVR 밴쿠버 국제공항 도착, 입국 및 수하물 수령'],
+['12:35','ICN 18:45 출발',['hw'],'YVR 밴쿠버 국제공항 도착','KE71'],
+['12:35','~15:40',['hw','yg'],'HWANG 입국·수하물 수령 후 Young과 국내선 체크인'],
+['15:40','→ 18:10',['hw','yg'],'YVR → YYC 캘거리 국제공항 함께 이동','WS120'],
+['18:30','~19:00',['lim'],'YYC 캘거리 국제공항에서 LIM 팀과 합류'],
+['19:00','~21:00',['car'],'렌터카로 밴프 이동, 호텔 체크인']],
+note:'HWANG 환승 여유는 3시간 5분이에요. 지연에 대비해 17:40 WS124도 후보로 고려해요.'},
+{d:'9/12',w:'일',t:'레이크 루이스 · 모레인 레이크',sub:'빙하와 에메랄드빛 호수',stay:'밴프',items:[
+['08:00','',['car'],'밴프 출발'],['09:00','~11:30',[],'레이크 루이스 산책'],['11:30','',[],'점심'],['13:00','~15:30',[],'모레인 레이크'],['16:00','~17:30',['car'],'밴프 복귀'],['18:00','',[],'밴프 다운타운 산책 · 저녁']],
+note:'모레인 레이크는 셔틀을 미리 예약해야 해요. 시차 적응을 위해 1안의 여유일(9/12)을 빼고 핵심 호수부터 봐요.'},
+{d:'9/13',w:'월',t:'컬럼비아 아이스필드',sub:'아이스필드 파크웨이 드라이브',stay:'밴프',items:[
+['07:30','',['car'],'밴프 출발'],['09:00','',[],'보우 레이크'],['10:00','',[],'페이토 레이크'],['12:00','~15:00',[],'컬럼비아 아이스필드 · 점심 및 빙하 관광'],['15:00','~18:30',['car'],'밴프 복귀']],
+note:'애서배스카 빙하 투어는 미리 예약해요.'},
+{n:1,d:'9/14',w:'화',t:'밴프 오전 → 시애틀',sub:'곤돌라 보고 미국으로',stay:'시애틀',items:[
+['08:00','',[],'체크아웃, 짐 싣기'],['08:30','~10:30',[],'밴프 곤돌라 · 설퍼산 전망대'],['10:45','~11:45',[],'보우 폭포 · 밴프 스프링스 호텔'],['12:00','',[],'다운타운 점심'],['13:15','~14:45',['car'],'YYC 캘거리 국제공항으로 이동 (약 1시간 30분), 렌터카 반납'],['14:50','',['all'],'체크인 · 미국 입국 사전심사'],['17:50','→ 18:45',['all'],'YYC → SEA 시애틀 타코마 국제공항 (후보)','WestJet'],['20:00','',[],'시애틀 시내 호텔 체크인']],
+note:'SEA 시애틀 타코마 국제공항에서 시내까지는 경전철(Link)이나 택시로 갈 수 있어요. 짐이 많으면 대형 택시를 권해요.'},
+{n:1,d:'9/15',w:'수',t:'시애틀 하루 관광',sub:'시내 핵심 코스',stay:'시애틀',items:[
+['09:00','~10:30',[],'파이크 플레이스 마켓 · 스타벅스 1호점'],['10:30','~12:00',[],'워터프런트 · 시애틀 그레이트 휠'],['12:00','',[],'점심 (해산물 차우더 등)'],['14:00','~17:00',[],'스페이스 니들 · 치훌리 가든 앤 글래스'],['17:30','',[],'케리 파크 전망대에서 스카이라인'],['18:30','',[],'저녁']],
+note:'다음 날 아침 배가 일찍 출발하니 짐은 미리 정리해 두세요.'},
+{n:1,d:'9/16',w:'목',t:'시애틀 → 빅토리아 → 밴쿠버',sub:'배 타고 국경 넘기',stay:'밴쿠버',items:[
+['06:45','',[],'체크아웃, 클리퍼 터미널(Pier 69) 도착 · 1시간 전'],['08:00','→ 10:45',['fer'],'시애틀 → 빅토리아 이너 하버 (약 2시간 45분)','빅토리아 클리퍼'],['10:45','',[],'캐나다 입국 심사'],['11:00','~12:30',[],'이너 하버, 주의사당, 엠프레스 호텔 · 점심'],['13:00','~16:00',[],'부차트 가든 (셔틀 또는 택시)'],['16:15','',[],'스와츠 베이 터미널로 이동 (약 20분)'],['17:00','→ 18:35',['fer'],'스와츠 베이 → 츠와센 (후보)','BC 페리'],['19:30','',[],'밴쿠버 시내 호텔 체크인']],
+note:'부차트 가든은 스와츠 베이 페리 터미널과 가까워서 동선이 좋아요. 클리퍼는 위탁 짐에 요금이 붙으니 짐을 미리 확인하세요.'},
+{d:'9/17',w:'금',t:'밴쿠버 오전 → 각 팀 귀국',sub:'밴쿠버 → 인천 / 뉴왁 / 달라스',stay:'귀국',items:[
+['08:00','',[],'아침 식사, 체크아웃'],['08:30','~10:15',['hw','lim'],'스탠리 파크 · 개스타운 짧게'],['08:45','',['yg'],'Young 먼저 YVR 밴쿠버 국제공항 도착 (미국 입국 사전심사)'],['11:00','',['hw','lim'],'YVR 밴쿠버 국제공항 도착'],['11:45','',['yg'],'DFW 달라스행 출발 (후보)','AA1415'],['14:20','',['hw'],'ICN 인천행 출발 (예정)','KE72'],['15:25','',['lim'],'EWR 뉴왁행 출발 (후보)','AC546'],['17:50','9/18',['hw'],'ICN 인천국제공항 도착']]}
+];
+document.getElementById('sum').innerHTML=days.map((x,i)=>`<li><a class="d" href="#day${i}">${x.d}</a><a href="#day${i}">${x.t}</a><span class="s">${x.stay}</span></li>`).join('');
+document.getElementById('days').innerHTML=days.map((x,i)=>`<a href="#day${i}" class="${x.n?'new':''}"><small>${x.w}요일</small><b>${x.d}</b></a>`).join('');
+document.getElementById('dayList').innerHTML=days.map((x,i)=>`<article class="day ${x.n?'new':''}" id="day${i}">
+<div class="dh"><div><div class="n">${x.d} (${x.w}) · DAY ${i+1}${x.n?' · 2안 변경':''}</div><h3>${x.t}</h3><div style="font-size:13px;color:var(--mute)">${x.sub}</div></div><span class="stay">숙박 · ${x.stay}</span></div>
+<ol class="tl">${x.items.map(it=>`<li><div class="tm">${it[0]}${it[1]?`<small>${it[1]}</small>`:''}</div><div class="ev">${it[2].map(tag).join('')}${it[3]}${it[4]?`<span class="fl">${it[4]}</span>`:''}</div></li>`).join('')}</ol>
+${x.note?`<div class="note">${x.note}</div>`:''}</article>`).join('');
+
+const fl=[
+{d:'9/10',who:['lim'],no:'AC585',a:['EWR','14:50'],b:['YYC','17:56'],dur:'5시간 06분',s:'c'},
+{d:'9/11',who:['hw'],no:'KE71',a:['ICN','18:45'],b:['YVR','12:35'],dur:'9시간 50분',s:'ok'},
+{d:'9/11',who:['yg'],no:'AA1415',a:['DFW','08:21'],b:['YVR','10:45'],dur:'4시간 24분',s:'c'},
+{d:'9/11',who:['hw','yg'],no:'WS120',a:['YVR','15:40'],b:['YYC','18:10'],dur:'1시간 30분',s:'c'},
+{d:'9/14',who:['hw','lim','yg'],no:'WestJet (편명 미정)',a:['YYC','17:50'],b:['SEA','18:45'],dur:'1시간 55분',s:'n'},
+{d:'9/16',who:['hw','lim','yg'],no:'빅토리아 클리퍼',a:['시애틀','08:00'],b:['빅토리아','10:45'],dur:'약 2시간 45분',s:'n',ship:1},
+{d:'9/16',who:['hw','lim','yg'],no:'BC 페리',a:['스와츠베이','17:00'],b:['츠와센','18:35'],dur:'1시간 35분',s:'n',ship:1},
+{d:'9/17',who:['yg'],no:'AA1415',a:['YVR','11:45'],b:['DFW','17:57'],dur:'4시간 12분',s:'c'},
+{d:'9/17',who:['hw'],no:'KE72',a:['YVR','14:20'],b:['ICN','17:50 +1일'],dur:'11시간 30분',s:'ok'},
+{d:'9/17',who:['lim'],no:'AC546',a:['YVR','15:25'],b:['EWR','23:46'],dur:'5시간 21분',s:'c'}];
+const col={hw:'var(--hw)',lim:'var(--lim)',yg:'var(--yg)'};
+const stTxt={ok:'예약 완료',c:'후보',n:'2안 신규 · 후보'};
+const flist=document.getElementById('flist');
+const drawF=f=>{flist.innerHTML=fl.filter(x=>f==='all'||x.who.includes(f)).map(x=>{
+const bar=x.who.length===3?(x.ship?'var(--fer)':'var(--lake)'):x.who.length===2?`linear-gradient(${col[x.who[0]]} 50%,${col[x.who[1]]} 50%)`:col[x.who[0]];
+const names=x.who.length===3?'전원':x.who.map(w=>T[w][0]).join(' + ');
+const big=x.ship?'style="font-size:18px"':'';
+return `<div class="pass"><div style="background:${bar}"></div><div class="bd">
+<div class="ph"><span><b>${x.d}</b> · ${names} · <b>${x.no}</b></span><span class="st ${x.s}">${stTxt[x.s]}</span></div>
+<div class="leg"><div class="ap"><b ${big}>${x.a[0]}</b><em>${AP[x.a[0]]||''}</em><span>${x.a[1]}</span></div><div class="mid">${x.dur}<i data-i="${x.ship?'⛴':'✈'}"></i></div><div class="ap r"><b ${big}>${x.b[0]}</b><em>${AP[x.b[0]]||''}</em><span>${x.b[1]}</span></div></div>
+</div></div>`}).join('')};
+drawF('all');
+const filt=document.getElementById('filt');
+filt.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+filt.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawF(b.dataset.f)});
+
+/* 개념 지도: 위경도를 단순 투영 */
+const P={yvr:[49.19,-123.18,'밴쿠버 YVR','l'],yyc:[51.13,-114.01,'캘거리 YYC','b'],banff:[51.18,-115.57,'밴프','t'],ll:[51.42,-116.18,'레이크 루이스','l'],ice:[52.22,-117.23,'컬럼비아 아이스필드','r'],sea:[47.45,-122.31,'시애틀 SEA','r'],vic:[48.43,-123.37,'빅토리아','l'],swz:[48.69,-123.41,'',''],tsa:[49.0,-123.13,'','']};
+const X=lo=>50+(lo+124.6)*0.54*50,Y=la=>18+(52.6-la)*50;
+const pt=k=>[X(P[k][1]),Y(P[k][0])];
+const line=(a,b,c,dash,curve)=>{const[x1,y1]=pt(a),[x2,y2]=pt(b);const mx=(x1+x2)/2,my=(y1+y2)/2-(curve||0);return `<path d="M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" ${dash?'stroke-dasharray="6 5"':''}/>`};
+let s=`<rect x="0" y="0" width="400" height="330" fill="#f2f7f9"/>
+<path d="M0 ${Y(49)} H400" stroke="#b8c6cf" stroke-dasharray="3 4"/><text x="392" y="${Y(49)-5}" text-anchor="end" font-size="11" fill="#7b8a94">캐나다</text><text x="392" y="${Y(49)+14}" text-anchor="end" font-size="11" fill="#7b8a94">미국</text>`;
+s+=line('yvr','yyc','#1f63c6',0,40)+line('yyc','banff','#2f8a4c',0,6)+line('banff','ll','#2f8a4c')+line('ll','ice','#2f8a4c')+line('yyc','sea','#1f63c6',1,-30)+line('sea','vic','#7b4bb0',1,-14)+line('swz','tsa','#7b4bb0',1,-8)+line('yvr','tsa','#7b8a94',0,0);
+const lab={'1':['yvr','9/11'],'2':['sea','9/14'],'3':['vic','9/16']};
+for(const k in P){if(!P[k][2])continue;const[x,y]=pt(k),[,, n,pos]=P[k];
+const tx=pos==='l'?x-10:pos==='r'?x+10:x,ty=pos==='t'?y-9:pos==='b'?y+18:y+4,an=pos==='l'?'end':pos==='r'?'start':'middle';
+s+=`<circle cx="${x}" cy="${y}" r="5" fill="#fff" stroke="#14212b" stroke-width="2"/><text x="${tx}" y="${ty}" text-anchor="${an}" font-size="12" font-weight="700" fill="#14212b" paint-order="stroke" stroke="#f2f7f9" stroke-width="4">${n}</text>`}
+const steps=[['yvr',-26,-16,'① 9/11'],['yyc',-8,34,'② 9/14'],['sea',10,20,'③ 9/16 배'],['vic',-8,18,'④ 페리']];
+s+=steps.map(([k,dx,dy,t])=>{const[x,y]=pt(k);return `<text x="${x+dx}" y="${y+dy}" font-size="11" fill="#5b6b76" text-anchor="${dx<0?'end':'start'}">${t}</text>`}).join('');
+document.getElementById('mapsvg').innerHTML=s;
+
+const prep=[['항공권 (국제선·국내선, 캘거리 → 시애틀)',1],['여권 및 캐나다 입국 자격 (eTA 해당 여부)',0],['HWANG 팀 미국 ESTA 신청',1],['렌터카 (9/14 캘거리 공항 반납)',1],['숙소: 밴프 3박 (9/11–14)',1],['숙소: 시애틀 2박 (9/14–16)',1],['숙소: 밴쿠버 1박 (9/16–17)',1],['국립공원 패스',0],['밴프 곤돌라',0],['모레인 레이크 셔틀',0],['컬럼비아 아이스필드 빙하 투어',0],['스페이스 니들 · 치훌리 가든 입장권',1],['빅토리아 클리퍼 (시애틀 → 빅토리아)',1],['BC 페리 (스와츠 베이 → 츠와센)',1],['부차트 가든',0],['여행자 보험',0]];
+let done={};try{done=JSON.parse(localStorage.getItem('ca27prepB')||'{}')}catch(e){}
+const chk=document.getElementById('chk');
+chk.innerHTML=prep.map((p,i)=>`<li><label><input type="checkbox" id="p${i}" ${done[i]?'checked':''}><span>${p[0]}${p[1]?'<em>2안</em>':''}</span></label></li>`).join('');
+const prog=()=>{const n=prep.filter((_,i)=>done[i]).length;document.getElementById('progBar').style.width=(n/prep.length*100)+'%';
+document.getElementById('progTxt').textContent=`${prep.length}개 중 ${n}개 완료 · 체크는 이 휴대폰에 기억돼요.`};
+chk.addEventListener('change',e=>{const i=e.target.id.slice(1);done[i]=e.target.checked;try{localStorage.setItem('ca27prepB',JSON.stringify(done))}catch(_){}prog()});
+prog();
+
+const dd=Math.ceil((new Date(2027,8,11)-new Date(new Date().toDateString()))/864e5);
+document.getElementById('dday').innerHTML=dd>0?`출발까지 <b>D-${dd}</b>`:dd===0?'<b>오늘 출발!</b>':'<b>즐거운 여행 되세요</b>';
+
+const links=[...document.querySelectorAll('nav a')];
+const spy=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+en.target.id))})},{rootMargin:'-40% 0px -55% 0px'});
+links.forEach(a=>spy.observe(document.querySelector(a.getAttribute('href'))));
+}
+</script>
+</body>
+</html>
