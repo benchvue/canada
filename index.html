@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>2027 캐나다 서부 · 시애틀 여행</title>
+<title>2027 캐나다 로키 · 밴쿠버 · 빅토리아 (1안 · 섞기)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -162,12 +162,43 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #7cc6
 .mleg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute);padding:8px 4px 0}
 .mleg span::before{content:"";display:inline-block;width:16px;height:3px;border-radius:2px;background:var(--c);margin-right:5px;vertical-align:3px}
 .mleg .dash::before{background:repeating-linear-gradient(90deg,var(--c) 0 5px,transparent 5px 8px)}
+
+.badge.re{background:#c26a00!important}
+.t-a{background:#5b4bd1}.t-b{background:#2f8a4c}.t-bus{background:#5b4bd1}
+.scen{display:flex;gap:6px;margin:4px 0 12px;background:var(--soft);border-radius:14px;padding:5px}
+.scen button{flex:1;border:0;background:transparent;border-radius:10px;padding:9px 4px;font:700 14px inherit;font-family:inherit;color:var(--mute)}
+.scen button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+body.sA .tl li[data-sc="B"],body.sB .tl li[data-sc="A"]{display:none}
+body.sA .onlyB,body.sB .onlyA{display:none}
+.cmp{width:100%;border-collapse:collapse;font-size:13.5px}
+.cmp th,.cmp td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+.cmp th{font-size:12.5px;color:var(--mute);background:var(--soft)}
+.cmp td:first-child{font-weight:700;width:24%}
+.cmp.rt td:first-child{width:46px;white-space:nowrap}.cmp.rt td:nth-child(3){width:30%;font-size:12.5px;color:#4a5a65}.cmp .ha{color:#5b4bd1}.cmp .hb{color:#2f8a4c}
+.pc2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.pc2>div{border-radius:12px;padding:10px 12px;font-size:13.5px}
+.pc2 .a{background:#efedfc}.pc2 .b{background:#eaf6ee}
+.pc2 b{display:block;margin-bottom:4px}
+.pc2 ul{margin:0;padding-left:16px}
+.rule{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
+.rule h3{margin:0 0 4px;font-size:16px;display:flex;align-items:center;gap:8px}
+.rule .pill{font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 9px;color:#fff}
+.pill.ok{background:#1d6b38}.pill.lim{background:#c26a00}.pill.no{background:#b3261e}
+.rule p{margin:4px 0;font-size:14px;color:#33414b}
+.meal{width:100%;border-collapse:collapse;font-size:13.5px}
+.meal td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.meal td:first-child{white-space:nowrap;font-weight:800;color:var(--lake);width:52px}
+.meal .vg{display:inline-block;font-size:11px;font-weight:800;border-radius:5px;padding:0 6px;margin-right:4px;color:#fff;background:#5f8f2f}
+.meal .sf{display:inline-block;font-size:11px;font-weight:800;border-radius:5px;padding:0 6px;margin-right:4px;color:#fff;background:#24406b}
+.glink{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:12px;text-decoration:none;color:var(--ink);background:linear-gradient(135deg,#f0f8f3,#eef5fb)}
+.glink b{display:block;font-size:16px}.glink span{font-size:13px;color:var(--mute)}
+.glink i{font-style:normal;font-size:26px}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header class="hero">
-<div class="mapwrap"><svg class="rmap" viewBox="0 0 400 377.0" role="img" aria-label="여행 경로 지도: 밴쿠버, 캘거리, 밴프, 레이크 루이스, 아이스필드, 시애틀, 빅토리아">
+<div class="mapwrap"><svg class="rmap" viewBox="0 0 400 377.0" role="img" aria-label="여행 경로 지도: 밴쿠버, 캘거리, 캔모어·밴프, 레이크 루이스, 아이스필드, 빅토리아">
 <defs><marker id="ar-1f63c6" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1f63c6"/></marker><marker id="ar-2f8a4c" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f8a4c"/></marker><marker id="ar-8a3fb5" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#8a3fb5"/></marker><linearGradient id="sea" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fd0f0"/><stop offset="1" stop-color="#c4e4f7"/></linearGradient>
 <pattern id="tx" width="14" height="12" patternUnits="userSpaceOnUse"><path d="M0 6 L7 0 L14 6 M7 12 L7 6" stroke="#d9d0b2" stroke-width=".6" fill="none"/></pattern>
 <filter id="sh"><feDropShadow dx="0" dy="1" stdDeviation="1" flood-opacity=".25"/></filter></defs>
@@ -181,55 +212,283 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #7cc6
 <text x="369.1" y="227.0" class="cn" text-anchor="end">CANADA</text><text x="369.1" y="257.0" class="cn" text-anchor="end">USA</text>
 <text x="170.8" y="182.0" class="pv">브리티시컬럼비아</text><text x="351.4" y="29.0" class="pv" text-anchor="middle">앨버타</text>
 <text x="34.6" y="350.0" class="oc">태평양</text>
-<g filter="url(#sh)"><path d="M123.1 224.5 Q235.9 137.5 375.7 115.9" fill="none" stroke="#1f63c6" stroke-width="2.6" stroke-linecap="round"  marker-end="url(#ar-1f63c6)"/><path d="M377.0 116.8 Q363.0 120.7 350.5 115.5" fill="none" stroke="#2f8a4c" stroke-width="2.6" stroke-linecap="round"  marker-end="url(#ar-2f8a4c)"/><path d="M330.6 109.3 Q327.7 108.7 326.8 106.9" fill="none" stroke="#2f8a4c" stroke-width="2.6" stroke-linecap="round"  marker-end="url(#ar-2f8a4c)"/><path d="M314.5 90.7 Q298.5 78.2 293.9 59.5" fill="none" stroke="#2f8a4c" stroke-width="2.6" stroke-linecap="round"  marker-end="url(#ar-2f8a4c)"/><path d="M377.8 118.9 Q237.1 194.9 147.4 325.9" fill="none" stroke="#1f63c6" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="6 4" marker-end="url(#ar-1f63c6)"/><path d="M132.4 330.3 Q106.0 316.0 108.5 287.2" fill="none" stroke="#8a3fb5" stroke-width="2.6" stroke-linecap="round"  marker-end="url(#ar-8a3fb5)"/><path d="M103.4 251.9 Q98.1 242.5 106.2 236.9" fill="none" stroke="#8a3fb5" stroke-width="2.6" stroke-linecap="round"  marker-end="url(#ar-8a3fb5)"/></g>
-<g filter="url(#sh)"><g class="st"><circle cx="115.2" cy="230.6" r="10" fill="#e0457b" stroke="#fff" stroke-width="2.5"/><text x="115.2" y="234.6" text-anchor="middle" class="n">1</text></g><text x="101.2" y="231.6" text-anchor="end" class="lb">밴쿠버 YVR</text><text x="101.2" y="244.6" text-anchor="end" class="sb">9/11 합류 · 9/16</text><g class="st"><circle cx="386.6" cy="114.2" r="10" fill="#1f63c6" stroke="#fff" stroke-width="2.5"/><text x="386.6" y="118.2" text-anchor="middle" class="n">2</text></g><text x="395.6" y="84.2" text-anchor="end" class="lb">캘거리 YYC</text><text x="395.6" y="97.2" text-anchor="end" class="sb">9/11 · 9/14</text><g class="st"><circle cx="340.4" cy="111.2" r="10" fill="#2f8a4c" stroke="#fff" stroke-width="2.5"/><text x="340.4" y="115.2" text-anchor="middle" class="n">3</text></g><text x="336.4" y="136.2" text-anchor="middle" class="lb">밴프</text><text x="336.4" y="149.2" text-anchor="middle" class="sb">9/11–14 숙박</text><g class="st"><circle cx="322.4" cy="96.8" r="10" fill="#16a3a0" stroke="#fff" stroke-width="2.5"/><text x="322.4" y="100.8" text-anchor="middle" class="n">4</text></g><text x="308.4" y="92.8" text-anchor="end" class="lb">레이크 루이스</text><text x="308.4" y="105.8" text-anchor="end" class="sb">9/12</text><g class="st"><circle cx="291.3" cy="48.8" r="10" fill="#5aa0d0" stroke="#fff" stroke-width="2.5"/><text x="291.3" y="52.8" text-anchor="middle" class="n">5</text></g><text x="305.3" y="49.8" text-anchor="start" class="lb">아이스필드</text><text x="305.3" y="62.8" text-anchor="start" class="sb">9/13</text><g class="st"><circle cx="141.2" cy="335.0" r="10" fill="#24406b" stroke="#fff" stroke-width="2.5"/><text x="141.2" y="339.0" text-anchor="middle" class="n">6</text></g><text x="155.2" y="336.0" text-anchor="start" class="lb">시애틀 SEA</text><text x="155.2" y="349.0" text-anchor="start" class="sb">9/14–16</text><g class="st"><circle cx="109.5" cy="276.2" r="10" fill="#8a3fb5" stroke="#fff" stroke-width="2.5"/><text x="109.5" y="280.2" text-anchor="middle" class="n">7</text></g><text x="95.5" y="277.2" text-anchor="end" class="lb">빅토리아</text><text x="95.5" y="290.2" text-anchor="end" class="sb">9/16</text></g>
-</svg><div class="mleg"><span style="--c:#1f63c6">비행기</span><span style="--c:#2f8a4c">렌터카</span><span style="--c:#8a3fb5">배</span><span class="dash" style="--c:#1f63c6">캘거리 → 시애틀</span></div></div>
+<g filter="url(#sh)"><path d="M123.1 224.5 Q235.9 137.5 375.7 115.9" fill="none" stroke="#1f63c6" stroke-width="2.6" stroke-linecap="round"  marker-end="url(#ar-1f63c6)"/><path d="M378.1 119.5 Q259.6 192.6 125.8 227.8" fill="none" stroke="#1f63c6" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="6 4" marker-end="url(#ar-1f63c6)"/><path d="M377.0 116.8 Q363.0 120.7 350.5 115.5" fill="none" stroke="#2f8a4c" stroke-width="2.6" stroke-linecap="round"  marker-end="url(#ar-2f8a4c)"/><path d="M330.6 109.3 Q327.7 108.7 326.8 106.9" fill="none" stroke="#2f8a4c" stroke-width="2.6" stroke-linecap="round"  marker-end="url(#ar-2f8a4c)"/><path d="M314.5 90.7 Q298.5 78.2 293.9 59.5" fill="none" stroke="#2f8a4c" stroke-width="2.6" stroke-linecap="round"  marker-end="url(#ar-2f8a4c)"/><path d="M121.7 250.6 Q128.7 262.4 118.4 269.8" fill="none" stroke="#8a3fb5" stroke-width="2.6" stroke-linecap="round"  marker-end="url(#ar-8a3fb5)"/><path d="M104.4 267.6 Q97.4 255.8 107.7 248.4" fill="none" stroke="#8a3fb5" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="6 4" marker-end="url(#ar-8a3fb5)"/></g>
+<g filter="url(#sh)"><g class="st"><circle cx="115.2" cy="230.6" r="10" fill="#e0457b" stroke="#fff" stroke-width="2.5"/><text x="115.2" y="234.6" text-anchor="middle" class="n">1</text></g><text x="101.2" y="231.6" text-anchor="end" class="lb">밴쿠버 YVR</text><text x="101.2" y="244.6" text-anchor="end" class="sb">9/11 합류 · 9/15–17</text><g class="st"><circle cx="386.6" cy="114.2" r="10" fill="#1f63c6" stroke="#fff" stroke-width="2.5"/><text x="386.6" y="118.2" text-anchor="middle" class="n">2</text></g><text x="395.6" y="84.2" text-anchor="end" class="lb">캘거리 YYC</text><text x="395.6" y="97.2" text-anchor="end" class="sb">9/11 · 9/15</text><g class="st"><circle cx="340.4" cy="111.2" r="10" fill="#2f8a4c" stroke="#fff" stroke-width="2.5"/><text x="340.4" y="115.2" text-anchor="middle" class="n">3</text></g><text x="336.4" y="136.2" text-anchor="middle" class="lb">캔모어·밴프</text><text x="336.4" y="149.2" text-anchor="middle" class="sb">9/11–15 숙박</text><g class="st"><circle cx="322.4" cy="96.8" r="10" fill="#16a3a0" stroke="#fff" stroke-width="2.5"/><text x="322.4" y="100.8" text-anchor="middle" class="n">4</text></g><text x="308.4" y="92.8" text-anchor="end" class="lb">레이크 루이스·모레인</text><text x="308.4" y="105.8" text-anchor="end" class="sb">9/13</text><g class="st"><circle cx="291.3" cy="48.8" r="10" fill="#5aa0d0" stroke="#fff" stroke-width="2.5"/><text x="291.3" y="52.8" text-anchor="middle" class="n">5</text></g><text x="305.3" y="49.8" text-anchor="start" class="lb">아이스필드</text><text x="305.3" y="62.8" text-anchor="start" class="sb">9/14</text><g class="st"><circle cx="109.5" cy="276.2" r="10" fill="#8a3fb5" stroke="#fff" stroke-width="2.5"/><text x="109.5" y="280.2" text-anchor="middle" class="n">6</text></g><text x="95.5" y="277.2" text-anchor="end" class="lb">빅토리아</text><text x="95.5" y="290.2" text-anchor="end" class="sb">9/16 당일</text></g>
+</svg><div class="mleg"><span style="--c:#1f63c6">비행기</span><span style="--c:#2f8a4c">렌터카</span><span style="--c:#8a3fb5">배 · 버스</span><span class="dash" style="--c:#1f63c6">캘거리 → 밴쿠버</span></div></div>
 <div class="htxt">
-<div class="sub" style="margin:0;font-weight:700;color:var(--lake)"><span class="badge">확정</span>Hwang · Lim · Young</div>
-<h1>2027 캐나다 로키&nbsp;·<br>시애틀&nbsp;·&nbsp;빅토리아</h1>
-<p class="sub">2027년 9월 11일 – 17일 · 현지 6박 7일<br>캘거리/밴프 3박 · 시애틀 2박 · 밴쿠버/빅토리아 1박</p>
+<div class="sub" style="margin:0;font-weight:700;color:#c26a00"><span class="badge re">1안 재제안</span>Hwang · Lim · Young</div>
+<h1>2027 캐나다 로키&nbsp;·<br>밴쿠버&nbsp;·&nbsp;빅토리아</h1>
+<p class="sub">2027년 9월 11일 – 17일 · 현지 6박 7일<br>캔모어(밴프) 4박 · 밴쿠버 2박 · 빅토리아 당일</p>
 <span class="dday" id="dday">출발까지 <b>–</b>일</span>
 </div>
 </header>
 
 <nav aria-label="섹션"><div class="in">
-<a href="#overview">개요</a><a href="#plan">일정</a><a href="#flights">이동편</a><a href="#prep">준비</a>
+<a href="#overview">개요</a><a href="#maps">지도</a><a href="#scen">교통</a><a href="#plan">일정</a><a href="#stay">에어비앤비</a><a href="#food">식사</a><a href="#flights">이동편</a><a href="#prep">준비</a>
 </div></nav>
 
 <section id="overview">
-<div class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1d6b38"/><path d="M6.5 12.5l3.5 3.5 7.5-8" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>여행 일정이 확정되었어요</b><span>Hwang팀&nbsp;(3명) · Lim팀&nbsp;(2명) · Young팀&nbsp;(1명)<br>총 6명 모두 이 일정으로 준비해요.</span></div></div>
-<h2>확정 일정 한눈에</h2>
-<p class="lead">로키에서 3박하고, 시애틀에서 하루를 본 뒤 배로 빅토리아를 거쳐 밴쿠버에서 귀국해요.</p>
+<div class="ok" style="background:#fff5e6;border-color:#f3d9ab"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#c26a00"/><path d="M12 6.5v7M12 16.5v.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg><div><b style="color:#7a4300">한국팀 제안으로 1안을 다시 검토해요</b><span style="color:#8a5a20">시애틀을 빼서 비행 2번, 공항 대기, 미국 입국 심사가 줄어요. 대신 로키에서 하루 더, 밴쿠버에서 이틀 밤을 보내요.</span></div></div>
+<h2>1안 한눈에</h2>
+<p class="lead">캐나다 안에서만 움직여요. 로키는 캔모어 집 한 채를 빌려 4박, 바닷가는 밴쿠버 집에서 2박하며 빅토리아는 배로 당일치기해요.</p>
 <div class="card"><ul class="stays">
-<li><b>캘거리/밴프</b><span>3박 · 9/11–14</span></li>
-<li><b>시애틀</b><span>2박 · 9/14–16</span></li>
-<li><b>밴쿠버/빅토리아</b><span>1박 · 9/16–17</span></li>
+<li><b>캔모어 (밴프 옆) · 에어비앤비</b><span>4박 · 9/11–15</span></li>
+<li><b>밴쿠버 · 에어비앤비</b><span>2박 · 9/15–17</span></li>
+<li><b>빅토리아</b><span>당일 · 9/16</span></li>
 </ul></div>
 
+<div class="card" style="margin-top:12px"><div style="font-weight:700;margin-bottom:6px">2안과 비교</div>
+<table class="cmp"><tr><th></th><th>1안 (지금)</th><th>2안 (시애틀)</th></tr>
+<tr><td>비행 횟수</td><td>국내선 2번</td><td>국내선 1번 + 국제선 1번 + 배 2번</td></tr>
+<tr><td>국경 통과</td><td>없음</td><td>미국 입국 + 캐나다 재입국</td></tr>
+<tr><td>Hwang팀 ESTA</td><td>필요 없음</td><td>필요</td></tr>
+<tr><td>로키</td><td>4박 (온전한 3일)</td><td>3박</td></tr>
+<tr><td>짐 풀고 싸기</td><td>2번</td><td>3번</td></tr></table></div>
+
 <div class="teams">
-<div class="card team"><div class="dot c-hw">H</div><div><h3 class="t-hw">Hwang팀 (3명) · 한국</h3><p>미국(시애틀)에 들어가므로 ESTA가 필요해요</p><div class="route">ICN 인천 → YVR 밴쿠버 → YYC 캘거리 → SEA 시애틀 → 빅토리아(배) → YVR 밴쿠버 → ICN 인천</div></div></div>
-<div class="card team"><div class="dot c-lim">L</div><div><h3 class="t-lim">Lim팀 (2명) · 뉴왁</h3><p>9/10 캘거리 먼저 도착, 렌터카 준비</p><div class="route">EWR 뉴왁 → YYC 캘거리 → SEA 시애틀 → 빅토리아(배) → YVR 밴쿠버 → EWR 뉴왁</div></div></div>
-<div class="card team"><div class="dot c-yg">Y</div><div><h3 class="t-yg">Young팀 (1명) · 달라스</h3><p>9/11 밴쿠버에서 Hwang팀과 합류</p><div class="route">DFW 달라스 → YVR 밴쿠버 → YYC 캘거리 → SEA 시애틀 → 빅토리아(배) → YVR 밴쿠버 → DFW 달라스</div></div></div>
+<div class="card team"><div class="dot c-hw">H</div><div><h3 class="t-hw">Hwang팀 (3명) · 한국</h3><p>미국을 거치지 않아 ESTA는 필요 없고, 캐나다 eTA만 준비해요</p><div class="route">ICN 인천 → YVR 밴쿠버 → YYC 캘거리 → (캔모어 4박) → YVR 밴쿠버 → ICN 인천</div></div></div>
+<div class="card team"><div class="dot c-lim">L</div><div><h3 class="t-lim">Lim팀 (2명) · 뉴왁</h3><p>9/10 캘거리 먼저 도착 · B안이면 렌터카 인수 담당</p><div class="route">EWR 뉴왁 → YYC 캘거리 → (캔모어 4박) → YVR 밴쿠버 → EWR 뉴왁</div></div></div>
+<div class="card team"><div class="dot c-yg">Y</div><div><h3 class="t-yg">Young팀 (1명) · 달라스</h3><p>9/11 밴쿠버에서 Hwang팀과 합류</p><div class="route">DFW 달라스 → YVR 밴쿠버 → YYC 캘거리 → (캔모어 4박) → YVR 밴쿠버 → DFW 달라스</div></div></div>
 </div>
-<div class="note">Lim팀·Young팀은 9/16 시애틀에서 바로 귀국하는 방법도 있어요. 이 페이지는 세 팀이 함께 밴쿠버까지 가는 기준이에요.</div>
 
 <div class="card" style="margin-top:12px"><ul class="sum" id="sum"></ul></div>
 
-<div class="card"><div style="font-weight:700;margin-bottom:6px">공항 약자</div><table class="apt"><tr><td>ICN</td><td>인천국제공항</td></tr><tr><td>YVR</td><td>밴쿠버 국제공항</td></tr><tr><td>YYC</td><td>캘거리 국제공항</td></tr><tr><td>SEA</td><td>시애틀 타코마 국제공항</td></tr><tr><td>EWR</td><td>뉴왁 리버티 국제공항</td></tr><tr><td>DFW</td><td>달라스 포트워스 국제공항</td></tr></table></div>
+<div class="card"><div style="font-weight:700;margin-bottom:6px">공항 약자</div><table class="apt"><tr><td>ICN</td><td>인천국제공항</td></tr><tr><td>YVR</td><td>밴쿠버 국제공항</td></tr><tr><td>YYC</td><td>캘거리 국제공항</td></tr><tr><td>EWR</td><td>뉴왁 리버티 국제공항</td></tr><tr><td>DFW</td><td>달라스 포트워스 국제공항</td></tr></table></div>
 <div class="card">
 <div style="font-weight:700;margin-bottom:8px">9월 시차 <span style="font-weight:400;color:var(--mute);font-size:14px">· 모든 시간은 현지 시각</span></div>
 <div class="tz">
-<div><b>밴쿠버<br>시애틀</b><span>UTC−7</span></div><div><b>캘거리</b><span>UTC−6</span></div><div><b>달라스</b><span>UTC−5</span></div><div><b>뉴왁</b><span>UTC−4</span></div>
+<div><b>밴쿠버<br>빅토리아</b><span>UTC−7</span></div><div><b>캘거리<br>캔모어</b><span>UTC−6</span></div><div><b>달라스</b><span>UTC−5</span></div><div><b>뉴왁</b><span>UTC−4</span></div>
 </div>
-<div style="font-size:13px;color:var(--mute);margin-top:6px">인천 UTC+9 · 시애틀과 밴쿠버는 같은 시간대예요.</div>
+<div style="font-size:13px;color:var(--mute);margin-top:6px">인천 UTC+9 · 캘거리에서 밴쿠버로 가면 시계를 1시간 뒤로 돌려요.</div>
 </div>
+<a class="glink" href="https://claude.ai/artifact/87VbHKs7Agj49ZUrBCWecy" target="_blank" rel="noopener"><i>🗺️</i><div><b>9월 밴프·빅토리아 자료 해설 가이드</b><span>공식 지도, 트레일 난이도, 시즌 달력, 빅토리아 동선</span></div></a>
+</section>
+
+<section id="maps">
+<h2>동선 지도</h2>
+<p class="lead">전체 → 로키(캘거리 지역) → 밴쿠버·빅토리아 지역 순서예요. 번호는 들르는 순서예요.</p>
+<h3 style="font-size:17px;margin:14px 0 6px">① 전체 동선</h3>
+<div class="mapwrap" style="padding:0"><svg class="rmap" viewBox="0 0 400 377.0" role="img" aria-label="여행 경로 지도: 밴쿠버, 캘거리, 캔모어·밴프, 레이크 루이스, 아이스필드, 빅토리아">
+<defs><marker id="ar-1f63c6" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1f63c6"/></marker><marker id="ar-2f8a4c" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f8a4c"/></marker><marker id="ar-8a3fb5" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#8a3fb5"/></marker><linearGradient id="sea" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fd0f0"/><stop offset="1" stop-color="#c4e4f7"/></linearGradient>
+<pattern id="tx" width="14" height="12" patternUnits="userSpaceOnUse"><path d="M0 6 L7 0 L14 6 M7 12 L7 6" stroke="#d9d0b2" stroke-width=".6" fill="none"/></pattern>
+<filter id="sh"><feDropShadow dx="0" dy="1" stdDeviation="1" flood-opacity=".25"/></filter></defs>
+<rect width="400" height="377.0" fill="url(#sea)"/>
+<path d="M5.0 -10.0 L5.0 38.0 L16.9 92.0 L37.6 122.0 L52.4 146.0 L64.2 170.0 L82.0 194.0 L96.8 212.0 L111.6 221.0 L116.0 224.0 L114.6 236.0 L118.1 242.0 L124.9 248.0 L132.3 269.0 L136.8 290.0 L139.7 308.0 L138.8 326.0 L137.6 341.0 L124.9 356.0 L122.0 344.0 L127.9 326.0 L132.3 311.0 L127.9 299.0 L117.5 294.8 L102.7 293.0 L85.0 287.0 L70.2 279.2 L71.6 296.0 L79.0 320.0 L85.0 350.0 L90.9 386.0 L416.5 386.0 L416.5 -10.0Z" fill="#f1ead2" stroke="#b9c7cf" stroke-width="1"/>
+<path d="M-3.8 128.0 L43.5 155.0 L52.4 164.0 L62.8 185.0 L79.0 209.0 L92.4 230.0 L104.2 251.0 L108.0 260.0 L110.7 275.0 L104.2 281.0 L90.9 275.0 L76.1 266.0 L58.3 254.0 L37.6 236.0 L19.8 212.0 L2.1 188.0 L-15.7 158.0Z" fill="#f1ead2" stroke="#b9c7cf" stroke-width="1"/>
+<path d="M5.0 -10.0 L5.0 38.0 L16.9 92.0 L37.6 122.0 L52.4 146.0 L64.2 170.0 L82.0 194.0 L96.8 212.0 L111.6 221.0 L116.0 224.0 L114.6 236.0 L118.1 242.0 L124.9 248.0 L132.3 269.0 L136.8 290.0 L139.7 308.0 L138.8 326.0 L137.6 341.0 L124.9 356.0 L122.0 344.0 L127.9 326.0 L132.3 311.0 L127.9 299.0 L117.5 294.8 L102.7 293.0 L85.0 287.0 L70.2 279.2 L71.6 296.0 L79.0 320.0 L85.0 350.0 L90.9 386.0 L416.5 386.0 L416.5 -10.0Z" fill="url(#tx)" opacity=".7"/><path d="M-3.8 128.0 L43.5 155.0 L52.4 164.0 L62.8 185.0 L79.0 209.0 L92.4 230.0 L104.2 251.0 L108.0 260.0 L110.7 275.0 L104.2 281.0 L90.9 275.0 L76.1 266.0 L58.3 254.0 L37.6 236.0 L19.8 212.0 L2.1 188.0 L-15.7 158.0Z" fill="url(#tx)" opacity=".7"/>
+<ellipse cx="256.6" cy="44.0" rx="40" ry="14" transform="rotate(-35 256.6 44.0)" fill="#c9d6a6" opacity=".55"/><ellipse cx="298.1" cy="86.0" rx="44" ry="13" transform="rotate(-35 298.1 86.0)" fill="#c9d6a6" opacity=".55"/><ellipse cx="327.7" cy="128.0" rx="36" ry="11" transform="rotate(-35 327.7 128.0)" fill="#c9d6a6" opacity=".55"/><ellipse cx="224.1" cy="128.0" rx="30" ry="18" transform="rotate(-20 224.1 128.0)" fill="#c9d6a6" opacity=".55"/><ellipse cx="268.5" cy="182.0" rx="34" ry="16" transform="rotate(-30 268.5 182.0)" fill="#c9d6a6" opacity=".55"/><ellipse cx="120.5" cy="146.0" rx="42" ry="14" transform="rotate(-40 120.5 146.0)" fill="#c9d6a6" opacity=".55"/><ellipse cx="73.1" cy="86.0" rx="40" ry="14" transform="rotate(-40 73.1 86.0)" fill="#c9d6a6" opacity=".55"/><ellipse cx="173.8" cy="272.0" rx="22" ry="30" transform="rotate(0 173.8 272.0)" fill="#c9d6a6" opacity=".55"/><ellipse cx="105.7" cy="314.0" rx="18" ry="10" transform="rotate(0 105.7 314.0)" fill="#c9d6a6" opacity=".55"/><ellipse cx="49.4" cy="206.0" rx="18" ry="8" transform="rotate(-40 49.4 206.0)" fill="#c9d6a6" opacity=".55"/>
+<path d="M118.1 242.0 L416.5 242.0" stroke="#9aa6ad" stroke-width="1" stroke-dasharray="4 3" fill="none"/>
+<path d="M206.3 -10.0 L256.6 62.0 L318.8 104.0 L345.4 140.0 L385.4 242.0 L398.7 242.0" stroke="#b3bcc2" stroke-width="1" stroke-dasharray="3 3" fill="none"/>
+<text x="369.1" y="227.0" class="cn" text-anchor="end">CANADA</text><text x="369.1" y="257.0" class="cn" text-anchor="end">USA</text>
+<text x="170.8" y="182.0" class="pv">브리티시컬럼비아</text><text x="351.4" y="29.0" class="pv" text-anchor="middle">앨버타</text>
+<text x="34.6" y="350.0" class="oc">태평양</text>
+<g filter="url(#sh)"><path d="M123.1 224.5 Q235.9 137.5 375.7 115.9" fill="none" stroke="#1f63c6" stroke-width="2.6" stroke-linecap="round"  marker-end="url(#ar-1f63c6)"/><path d="M378.1 119.5 Q259.6 192.6 125.8 227.8" fill="none" stroke="#1f63c6" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="6 4" marker-end="url(#ar-1f63c6)"/><path d="M377.0 116.8 Q363.0 120.7 350.5 115.5" fill="none" stroke="#2f8a4c" stroke-width="2.6" stroke-linecap="round"  marker-end="url(#ar-2f8a4c)"/><path d="M330.6 109.3 Q327.7 108.7 326.8 106.9" fill="none" stroke="#2f8a4c" stroke-width="2.6" stroke-linecap="round"  marker-end="url(#ar-2f8a4c)"/><path d="M314.5 90.7 Q298.5 78.2 293.9 59.5" fill="none" stroke="#2f8a4c" stroke-width="2.6" stroke-linecap="round"  marker-end="url(#ar-2f8a4c)"/><path d="M121.7 250.6 Q128.7 262.4 118.4 269.8" fill="none" stroke="#8a3fb5" stroke-width="2.6" stroke-linecap="round"  marker-end="url(#ar-8a3fb5)"/><path d="M104.4 267.6 Q97.4 255.8 107.7 248.4" fill="none" stroke="#8a3fb5" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="6 4" marker-end="url(#ar-8a3fb5)"/></g>
+<g filter="url(#sh)"><g class="st"><circle cx="115.2" cy="230.6" r="10" fill="#e0457b" stroke="#fff" stroke-width="2.5"/><text x="115.2" y="234.6" text-anchor="middle" class="n">1</text></g><text x="101.2" y="231.6" text-anchor="end" class="lb">밴쿠버 YVR</text><text x="101.2" y="244.6" text-anchor="end" class="sb">9/11 합류 · 9/15–17</text><g class="st"><circle cx="386.6" cy="114.2" r="10" fill="#1f63c6" stroke="#fff" stroke-width="2.5"/><text x="386.6" y="118.2" text-anchor="middle" class="n">2</text></g><text x="395.6" y="84.2" text-anchor="end" class="lb">캘거리 YYC</text><text x="395.6" y="97.2" text-anchor="end" class="sb">9/11 · 9/15</text><g class="st"><circle cx="340.4" cy="111.2" r="10" fill="#2f8a4c" stroke="#fff" stroke-width="2.5"/><text x="340.4" y="115.2" text-anchor="middle" class="n">3</text></g><text x="336.4" y="136.2" text-anchor="middle" class="lb">캔모어·밴프</text><text x="336.4" y="149.2" text-anchor="middle" class="sb">9/11–15 숙박</text><g class="st"><circle cx="322.4" cy="96.8" r="10" fill="#16a3a0" stroke="#fff" stroke-width="2.5"/><text x="322.4" y="100.8" text-anchor="middle" class="n">4</text></g><text x="308.4" y="92.8" text-anchor="end" class="lb">레이크 루이스·모레인</text><text x="308.4" y="105.8" text-anchor="end" class="sb">9/13</text><g class="st"><circle cx="291.3" cy="48.8" r="10" fill="#5aa0d0" stroke="#fff" stroke-width="2.5"/><text x="291.3" y="52.8" text-anchor="middle" class="n">5</text></g><text x="305.3" y="49.8" text-anchor="start" class="lb">아이스필드</text><text x="305.3" y="62.8" text-anchor="start" class="sb">9/14</text><g class="st"><circle cx="109.5" cy="276.2" r="10" fill="#8a3fb5" stroke="#fff" stroke-width="2.5"/><text x="109.5" y="280.2" text-anchor="middle" class="n">6</text></g><text x="95.5" y="277.2" text-anchor="end" class="lb">빅토리아</text><text x="95.5" y="290.2" text-anchor="end" class="sb">9/16 당일</text></g>
+</svg><div class="mleg"><span style="--c:#1f63c6">비행기</span><span style="--c:#2f8a4c">로키: 렌터카</span><span style="--c:#8a3fb5">바닷가: 대중교통 · 페리</span></div></div>
+<div class="card" style="margin-top:10px"><table class="cmp rt">
+<tr><td>9/11</td><td>밴쿠버 YVR 합류 → 비행기 → 캘거리 YYC → 차로 캔모어</td></tr>
+<tr><td>9/12–14</td><td>캔모어에서 매일 당일치기 (밴프 · 호수 · 아이스필드)</td></tr>
+<tr><td>9/15</td><td>차 반납 → 비행기 → 밴쿠버 (시계 1시간 뒤로)</td></tr>
+<tr><td>9/16</td><td>버스 + 페리로 빅토리아 당일</td></tr>
+<tr><td>9/17</td><td>밴쿠버 오전 산책 → 각 팀 귀국</td></tr></table></div>
+
+<h3 style="font-size:17px;margin:22px 0 6px">② 캘거리 · 로키 지역 (렌터카)</h3>
+<div class="mapwrap" style="padding:0"><svg class="rmap" viewBox="0 0 400 600" role="img" aria-label="캘거리·로키 지역 동선 지도">
+<style>.rmap .n{font:800 11px sans-serif;fill:#fff}.rmap .lb{font:800 12px "Noto Sans KR",sans-serif;fill:#14212b;paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}.rmap .sb{font:500 10px "Noto Sans KR",sans-serif;fill:#4a5a65;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}.rmap .wl{font:600 10.5px "Noto Sans KR",sans-serif;fill:#4d8fb8}.rmap .hw{font:700 9px sans-serif;fill:#8a7a50}</style>
+<defs><marker id="me0457b" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#e0457b"/></marker><marker id="m1f63c6" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#1f63c6"/></marker><marker id="m0b8f8a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#0b8f8a"/></marker><marker id="me08a12" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#e08a12"/></marker><marker id="m7b4bb0" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#7b4bb0"/></marker><linearGradient id="rk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3e9dd"/><stop offset=".7" stop-color="#eef0e2"/><stop offset="1" stop-color="#f7f0da"/></linearGradient></defs>
+<rect width="400" height="600" fill="url(#rk)"/>
+<path d="M40 30 L120 20 L200 140 L270 260 L315 380 L318 470 L290 490 L240 480 L190 470 L100 440 L80 330 L35 180 L25 90Z" fill="#2f8a4c" fill-opacity=".08" stroke="#2f8a4c" stroke-opacity=".45" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="232" y="190" class="wl" style="fill:#2f7a46" transform="rotate(48 232 190)">밴프 국립공원</text>
+<text x="14" y="22" class="wl" style="fill:#2f7a46">↑ 재스퍼 국립공원</text>
+<path d="M125 104 L137 88 L148 104Z" fill="#b6c0aa" opacity=".5"/><path d="M133 93 L137 88 L140 93Z" fill="#fff" opacity=".85"/>
+<path d="M36 272 L46 259 L56 272Z" fill="#b6c0aa" opacity=".5"/><path d="M43 263 L46 259 L49 263Z" fill="#fff" opacity=".85"/>
+<path d="M33 258 L41 248 L49 258Z" fill="#b6c0aa" opacity=".5"/><path d="M39 251 L41 248 L43 251Z" fill="#fff" opacity=".85"/>
+<path d="M168 66 L176 55 L185 66Z" fill="#b6c0aa" opacity=".5"/><path d="M174 58 L176 55 L179 58Z" fill="#fff" opacity=".85"/>
+<path d="M164 399 L173 388 L182 399Z" fill="#b6c0aa" opacity=".5"/><path d="M170 391 L173 388 L175 391Z" fill="#fff" opacity=".85"/>
+<path d="M87 314 L100 296 L114 314Z" fill="#b6c0aa" opacity=".5"/><path d="M97 302 L100 296 L104 302Z" fill="#fff" opacity=".85"/>
+<path d="M214 213 L228 195 L242 213Z" fill="#b6c0aa" opacity=".5"/><path d="M224 200 L228 195 L232 200Z" fill="#fff" opacity=".85"/>
+<path d="M27 414 L37 401 L47 414Z" fill="#b6c0aa" opacity=".5"/><path d="M34 405 L37 401 L39 405Z" fill="#fff" opacity=".85"/>
+<path d="M122 395 L131 383 L140 395Z" fill="#b6c0aa" opacity=".5"/><path d="M129 386 L131 383 L134 386Z" fill="#fff" opacity=".85"/>
+<path d="M84 336 L94 322 L105 336Z" fill="#b6c0aa" opacity=".5"/><path d="M91 326 L94 322 L97 326Z" fill="#fff" opacity=".85"/>
+<path d="M122 294 L133 280 L144 294Z" fill="#b6c0aa" opacity=".5"/><path d="M130 284 L133 280 L136 284Z" fill="#fff" opacity=".85"/>
+<path d="M116 387 L128 371 L140 387Z" fill="#b6c0aa" opacity=".5"/><path d="M125 376 L128 371 L131 376Z" fill="#fff" opacity=".85"/>
+<path d="M97 289 L108 275 L119 289Z" fill="#b6c0aa" opacity=".5"/><path d="M105 279 L108 275 L111 279Z" fill="#fff" opacity=".85"/>
+<path d="M325 357 L335 344 L345 357Z" fill="#b6c0aa" opacity=".5"/><path d="M332 348 L335 344 L338 348Z" fill="#fff" opacity=".85"/>
+<path d="M362 88 L373 75 L383 88Z" fill="#b6c0aa" opacity=".5"/><path d="M370 79 L373 75 L376 79Z" fill="#fff" opacity=".85"/>
+<path d="M282 103 L293 89 L304 103Z" fill="#b6c0aa" opacity=".5"/><path d="M290 94 L293 89 L296 94Z" fill="#fff" opacity=".85"/>
+<path d="M22 332 L34 315 L47 332Z" fill="#b6c0aa" opacity=".5"/><path d="M31 320 L34 315 L38 320Z" fill="#fff" opacity=".85"/>
+<path d="M223 292 L234 278 L245 292Z" fill="#b6c0aa" opacity=".5"/><path d="M231 282 L234 278 L237 282Z" fill="#fff" opacity=".85"/>
+<path d="M312 452 L322 438 L333 452Z" fill="#b6c0aa" opacity=".5"/><path d="M319 442 L322 438 L325 442Z" fill="#fff" opacity=".85"/>
+<path d="M247 64 L259 48 L271 64Z" fill="#b6c0aa" opacity=".5"/><path d="M256 53 L259 48 L263 53Z" fill="#fff" opacity=".85"/>
+<path d="M306 161 L316 148 L326 161Z" fill="#b6c0aa" opacity=".5"/><path d="M313 152 L316 148 L319 152Z" fill="#fff" opacity=".85"/>
+<path d="M250 46 L261 32 L271 46Z" fill="#b6c0aa" opacity=".5"/><path d="M258 37 L261 32 L264 37Z" fill="#fff" opacity=".85"/>
+<path d="M32 373 L41 362 L50 373Z" fill="#b6c0aa" opacity=".5"/><path d="M39 365 L41 362 L44 365Z" fill="#fff" opacity=".85"/>
+<path d="M323 72 L334 58 L344 72Z" fill="#b6c0aa" opacity=".5"/><path d="M331 62 L334 58 L337 62Z" fill="#fff" opacity=".85"/>
+<path d="M356 102 L365 90 L374 102Z" fill="#b6c0aa" opacity=".5"/><path d="M362 94 L365 90 L367 94Z" fill="#fff" opacity=".85"/>
+<path d="M185 295 L195 283 L204 295Z" fill="#b6c0aa" opacity=".5"/><path d="M192 286 L195 283 L197 286Z" fill="#fff" opacity=".85"/>
+<path d="M11 220 L21 207 L32 220Z" fill="#b6c0aa" opacity=".5"/><path d="M19 211 L21 207 L24 211Z" fill="#fff" opacity=".85"/>
+<path d="M212 457 L224 441 L236 457Z" fill="#b6c0aa" opacity=".5"/><path d="M220 446 L224 441 L227 446Z" fill="#fff" opacity=".85"/>
+<path d="M194 309 L206 293 L218 309Z" fill="#b6c0aa" opacity=".5"/><path d="M202 298 L206 293 L209 298Z" fill="#fff" opacity=".85"/>
+<path d="M27 433 L39 417 L52 433Z" fill="#b6c0aa" opacity=".5"/><path d="M36 422 L39 417 L43 422Z" fill="#fff" opacity=".85"/>
+<path d="M153 211 L161 200 L170 211Z" fill="#b6c0aa" opacity=".5"/><path d="M159 203 L161 200 L164 203Z" fill="#fff" opacity=".85"/>
+<path d="M318 392 L350 372" stroke="#9fd0e6" stroke-width="7" stroke-linecap="round"/><text x="392" y="392" class="wl" text-anchor="end">미네완카 호수</text>
+<ellipse cx="114" cy="353" rx="9" ry="4" fill="#5bb8c9"/>
+<ellipse cx="136" cy="421" rx="9" ry="4" fill="#5bb8c9"/>
+<path d="M352 452 Q352 452 326.0 482.0 Q300 512 281.0 482.0 Q262 452 249.0 426.0 L200 340" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M352 452 Q352 452 326.0 482.0 Q300 512 281.0 482.0 Q262 452 249.0 426.0 L200 340" fill="none" stroke="#cdbb86" stroke-width="2.6"/>
+<path d="M200 340 Q200 340 182.0 320.0 Q164 300 153.0 283.0 Q142 266 135.0 248.0 Q128 230 121.0 212.0 Q114 194 106.0 173.0 Q98 152 89.0 130.0 Q80 108 70.0 85.0 L44 20" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M200 340 Q200 340 182.0 320.0 Q164 300 153.0 283.0 Q142 266 135.0 248.0 Q128 230 121.0 212.0 Q114 194 106.0 173.0 Q98 152 89.0 130.0 Q80 108 70.0 85.0 L44 20" fill="none" stroke="#cdbb86" stroke-width="2.6"/>
+<text x="318" y="476" class="hw">Hwy 1</text><text x="40" y="200" class="hw" transform="rotate(-62 40 200)">93N 아이스필드 파크웨이</text>
+<path d="M352 446 L300 506" fill="none" stroke="#e0457b" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#me0457b)"/>
+<path d="M293 512 L255 452" fill="none" stroke="#1f63c6" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m1f63c6)"/>
+<path d="M308 514 Q308 514 289.0 484.0 Q270 454 257.0 428.0 L246 320" fill="none" stroke="#0b8f8a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m0b8f8a)"/>
+<path d="M238 318 Q238 318 226.5 354.0 L150 420" fill="none" stroke="#0b8f8a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#m0b8f8a)"/>
+<path d="M150 420 Q150 420 135.0 405.0 L128 352" fill="none" stroke="#0b8f8a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#m0b8f8a)"/>
+<path d="M207 340 Q207 340 189.0 320.0 Q171 300 160.0 283.0 Q149 266 142.0 248.0 Q135 230 128.0 212.0 Q121 194 113.0 173.0 Q105 152 96.0 130.0 L67 62" fill="none" stroke="#e08a12" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#me08a12)"/>
+<path d="M300 520 L352 460" fill="none" stroke="#7b4bb0" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 4" marker-end="url(#m7b4bb0)"/>
+<circle cx="352" cy="452" r="8" fill="#14212b" stroke="#fff" stroke-width="2.5"/><text x="352" y="436" text-anchor="middle" class="lb">캘거리 공항 YYC</text><text x="352" y="449" text-anchor="middle" class="sb">차 인수 · 반납</text>
+<circle cx="300" cy="512" r="9" fill="#14212b" stroke="#fff" stroke-width="2.5"/><text x="300" y="538" text-anchor="middle" class="lb">캔모어 🏠</text><text x="300" y="551" text-anchor="middle" class="sb">에어비앤비 4박</text>
+<circle cx="362" cy="506" r="5" fill="#9aa3ad" stroke="#fff" stroke-width="2.5"/><text x="362" y="532" text-anchor="middle" class="lb">캘거리 시내</text>
+<circle cx="262" cy="452" r="11" fill="#1f63c6" stroke="#fff" stroke-width="2.5"/><text x="262" y="456" text-anchor="middle" class="n">1</text><text x="247" y="456" text-anchor="end" class="lb">밴프 타운</text><text x="247" y="469" text-anchor="end" class="sb">곤돌라 · 온천 · 보우 폭포</text>
+<circle cx="238" cy="318" r="11" fill="#0b8f8a" stroke="#fff" stroke-width="2.5"/><text x="238" y="322" text-anchor="middle" class="n">2</text><text x="253" y="322" text-anchor="start" class="lb">파크앤라이드</text><text x="253" y="335" text-anchor="start" class="sb">무료 주차 → 셔틀</text>
+<circle cx="150" cy="420" r="11" fill="#0b8f8a" stroke="#fff" stroke-width="2.5"/><text x="150" y="424" text-anchor="middle" class="n">3</text><text x="135" y="424" text-anchor="end" class="lb">모레인 호수</text><text x="135" y="437" text-anchor="end" class="sb">1,887 m</text>
+<circle cx="128" cy="352" r="11" fill="#0b8f8a" stroke="#fff" stroke-width="2.5"/><text x="128" y="356" text-anchor="middle" class="n">4</text><text x="113" y="356" text-anchor="end" class="lb">레이크 루이스</text><text x="113" y="369" text-anchor="end" class="sb">1,731 m · 샤토</text>
+<circle cx="200" cy="340" r="6" fill="#14212b" stroke="#fff" stroke-width="2.5"/><text x="200" y="366" text-anchor="middle" class="lb">레이크루이스 마을</text><text x="200" y="379" text-anchor="middle" class="sb">주유 · 빵집</text>
+<circle cx="236" cy="400" r="5" fill="#9aa3ad" stroke="#fff" stroke-width="2.5"/><text x="251" y="404" text-anchor="start" class="lb">캐슬 정션</text><text x="251" y="417" text-anchor="start" class="sb">존스턴 캐니언 근처</text>
+<circle cx="164" cy="300" r="11" fill="#e08a12" stroke="#fff" stroke-width="2.5"/><text x="164" y="304" text-anchor="middle" class="n">5</text><text x="179" y="304" text-anchor="start" class="lb">보우 호수</text><text x="179" y="317" text-anchor="start" class="sb">LL에서 34 km</text>
+<circle cx="142" cy="266" r="11" fill="#e08a12" stroke="#fff" stroke-width="2.5"/><text x="142" y="270" text-anchor="middle" class="n">6</text><text x="157" y="270" text-anchor="start" class="lb">페이토 호수</text><text x="157" y="283" text-anchor="start" class="sb">보우 서밋 2,067 m</text>
+<circle cx="128" cy="230" r="5" fill="#9aa3ad" stroke="#fff" stroke-width="2.5"/><text x="143" y="234" text-anchor="start" class="lb">워터파울 호수</text>
+<circle cx="114" cy="194" r="11" fill="#e08a12" stroke="#fff" stroke-width="2.5"/><text x="114" y="198" text-anchor="middle" class="n">7</text><text x="129" y="198" text-anchor="start" class="lb">미스타야 캐니언</text>
+<circle cx="98" cy="152" r="11" fill="#e08a12" stroke="#fff" stroke-width="2.5"/><text x="98" y="156" text-anchor="middle" class="n">8</text><text x="113" y="156" text-anchor="start" class="lb">사스캐처원 크로싱</text><text x="113" y="169" text-anchor="start" class="sb">휴게 · 주유 (LL에서 ~80 km)</text>
+<circle cx="80" cy="108" r="5" fill="#9aa3ad" stroke="#fff" stroke-width="2.5"/><text x="95" y="112" text-anchor="start" class="lb">위핑 월</text>
+<circle cx="60" cy="62" r="11" fill="#e08a12" stroke="#fff" stroke-width="2.5"/><text x="60" y="66" text-anchor="middle" class="n">9</text><text x="75" y="66" text-anchor="start" class="lb">컬럼비아 아이스필드</text><text x="75" y="79" text-anchor="start" class="sb">아사바스카 빙하 · LL에서 127 km</text>
+<rect x="10" y="516" width="168" height="76" rx="9" fill="#fff" fill-opacity=".94" stroke="#dfe3e7"/>
+<line x1="18" y1="527.0" x2="38" y2="527.0" stroke="#e0457b" stroke-width="3.2" stroke-linecap="round"/><text x="44" y="531.0" class="sb" style="stroke-width:0;font-size:10.5px">9/11 공항 → 캔모어</text>
+<line x1="18" y1="540.5" x2="38" y2="540.5" stroke="#1f63c6" stroke-width="3.2" stroke-linecap="round"/><text x="44" y="544.5" class="sb" style="stroke-width:0;font-size:10.5px">9/12 밴프 타운</text>
+<line x1="18" y1="554.0" x2="38" y2="554.0" stroke="#0b8f8a" stroke-width="3.2" stroke-linecap="round"/><text x="44" y="558.0" class="sb" style="stroke-width:0;font-size:10.5px">9/13 호수 · 점선 = 셔틀</text>
+<line x1="18" y1="567.5" x2="38" y2="567.5" stroke="#e08a12" stroke-width="3.2" stroke-linecap="round"/><text x="44" y="571.5" class="sb" style="stroke-width:0;font-size:10.5px">9/14 아이스필드</text>
+<line x1="18" y1="581.0" x2="38" y2="581.0" stroke="#7b4bb0" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="5 3"/><text x="44" y="585.0" class="sb" style="stroke-width:0;font-size:10.5px">9/15 캔모어 → 공항</text>
+<text x="392" y="18" class="sb" text-anchor="end">개념도 · 실제 거리와 다름</text>
+</svg></div>
+<div class="card" style="margin-top:10px"><table class="cmp rt">
+<tr><th>날짜</th><th>구간</th><th>운전</th></tr>
+<tr><td style="color:#e0457b">9/11</td><td>캘거리 공항 → 캔모어</td><td>약 105 km · 1시간 10분</td></tr>
+<tr><td style="color:#1f63c6">9/12</td><td>캔모어 → ① 밴프 타운 (곤돌라 → 케이브 앤 베이슨 → 보우 폭포)</td><td>약 25 km · 20분</td></tr>
+<tr><td style="color:#0b8f8a">9/13</td><td>캔모어 → ② 파크앤라이드 → 셔틀 ③ 모레인 → ④ 레이크 루이스 → 셔틀로 주차장</td><td>약 85 km · 55분</td></tr>
+<tr><td style="color:#e08a12">9/14</td><td>캔모어 → 레이크루이스 주유 → ⑤ 보우 → ⑥ 페이토 → ⑦ 미스타야 → ⑧ 사스캐처원 크로싱 → ⑨ 아이스필드, 같은 길로 귀가</td><td>편도 약 210 km · 2시간 45분 + 정차</td></tr>
+<tr><td style="color:#7b4bb0">9/15</td><td>캔모어 → 캘거리 공항 (주유 후 반납)</td><td>약 105 km · 1시간 10분</td></tr></table></div>
+<div class="note">9/14가 가장 긴 운전이에요. 운전자 2–3명이 1시간씩 교대하고, 사스캐처원 크로싱 이후로는 휴대폰 신호가 없어요.</div>
+
+<h3 style="font-size:17px;margin:22px 0 6px">③ 밴쿠버 · 빅토리아 지역 (대중교통)</h3>
+<div class="mapwrap" style="padding:0"><svg class="rmap" viewBox="0 0 380 520" role="img" aria-label="밴쿠버·빅토리아 지역 동선 지도">
+<style>.rmap .n{font:800 11px sans-serif;fill:#fff}.rmap .lb{font:800 12px "Noto Sans KR",sans-serif;fill:#14212b;paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}.rmap .sb{font:500 10px "Noto Sans KR",sans-serif;fill:#4a5a65;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}.rmap .wl{font:600 10.5px "Noto Sans KR",sans-serif;fill:#4d8fb8}.rmap .hw{font:700 9px sans-serif;fill:#8a7a50}</style>
+<defs><marker id="m7b4bb0" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#7b4bb0"/></marker><marker id="m0b7a83" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#0b7a83"/></marker><marker id="m1f63c6" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#1f63c6"/></marker><marker id="me0457b" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#e0457b"/></marker></defs>
+<rect width="380" height="520" fill="#cfe6f3"/>
+<path d="M210.7 5.1 L212.7 23.2 L256.1 25.7 L264.3 36.0 L258.2 41.2 L262.3 48.9 L245.8 54.1 L214.8 56.6 L231.3 72.1 L235.4 92.7 L239.6 133.9 L247.8 149.3 L260.2 164.8 L268.5 185.4 L280.9 193.1 L285.0 206.0 L301.5 211.1 L309.8 195.7 L342.8 185.4 L342.8 5.1 Z" fill="#f1ead2" stroke="#b9c7cf"/>
+<path d="M264.3 46.3 L276.7 41.2 L301.5 43.8 L342.8 41.2 L342.8 36.0 L280.9 33.5 L264.3 36.0 Z" fill="#cfe6f3"/>
+<path d="M264.3 54.1 L276.7 55.6 L280.9 57.7 L268.5 56.6 Z" fill="#cfe6f3"/>
+<path d="M49.6 525.3 L74.3 525.3 L115.7 504.7 L140.4 494.4 L157.0 499.5 L169.3 502.1 L185.9 499.5 L198.3 494.4 L206.5 478.9 L202.4 463.5 L181.7 442.9 L169.3 422.3 L165.2 401.7 L161.1 375.9 L154.9 355.3 L144.6 342.5 L132.2 350.2 L128.0 375.9 L123.9 401.7 L128.0 414.5 L115.7 427.4 L99.1 442.9 L92.9 453.2 L82.6 427.4 L90.9 391.4 L99.1 350.2 L74.3 309.0 L49.6 288.4 Z" fill="#f1ead2" stroke="#b9c7cf"/>
+<ellipse cx="116" cy="288" rx="26" ry="10" transform="rotate(-40 116 288)" fill="#f1ead2" stroke="#b9c7cf"/>
+<ellipse cx="128" cy="232" rx="30" ry="4" transform="rotate(-45 128 232)" fill="#f1ead2" stroke="#b9c7cf"/>
+<ellipse cx="202" cy="268" rx="13" ry="6" transform="rotate(-20 202 268)" fill="#f1ead2" stroke="#b9c7cf"/>
+<ellipse cx="227" cy="309" rx="18" ry="6" transform="rotate(-30 227 309)" fill="#f1ead2" stroke="#b9c7cf"/>
+<ellipse cx="190" cy="309" rx="12" ry="7" transform="rotate(0 190 309)" fill="#f1ead2" stroke="#b9c7cf"/>
+<ellipse cx="322" cy="422" rx="22" ry="14" transform="rotate(-10 322 422)" fill="#f1ead2" stroke="#b9c7cf"/>
+<text x="182" y="295" class="wl" text-anchor="middle">걸프 섬들</text>
+<text x="322" y="425" class="wl" text-anchor="middle" style="fill:#8a7a50">미국 산후안 섬</text>
+<path d="M342.8 195.7 L309.8 195.7 L318.0 283.2 L231.3 350.2 L252.0 453.2 L231.3 525.3" fill="none" stroke="#8a95a0" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="330" y="221" class="sb" text-anchor="end">캐나다 | 미국</text>
+<text x="190" y="134" class="wl">조지아 해협</text>
+<text x="4" y="512" class="wl">후안 데 푸카 해협</text>
+<text x="66" y="438" class="sb">밴쿠버 섬</text>
+<path d="M248.7 95.3 Q248.7 95.3 258.6 86.3 Q268.5 77.2 271.0 68.2 L274.7 48.4" fill="none" stroke="#7b4bb0" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m7b4bb0)"/>
+<path d="M269.3 192.1 Q269.3 192.1 254.4 201.6 Q239.6 211.1 218.9 229.2 Q198.3 247.2 193.1 258.8 Q187.9 270.4 180.7 284.5 Q173.5 298.7 167.3 319.3 L152.8 355.8" fill="none" stroke="#1f63c6" stroke-width="3" stroke-dasharray="6 4" stroke-linecap="round" marker-end="url(#m1f63c6)"/>
+<path d="M274.7 48.4 Q274.7 48.4 273.6 57.7 Q272.6 66.9 272.6 82.4 Q272.6 97.8 278.8 115.9 Q285.0 133.9 285.0 151.9 L269.3 192.1" fill="none" stroke="#0b7a83" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m0b7a83)"/>
+<path d="M152.8 355.8 Q152.8 355.8 150.8 368.5 Q148.7 381.1 142.5 391.4 L128.7 420.5" fill="none" stroke="#0b7a83" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m0b7a83)"/>
+<path d="M128.7 420.5 Q128.7 420.5 138.7 431.7 Q148.7 442.9 157.0 455.7 L169.6 493.2" fill="none" stroke="#0b7a83" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m0b7a83)"/>
+<path d="M274.7 48.4 L263.5 40.2" fill="none" stroke="#e0457b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M274.7 48.4 Q274.7 48.4 270.8 52.3 Q266.8 56.1 261.5 66.7 L248.7 95.3" fill="none" stroke="#e0457b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 3" marker-end="url(#me0457b)"/>
+<text x="228" y="260" class="sb" style="fill:#1f63c6">BC 페리 1시간 35분</text>
+<circle cx="248.7" cy="95.3" r="10" fill="#7b4bb0" stroke="#fff" stroke-width="2.5"/><text x="248.7" y="99.3" text-anchor="middle" class="n">Y</text><text x="234.7" y="99.3" text-anchor="end" class="lb">밴쿠버 공항 YVR</text><text x="234.7" y="112.3" text-anchor="end" class="sb">9/15 도착 · 9/17 출국</text>
+<circle cx="274.7" cy="48.4" r="10" fill="#7b4bb0" stroke="#fff" stroke-width="2.5"/><text x="274.7" y="52.4" text-anchor="middle" class="n">1</text><text x="288.7" y="52.4" text-anchor="start" class="lb">다운타운 🏠</text><text x="288.7" y="65.4" text-anchor="start" class="sb">에어비앤비 2박</text>
+<circle cx="278.4" cy="49.4" r="4" fill="#7b4bb0" stroke="#fff" stroke-width="2.5"/><text x="292.4" y="53.4" text-anchor="start" class="lb"></text>
+<circle cx="263.5" cy="40.2" r="8" fill="#e0457b" stroke="#fff" stroke-width="2.5"/><text x="263.5" y="44.2" text-anchor="middle" class="n">2</text><text x="249.5" y="44.2" text-anchor="end" class="lb">스탠리 파크</text>
+<circle cx="266.8" cy="56.1" r="8" fill="#e0457b" stroke="#fff" stroke-width="2.5"/><text x="266.8" y="60.1" text-anchor="middle" class="n">3</text><text x="252.8" y="60.1" text-anchor="end" class="lb">그랜빌 아일랜드</text>
+<circle cx="269.3" cy="192.1" r="10" fill="#0b7a83" stroke="#fff" stroke-width="2.5"/><text x="269.3" y="196.1" text-anchor="middle" class="n">4</text><text x="255.3" y="196.1" text-anchor="end" class="lb">츠와슨 터미널</text><text x="255.3" y="209.1" text-anchor="end" class="sb">걸어서 승선</text>
+<circle cx="152.8" cy="355.8" r="10" fill="#0b7a83" stroke="#fff" stroke-width="2.5"/><text x="152.8" y="359.8" text-anchor="middle" class="n">5</text><text x="166.8" y="359.8" text-anchor="start" class="lb">스와츠 베이</text>
+<circle cx="128.7" cy="420.5" r="10" fill="#0b7a83" stroke="#fff" stroke-width="2.5"/><text x="128.7" y="424.5" text-anchor="middle" class="n">6</text><text x="114.7" y="424.5" text-anchor="end" class="lb">부차트 가든</text><text x="114.7" y="437.5" text-anchor="end" class="sb">애프터눈 티</text>
+<circle cx="169.6" cy="493.2" r="10" fill="#0b7a83" stroke="#fff" stroke-width="2.5"/><text x="169.6" y="497.2" text-anchor="middle" class="n">7</text><text x="183.6" y="497.2" text-anchor="start" class="lb">빅토리아 이너하버</text><text x="183.6" y="510.2" text-anchor="start" class="sb">하버 페리 → 피셔맨스 워프</text>
+<rect x="8" y="128" width="142" height="58" rx="8" fill="#fff" fill-opacity=".92" stroke="#dfe3e7"/>
+<line x1="16" y1="138" x2="34" y2="138" stroke="#7b4bb0" stroke-width="3" stroke-dasharray="0"/><text x="40" y="141" class="sb" style="stroke-width:0;font-size:9.5px">9/15 공항 → 시내 (스카이트레인)</text>
+<line x1="16" y1="150" x2="34" y2="150" stroke="#0b7a83" stroke-width="3" stroke-dasharray="0"/><text x="40" y="154" class="sb" style="stroke-width:0;font-size:9.5px">9/16 빅토리아 (버스·택시)</text>
+<line x1="16" y1="163" x2="34" y2="163" stroke="#1f63c6" stroke-width="3" stroke-dasharray="4 3"/><text x="40" y="166" class="sb" style="stroke-width:0;font-size:9.5px">BC 페리</text>
+<line x1="16" y1="176" x2="34" y2="176" stroke="#e0457b" stroke-width="3" stroke-dasharray="0"/><text x="40" y="178" class="sb" style="stroke-width:0;font-size:9.5px">9/17 오전 → 공항</text>
+</svg></div>
+<div class="card" style="margin-top:10px"><table class="cmp rt">
+<tr><th>날짜</th><th>구간</th><th>방법 · 시간</th></tr>
+<tr><td style="color:#7b4bb0">9/15</td><td>Ⓨ 공항 → ① 다운타운 숙소</td><td>스카이트레인 캐나다 라인 약 25분 (짐 많으면 택시 2대)</td></tr>
+<tr><td style="color:#0b7a83">9/16</td><td>① 다운타운 → ④ 츠와슨</td><td>캐나다 라인 + 620번 버스 약 1시간 15분</td></tr>
+<tr><td style="color:#1f63c6">9/16</td><td>④ 츠와슨 → ⑤ 스와츠 베이</td><td>BC 페리 걸어서 승선 1시간 35분</td></tr>
+<tr><td style="color:#0b7a83">9/16</td><td>⑤ → ⑥ 부차트 → ⑦ 이너하버</td><td>미리 부른 대형 택시(6인) 약 25분 + 35분</td></tr>
+<tr><td style="color:#0b7a83">9/16</td><td>⑦ 이너하버 → ⑤ 스와츠 베이</td><td>70번 버스 약 50분 또는 택시 35분</td></tr>
+<tr><td style="color:#e0457b">9/17</td><td>② 스탠리 파크 · ③ 그랜빌 아일랜드 → Ⓨ 공항</td><td>택시 · 캐나다 라인</td></tr></table></div>
+<div class="note">빅토리아 섬 안에서는 6명이 한 번에 타는 <b>대형 택시(밴) 예약</b>이 버스보다 훨씬 편해요. 버스 노선 번호와 페리 시간은 2027년에 다시 확인해요.</div>
+<a class="glink" href="https://claude.ai/artifact/87VbHKs7Agj49ZUrBCWecy" target="_blank" rel="noopener"><i>🗺️</i><div><b>더 자세한 공식 지도 보기</b><span>Parks Canada 지도 · 빅토리아 다운타운 지도 · 걷기 동선</span></div></a>
+</section>
+
+<section id="scen">
+<h2>교통: 로키는 렌터카, 바닷가는 대중교통</h2>
+<p class="lead">두 시나리오(A 대중교통 · B 렌터카)를 비교한 뒤, 각 지역에서 더 편한 방식을 골라 섞었어요.</p>
+<div class="pc2">
+<div class="b"><b style="color:#2f8a4c">🚐 로키 9/11–15 · 렌터카</b><ul><li>캘거리 공항에서 빌려 같은 공항에 반납 → 편도 요금 없음</li><li>새벽 호수, 아이스필드 경치 좋은 곳마다 정차</li><li>장보기·짐이 편함</li><li>6명 + 짐: <b>12인승 밴 1대</b> 또는 <b>SUV 2대</b></li></ul></div>
+<div class="a"><b style="color:#5b4bd1">🚆 밴쿠버 9/15–17 · 대중교통</b><ul><li>공항 ↔ 시내 스카이트레인</li><li>시내 주차가 비싸고 복잡</li><li>빅토리아는 걸어서 페리 탑승 (차량 예약 불필요)</li><li>섬 안은 대형 택시 예약</li></ul></div>
+</div>
+<details class="card" style="margin-top:10px"><summary style="font-weight:700;cursor:pointer">A · B 구간별 비교표 보기</summary>
+<table class="cmp" style="margin-top:8px">
+<tr><th></th><th class="ha">A 대중교통</th><th class="hb">B 렌터카</th></tr>
+<tr><td>공항 ↔ 캔모어</td><td>공항 셔틀 (예약, 약 1.5–2시간)</td><td><b>✔ 렌터카 1시간 10분</b></td></tr>
+<tr><td>캔모어 ↔ 밴프</td><td>Roam 3번 ($6)</td><td><b>✔ 차로 20분</b></td></tr>
+<tr><td>레이크루이스 · 모레인</td><td>Roam 8X + 호수 셔틀</td><td><b>✔ 파크앤라이드 + 셔틀</b></td></tr>
+<tr><td>아이스필드</td><td>당일 투어 버스</td><td><b>✔ 직접 드라이브</b></td></tr>
+<tr><td>밴쿠버 시내</td><td><b>✔ 스카이트레인 · 택시</b></td><td>주차 비쌈</td></tr>
+<tr><td>빅토리아</td><td><b>✔ 걸어서 페리 + 택시</b></td><td>차량 페리 예약 필요</td></tr></table></details>
 </section>
 
 <section id="plan">
 <h2>날짜별 일정</h2>
-<p class="lead">날짜를 누르면 이동하고, 사진 카드는 옆으로 넘기거나 눌러서 크게 볼 수 있어요.</p>
+<p class="lead">초록 <span class="tag t-car">렌터카</span>는 로키, 보라 <span class="tag t-bus">대중교통</span>은 밴쿠버 구간이에요. 사진 카드는 옆으로 넘기거나 눌러서 크게 볼 수 있어요.</p>
 <div class="days" id="days"></div>
 <div id="dayList"></div>
+</section>
+
+<section id="stay">
+<h2>에어비앤비로 지내기</h2>
+<p class="lead">호텔 대신 현지 집에서 지내는 경험. 다만 밴프 국립공원 안은 규칙이 엄격해서 지역마다 가능한 형태가 달라요.</p>
+<div class="rule"><h3>캔모어 <span class="pill ok">추천</span></h3><p>공원 바로 밖이라 집 한 채를 통째로 빌리는 숙소가 있어요. 단, 허가받은 <b>Tourist Home</b>이나 방 3개 이하 <b>B&amp;B</b>만 합법이고, 2025년 3월부터는 새 Tourist Home 허가를 내주지 않아 매물이 한정돼요. 6명이 지낼 방 3–4개짜리는 일찍 예약하세요.</p></div>
+<div class="rule"><h3>밴프 타운 <span class="pill lim">방만 가능</span></h3><p>집 전체 단기 임대는 금지예요. 허가받은 B&amp;B 가정집의 방 몇 개를 빌리는 형태만 있어요. 현지 가정 분위기는 좋지만 6명이 한집에 지내기는 어려워요.</p></div>
+<div class="rule"><h3>레이크루이스 <span class="pill no">없음</span></h3><p>에어비앤비 형태의 숙소가 사실상 없어요. 당일로 다녀와요.</p></div>
+<div class="rule"><h3>밴쿠버 <span class="pill lim">조건부</span></h3><p>집주인이 실제로 사는 집(주 거주지)만 단기 임대가 가능해요. 예약 화면에 <b>시 사업자 번호와 BC주 등록 번호</b>가 보여야 정식 숙소예요. 6명이 함께 쓸 큰 집은 드물어서 2팀으로 나눠 가까운 두 곳을 잡는 것도 방법이에요.</p></div>
+<div class="card"><div style="font-weight:700;margin-bottom:6px">우리 팀 숙소 고르는 기준</div>
+<ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.75">
+<li>침대 6개, 욕실 <b>2개 이상</b></li>
+<li>계단 적은 집, 1층 침실 1개 이상</li>
+<li>제대로 된 부엌 → 아침·도시락·저녁 1–2번은 직접 해 먹기 (채식 걱정 없음)</li>
+<li>캔모어: 대형 밴 주차 가능 · 밴쿠버: 스카이트레인역 걸어서 10분 이내 · 세탁기</li>
+<li>허가 번호가 적힌 숙소 · 무료 취소 기간 확인</li>
+</ul></div>
+</section>
+
+<section id="food">
+<h2>식사 계획</h2>
+<p class="lead">고기를 못 드시는 분이 계셔서 로키에서는 소고기·들소 대신 <b>채식과 생선</b>, 바닷가에서는 <b>해산물</b> 위주로 바꿨어요.</p>
+<div class="card" style="padding:6px 10px"><table class="meal">
+<tr><td>9/11</td><td>도착 늦음 → 캔모어 숙소에서 간단히 (미리 장보기 목록 공유)</td></tr>
+<tr><td>9/12</td><td><span class="vg">채식</span>밴프 채식 비스트로 점심 (Nourish 등) · <span class="sf">생선</span>저녁 연어·송어 메뉴 · 디저트 새스커툰 베리 파이</td></tr>
+<tr><td>9/13</td><td>숙소에서 도시락 · 레이크루이스 마을 Laggan's 베이커리 · <span class="sf">생선</span>저녁은 집에서 연어 구이</td></tr>
+<tr><td>9/14</td><td>아이스필드 센터 카페테리아 또는 도시락 · <span class="vg">채식</span>저녁 캔모어 아시아 음식점 (두부·채소 요리)</td></tr>
+<tr><td>9/15</td><td><span class="sf">해산물</span>밴쿠버 첫 저녁 — 굴, BC 연어, 해산물 차우더</td></tr>
+<tr><td>9/16</td><td><span class="vg">채식</span>부차트 애프터눈 티 (채식 메뉴 24시간 전 요청) · <span class="sf">해산물</span>피셔맨스 워프 할리벗 피시앤칩스</td></tr>
+<tr><td>9/17</td><td>그랜빌 아일랜드 마켓 — 과일, 훈제 연어(선물)</td></tr>
+</table></div>
+<div class="note">식당 주문 때 “No meat, please. Fish is OK.” 또는 “Vegetarian, please.” 라고 말하면 돼요. 육수(치킨 스톡)까지 피해야 하는지 미리 확인해 두면 좋아요.</div>
 </section>
 
 <section id="flights">
@@ -239,8 +498,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #7cc6
 <button data-f="all" aria-pressed="true">전체</button><button data-f="hw" aria-pressed="false">Hwang</button><button data-f="lim" aria-pressed="false">Lim</button><button data-f="yg" aria-pressed="false">Young</button>
 </div>
 <div id="flist"></div>
-<div class="note warn">캘거리 → 시애틀은 WestJet과 Alaska 직항이 있어요. 17:50 출발은 2026년 WestJet 예시 시간이고 편명은 아직 몰라요. 빅토리아 클리퍼와 BC 페리 시간도 2027년 9월 시간표가 나오면 다시 확인해야 해요.</div>
-<div class="note">YYC 캘거리 국제공항에는 미국 입국 사전심사(Preclearance)가 있어서, 미국 입국 심사를 캘거리에서 마치고 시애틀에는 국내선처럼 도착해요. 공항에 3시간 전 도착을 권장해요.</div>
+<div class="note warn">9/15 캘거리 → 밴쿠버는 WestJet·Air Canada가 하루 여러 편 있어요. 시간과 편명은 2027년 시간표가 나오면 정해요. BC 페리 시간도 2027년 9월 시간표로 다시 확인해야 해요.</div>
 </section>
 
 
@@ -252,18 +510,18 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #7cc6
 <ul class="chk" id="chk"></ul>
 <div style="font-weight:700;margin:20px 0 8px">검색 및 예약</div>
 <div class="links">
-<a href="https://www.koreanair.com">대한항공</a><a href="https://www.westjet.com">WestJet</a><a href="https://www.alaskaair.com">Alaska</a><a href="https://www.aa.com">American</a><a href="https://www.clippervacations.com">빅토리아 클리퍼</a><a href="https://www.bcferries.com">BC 페리</a><a href="https://esta.cbp.dhs.gov">ESTA (미국 공식)</a><a href="https://www.aircanada.com">Air Canada</a>
+<a href="https://www.koreanair.com">대한항공</a><a href="https://www.westjet.com">WestJet</a><a href="https://www.aircanada.com">Air Canada</a><a href="https://www.aa.com">American</a><a href="https://www.airbnb.com">에어비앤비</a><a href="https://reservation.pc.gc.ca">Parks Canada 셔틀</a><a href="https://roamtransit.com">Roam 버스</a><a href="https://www.banffjaspercollection.com">밴프 곤돌라</a><a href="https://www.bcferries.com">BC 페리</a><a href="https://www.butchartgardens.com">부차트 가든</a><a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta.html">캐나다 eTA (공식)</a>
 </div>
 </section>
 
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-labelledby="lbt"><div class="lbc"><div class="pimg" id="lbi"><button class="lbx" id="lbx" aria-label="닫기">✕</button></div><div class="lbb"><span class="cat" id="lbk"></span><h3 id="lbt"></h3><small id="lbe" style="color:var(--mute)"></small><p id="lbd"></p><small id="lbc" style="display:block;color:var(--mute);font-size:13px"></small><a id="lbl" href="#">원본 사진 · 저작자 · 라이선스 보기 ↗</a></div></div></div>
-<footer>Hwang · Lim · Young | CANADA 2027 · 확정<br>항공편, 배편과 관광 시간은 계획안이에요. 예약 전에 꼭 다시 확인하세요.<br>사진: Wikimedia Commons. 각 사진의 저작자와 라이선스는 사진을 눌러 원본 페이지에서 확인할 수 있어요. 사진을 불러오지 못하면 그림으로 대신 보여요. 2027년 수확 및 어획 상황은 달라질 수 있어요.</footer>
+<footer>Hwang · Lim · Young | CANADA 2027 · 1안 재제안<br>항공편, 배편과 관광 시간은 계획안이에요. 예약 전에 꼭 다시 확인하세요.<br>사진: Wikimedia Commons. 사진을 누르면 저작자와 원본을 볼 수 있어요. 사진을 불러오지 못하면 그림으로 대신 보여요.</footer>
 </div>
 
 <script>
 {
 const AP={ICN:'인천국제공항',YVR:'밴쿠버 국제공항',YYC:'캘거리 국제공항',SEA:'시애틀 타코마 국제공항',EWR:'뉴왁 리버티 국제공항',DFW:'달라스 포트워스 국제공항'};
-const T={hw:['Hwang','c-hw'],lim:['Lim','c-lim'],yg:['Young','c-yg'],all:['전원','t-all'],car:['렌터카','t-car'],fer:['배','t-fer']};
+const T={hw:['Hwang','c-hw'],lim:['Lim','c-lim'],yg:['Young','c-yg'],all:['전원','t-all'],car:['렌터카','t-car'],fer:['배','t-fer'],A:['A','t-a'],B:['B','t-b'],bus:['대중교통','t-bus']};
 const tag=k=>`<span class="tag ${T[k][1]}">${T[k][0]}</span>`;
 
 const CAT=['관광지','수산물','제철과일','특산물'];
@@ -305,7 +563,15 @@ const PI=[
 ['tea',3,'애프터눈 티','Afternoon tea','홍차와 스콘, 샌드위치, 디저트를 곁들이는 빅토리아의 영국식 문화.','tea','#c98a9a'],
 ['nanaimo',3,'나나이모 바','Nanaimo bars','밴쿠버섬 나나이모에서 이름을 얻은 초콜릿과 커스터드 디저트.','bar','#4a2c1e'],
 ['maple',3,'메이플 시럽','Maple syrup','캐나다 대표 선물. 주요 생산지는 동부이며 순수 메이플 시럽을 추천한다.','bottle','#b8641e'],
-['icewine',3,'아이스와인','Canadian icewine','얼어 있는 포도로 만드는 달콤한 와인. 9월 제철 수확품은 아니지만 선물용으로 좋다.','wine','#e0b23a']];
+['icewine',3,'아이스와인','Canadian icewine','얼어 있는 포도로 만드는 달콤한 와인. 9월 제철 수확품은 아니지만 선물용으로 좋다.','wine','#e0b23a'],
+['icefield',0,'아사바스카 빙하','Athabasca Glacier','컬럼비아 아이스필드에서 흘러내린 빙하. 설상차를 타고 빙하 위에 올라갈 수 있다.','lake','#6aa3c8'],
+['peyto',0,'페이토 호수','Peyto Lake','늑대 머리 모양의 청록색 빙하 호수. 주차장에서 전망대까지 왕복 약 30분.','lake','#1aa6a0'],
+['threesis',0,'쓰리 시스터즈','Three Sisters Canmore','캔모어를 상징하는 세 봉우리. 숙소 근처 보우강 산책로에서 잘 보인다.','lake','#5f7b8c'],
+['seawall',0,'스탠리 파크 씨월','Stanley Park Seawall','바다를 따라 이어지는 평지 산책로. 일부 구간만 걸어도 충분하다.','sails','#3b7fb0'],
+['gastown',0,'개스타운 증기시계','Gastown Steam Clock','밴쿠버 옛 거리의 증기시계. 15분마다 증기를 뿜는다.','street','#7a5a3a'],
+['bcferry',0,'BC 페리','BC Ferries','츠와슨–스와츠 베이 1시간 35분. 걸프 섬 사이 풍경과 운이 좋으면 고래도.','ship','#2f7fb8'],
+['veg',3,'채식 볼','Vegetarian bowl','곡물, 채소, 두부, 콩을 담은 한 그릇. 밴프·캔모어 채식 식당의 대표 메뉴.','bowl','#7aa04a'],
+['salmongrill',1,'연어 구이','Grilled salmon','에어비앤비 부엌에서 직접 굽기 좋은 BC 연어. 마트에서 쉽게 산다.','fish','#e3794a']];
 const PM={};PI.forEach(r=>PM[r[0]]={id:r[0],k:r[1],ko:r[2],en:r[3],d:r[4],m:r[5],c:r[6]});
 const MT='<path d="M0 78 L28 40 L46 58 L72 22 L98 60 L118 44 L160 80 V90 H0Z" fill="#5f7b8c"/><path d="M72 22 L80 32 L74 31 L68 36 L62 31Z M28 40 L34 48 L26 47Z" fill="#fff"/>';
 const SKY='<rect width="160" height="120" fill="#d6ecf6"/>';
@@ -338,7 +604,7 @@ tea:c=>`<rect width="160" height="120" fill="#f5ebee"/><path d="M40 60 q0 34 32 
 bar:c=>`<rect width="160" height="120" fill="#efe6da"/>${[[30,46],[86,56]].map(([x,y])=>`<rect x="${x}" y="${y}" width="46" height="12" fill="${c}"/><rect x="${x}" y="${y+12}" width="46" height="12" fill="#f4e2a8"/><rect x="${x}" y="${y+24}" width="46" height="12" fill="#8a6a3a"/>`).join('')}`,
 bottle:c=>`<rect width="160" height="120" fill="#f3e8d8"/><path d="M68 18 h24 v14 q20 8 20 30 v40 q0 8 -8 8 h-48 q-8 0 -8 -8 v-40 q0 -22 20 -30z" fill="${c}"/><rect x="66" y="12" width="28" height="8" rx="2" fill="#c8302a"/><rect x="56" y="62" width="48" height="26" rx="3" fill="#fff"/><path d="M80 68 l3 6 l6 -2 l-2 6 l5 3 l-8 2 v6 h-8 v-6 l-8 -2 l5 -3 l-2 -6 l6 2z" fill="#c8302a"/>`,
 wine:c=>`<rect width="160" height="120" fill="#f3ecd8"/><path d="M74 10 h12 v26 q12 6 12 22 v52 h-36 v-52 q0 -16 12 -22z" fill="#1f2a24"/><rect x="62" y="64" width="36" height="22" fill="${c}"/><path d="M118 56 q0 16 -12 16 q-12 0 -12 -16z" fill="${c}" stroke="#d8c890"/><path d="M106 72 v22 M98 94 h16" stroke="#c8b880" stroke-width="2"/>`};
-const PH={banffave:['Banff_Avenue_-_Cascade_Mountain01.jpg','Diderot (CC BY 2.5)'],gondola:['Canada,_Banff,_Sulphur_mountain_cable_car_-_panoramio.jpg','David Broad'],louise:['Lake_Louise_Canada.JPG','Martin Green (퍼블릭 도메인)'],moraine:['Moraine_Lake_17092005.jpg',''],needle:['Space_Needle_2011-07-04.jpg','Jordon Kalilich'],pike:['Pike_Place_Market_Center_Sign.jpg','Rickvaughn'],clipper:['Victoria_Clipper_1_in_Seattle.JPG','Barek (퍼블릭 도메인)'],harbour:['Inner_Harbour_and_British_Columbia_Parliament_Buildings,_Victoria,_at_dusk_20240828_1.jpg','DXR'],butchart:['Butchart-SunkenGardens.JPG','Mwoodbc (CC BY-SA 3.0)'],waterfront:['Canada_Place_in_Vancouver.jpg','Cliffano Subagio'],wharf:["Fisherman's_Wharf_Park,_Victoria,_British_Columbia_09.jpg",'Michal Klajban'],granville:['Granville_Island_Market_interior_01.jpg','Joe Mabel'],crab:['Dungeness_crab_at_fishermans_wharf.jpg','퍼블릭 도메인'],coho:['Salmon_coho_fish_oncorhynchus_kisutch.jpg','퍼블릭 도메인'],chinook:['Chinook_salmon_fish_catched.jpg','Tess McBride, USFWS (퍼블릭 도메인)'],halibut:['Pacific_Halibut.JPG','Jlikes2Fish'],sablefish:['4sablefish_500.jpg','NOAA (퍼블릭 도메인)'],oyster:['Pacific_oysters.jpg','Guido'],albacore:['Thunnus_alalunga_Cyprus.jpg','Joachim Langeneck'],apple:['Honeycrisp.jpg','Jonathunder'],pear:['Four_pears.jpg',''],peach:['Peaches_in_baskets.jpg',''],plum:['Pflaumen.JPG','Dinkum'],grape:['Concord_Grapes_on_vines.jpg','midiman'],blueberry:['Highbush_blueberries.jpg','Ryjil Christianson'],blackberry:['Blackberry_(Rubus_fruticosus).jpg','Ivar Leidus'],rainier:['Rainier_Cherries.JPG','Christopher Thomas'],beef:['Rib_eye_steak_-_400_gr.JPG','Number55'],bison:['Bison_Carpaccio_(8078305498).jpg','Jen Arrr (CC BY 2.0)'],saskatoon:['Saskatoonberry_pie.jpg','Elsie Hui (CC BY 2.0)'],chowder:['Clam_Chowder.JPG','Marlith'],cioppino:['Cioppino.jpg','Kelly Sue DeConnick'],smoked:['Smoked_Salmon.jpg','GEMalone'],coffee:['Original_Starbucks.jpg','Postdlf'],tea:['Tea_at_the_Rittenhouse_Hotel.jpg','joyosity'],nanaimo:['Nanaimo_bar.JPG','Stephanie Spencer'],maple:['Maple_syrup.jpg',''],icewine:['Ice_wine_Niagara_Falls_canada.jpg','Craig Hatfield (CC BY 2.0)']};
+const PH={banffave:['Banff_Avenue_-_Cascade_Mountain01.jpg','Diderot (CC BY 2.5)'],gondola:['Canada,_Banff,_Sulphur_mountain_cable_car_-_panoramio.jpg','David Broad'],louise:['Lake_Louise_Canada.JPG','Martin Green (퍼블릭 도메인)'],moraine:['Moraine_Lake_17092005.jpg',''],needle:['Space_Needle_2011-07-04.jpg','Jordon Kalilich'],pike:['Pike_Place_Market_Center_Sign.jpg','Rickvaughn'],clipper:['Victoria_Clipper_1_in_Seattle.JPG','Barek (퍼블릭 도메인)'],harbour:['Inner_Harbour_and_British_Columbia_Parliament_Buildings,_Victoria,_at_dusk_20240828_1.jpg','DXR'],butchart:['Butchart-SunkenGardens.JPG','Mwoodbc (CC BY-SA 3.0)'],waterfront:['Canada_Place_in_Vancouver.jpg','Cliffano Subagio'],wharf:["Fisherman's_Wharf_Park,_Victoria,_British_Columbia_09.jpg",'Michal Klajban'],granville:['Granville_Island_Market_interior_01.jpg','Joe Mabel'],crab:['Dungeness_crab_at_fishermans_wharf.jpg','퍼블릭 도메인'],coho:['Salmon_coho_fish_oncorhynchus_kisutch.jpg','퍼블릭 도메인'],chinook:['Chinook_salmon_fish_catched.jpg','Tess McBride, USFWS (퍼블릭 도메인)'],halibut:['Pacific_Halibut.JPG','Jlikes2Fish'],sablefish:['4sablefish_500.jpg','NOAA (퍼블릭 도메인)'],oyster:['Pacific_oysters.jpg','Guido'],albacore:['Thunnus_alalunga_Cyprus.jpg','Joachim Langeneck'],apple:['Honeycrisp.jpg','Jonathunder'],pear:['Four_pears.jpg',''],peach:['Peaches_in_baskets.jpg',''],plum:['Pflaumen.JPG','Dinkum'],grape:['Concord_Grapes_on_vines.jpg','midiman'],blueberry:['Highbush_blueberries.jpg','Ryjil Christianson'],blackberry:['Blackberry_(Rubus_fruticosus).jpg','Ivar Leidus'],rainier:['Rainier_Cherries.JPG','Christopher Thomas'],beef:['Rib_eye_steak_-_400_gr.JPG','Number55'],bison:['Bison_Carpaccio_(8078305498).jpg','Jen Arrr (CC BY 2.0)'],saskatoon:['Saskatoonberry_pie.jpg','Elsie Hui (CC BY 2.0)'],chowder:['Clam_Chowder.JPG','Marlith'],cioppino:['Cioppino.jpg','Kelly Sue DeConnick'],smoked:['Smoked_Salmon.jpg','GEMalone'],coffee:['Original_Starbucks.jpg','Postdlf'],tea:['Tea_at_the_Rittenhouse_Hotel.jpg','joyosity'],nanaimo:['Nanaimo_bar.JPG','Stephanie Spencer'],maple:['Maple_syrup.jpg',''],icewine:['Ice_wine_Niagara_Falls_canada.jpg','Craig Hatfield (CC BY 2.0)'],icefield:['Athabasca_Glacier_on_the_Columbia_Icefield.jpg','Ethan Sahagun'],peyto:['Peyto_Lake-Banff_NP-Canada.jpg',''],seawall:['Along_the_Seawall,_Vancouver_(8298200103).jpg','popejon2'],gastown:['Gastown_Steam_Clock.jpg','Abhinaba Basu'],threesis:['Three_Sisters_Rockey_Mountains_Canmore.jpg','Bhasker Garudadri'],bcferry:['BC_Ferries_MV_Spirit_of_British_Columbia.jpg','Blue Bus Fan'],veg:['BuddhaBowlLot.jpg','PizzaMan'],salmongrill:['Grilled_salmon_20161230_124113.jpg','MB-one']};
 const FP=(f,w)=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(f)+'?width='+w;
 const art=(p,w=640)=>`<svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${MOT[p.m](p.c)}</svg><img src="${PH[p.id]?FP(PH[p.id][0],w):'images/'+p.id+'.jpg'}" alt="${p.ko}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`;
 const wm=p=>PH[p.id]?'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(PH[p.id][0]):'https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search='+encodeURIComponent(p.en);
@@ -347,38 +613,84 @@ return `<div class="gal"><div class="gh"><b>${label} <span style="display:inline
 <div class="rail" id="r${key}">${ids.map(id=>{const p=PM[id];return `<button class="pc" data-p="${id}"><div class="pimg">${art(p)}</div><div class="pb"><span class="cat k${p.k}">${CAT[p.k]}</span><b>${p.ko}</b><small>${p.en}</small><p>${p.d}</p></div></button>`}).join('')}</div></div>`}
 
 const days=[
-{d:'9/11',w:'토',t:'인천 → 밴쿠버 → 캘거리 → 밴프',sub:'세 팀 합류의 날',stay:'밴프',items:[
+{d:'9/11',w:'토',t:'인천 → 밴쿠버 → 캘거리 → 캔모어',sub:'세 팀 합류 · 렌터카 출발',stay:'캔모어',items:[
 ['08:21','',['yg'],'DFW 달라스 포트워스 국제공항 출발','AA1415'],
 ['10:45','',['yg'],'YVR 밴쿠버 국제공항 도착, 입국 및 수하물 수령'],
 ['12:35','ICN 18:45 출발',['hw'],'YVR 밴쿠버 국제공항 도착','KE71'],
 ['12:35','~15:40',['hw','yg'],'Hwang팀 입국·수하물 수령 후 Young과 국내선 체크인'],
 ['15:40','→ 18:10',['hw','yg'],'YVR → YYC 캘거리 국제공항 함께 이동','WS120'],
-['18:30','~19:00',['lim'],'YYC 캘거리 국제공항에서 Lim팀과 합류'],
-['19:00','~21:00',['car'],'렌터카로 밴프 이동, 호텔 체크인']],
-note:'Hwang팀 환승 여유는 3시간 5분이에요. 지연에 대비해 17:40 WS124도 후보로 고려해요.'},
-{d:'9/12',w:'일',t:'레이크 루이스 · 모레인 레이크',sub:'빙하와 에메랄드빛 호수',stay:'밴프',items:[
-['08:00','',['car'],'밴프 출발'],['09:00','~11:30',[],'레이크 루이스 산책'],['11:30','',[],'점심 (레이크 루이스)'],['13:00','~15:30',[],'모레인 레이크'],['16:00','~17:30',['car'],'밴프 복귀'],['18:00','',[],'밴프 다운타운 산책 · 저녁 (앨버타 소고기 스테이크)']],see:['banffave','louise','moraine'],eat:['beef'],
-note:'모레인 레이크는 셔틀을 미리 예약해야 해요.'},
-{d:'9/13',w:'월',t:'컬럼비아 아이스필드',sub:'아이스필드 파크웨이 드라이브',stay:'밴프',items:[
-['07:30','',['car'],'밴프 출발'],['09:00','',[],'보우 레이크'],['10:00','',[],'페이토 레이크'],['12:00','~15:00',[],'컬럼비아 아이스필드 · 점심 및 빙하 관광'],['15:00','~18:30',['car'],'밴프 복귀'],['19:00','',[],'저녁 (들소 스테이크)']],eat:['bison'],
-note:'애서배스카 빙하 투어는 미리 예약해요.'},
-{d:'9/14',w:'화',t:'밴프 오전 → 시애틀',sub:'곤돌라 보고 미국으로',stay:'시애틀',items:[
-['08:00','',[],'체크아웃, 짐 싣기'],['08:30','~10:30',[],'밴프 곤돌라 · 설퍼산 전망대'],['10:45','~11:45',[],'보우 폭포 · 밴프 스프링스 호텔'],['12:00','',[],'다운타운 점심 · 디저트로 새스커툰 베리 파이'],['13:15','~14:45',['car'],'YYC 캘거리 국제공항으로 이동 (약 1시간 30분), 렌터카 반납'],['14:50','',['all'],'체크인 · 미국 입국 사전심사'],['17:50','→ 18:45',['all'],'YYC → SEA 시애틀 타코마 국제공항 (후보)','WestJet'],['20:00','',[],'시애틀 시내 호텔 체크인 · 늦은 저녁 (은대구 미소구이)']],see:['gondola'],eat:['saskatoon','sablefish'],
-note:'SEA 시애틀 타코마 국제공항에서 시내까지는 경전철(Link)이나 택시로 갈 수 있어요. 짐이 많으면 대형 택시를 권해요.'},
-{d:'9/15',w:'수',t:'시애틀 하루 관광',sub:'시내 핵심 코스',stay:'시애틀',items:[
-['09:00','~10:30',[],'파이크 플레이스 마켓 · 스타벅스 1호점 · 제철 과일 구경'],['10:30','~12:00',[],'워터프런트 · 시애틀 그레이트 휠'],['12:00','',[],'점심 (클램 차우더)'],['14:00','~17:00',[],'스페이스 니들 · 치훌리 가든 앤 글래스'],['17:30','',[],'케리 파크 전망대에서 스카이라인'],['18:30','',[],'저녁 (던지니스 크랩 · 치오피노 · 굴)']],see:['pike','needle'],eat:['coffee','chowder','crab','cioppino','oyster','albacore','apple','pear','grape','plum','blackberry','rainier'],
-note:'다음 날 아침 배가 일찍 출발하니 짐은 미리 정리해 두세요.'},
-{d:'9/16',w:'목',t:'시애틀 → 빅토리아 → 밴쿠버',sub:'배 타고 국경 넘기',stay:'밴쿠버',items:[
-['06:45','',[],'체크아웃, 클리퍼 터미널(Pier 69) 도착 · 1시간 전'],['08:00','→ 10:45',['fer'],'시애틀 → 빅토리아 이너 하버 (약 2시간 45분)','빅토리아 클리퍼'],['10:45','',[],'캐나다 입국 심사'],['11:00','~12:30',[],'이너 하버, 주의사당, 엠프레스 호텔 → 피셔맨스 워프 점심 (할리벗 피시앤칩스)'],['13:00','~16:00',[],'부차트 가든 (셔틀 또는 택시) · 애프터눈 티'],['16:15','',[],'스와츠 베이 터미널로 이동 (약 20분)'],['17:00','→ 18:35',['fer'],'스와츠 베이 → 츠와센 (후보)','BC 페리'],['19:30','',[],'밴쿠버 시내 호텔 체크인 · 저녁 (연어 요리)']],see:['clipper','harbour','wharf','butchart'],eat:['halibut','tea','nanaimo','coho','chinook'],
-note:'부차트 가든은 스와츠 베이 페리 터미널과 가까워서 동선이 좋아요. 클리퍼는 위탁 짐에 요금이 붙으니 짐을 미리 확인하세요.'},
+['18:30','~19:00',['lim','car'],'Lim팀이 미리 인수한 렌터카로 공항에서 합류'],
+['19:15','~20:30',['car'],'캔모어로 이동 (약 1시간 10분) · 가는 길에 마트 장보기'],
+['20:45','',[],'캔모어 에어비앤비 체크인 · 간단한 저녁']],see:['threesis'],
+note:'Hwang팀 환승 여유는 3시간 5분이에요. 지연에 대비해 17:40 WS124도 후보로 고려해요. Lim팀은 9/10 캘거리 도착 후 9/11 낮에 차를 인수해요.'},
+{d:'9/12',w:'일',t:'밴프 타운 · 쉬운 날',sub:'시차 적응하며 곤돌라와 온천',stay:'캔모어',items:[
+['08:30','',[],'숙소에서 아침'],
+['09:30','',['car'],'차로 곤돌라 주차장 (약 25분)'],
+['10:00','~12:30',[],'밴프 곤돌라 · 설퍼산 정상 보드워크'],
+['12:45','',[],'점심 · 밴프 채식 비스트로'],
+['14:00','~15:30',['car'],'케이브 앤 베이슨 국립역사지 · 습지 보드워크 (평지)'],
+['15:45','~16:45',[],'보우 폭포 · 서프라이즈 코너 전망'],
+['17:00','',[],'밴프 애비뉴 산책 · 기념품'],
+['18:30','',[],'저녁 · 생선 또는 채식 메뉴'],
+['20:00','',['car'],'(선택) 어퍼 핫스프링스 후 캔모어 귀가']],see:['gondola','banffave'],eat:['veg','saskatoon'],
+note:'첫날은 고도와 시차 때문에 무리하지 않는 코스예요. 곤돌라는 시간 지정 예약을 미리 해 두세요.'},
+{d:'9/13',w:'월',t:'모레인 레이크 · 레이크 루이스',sub:'빙하 호수 두 곳',stay:'캔모어',items:[
+['06:30','',[],'아침 · 도시락 준비 (숙소 부엌)'],
+['07:00','',['car'],'레이크루이스 파크앤라이드로 (약 55분, 무료 주차)'],
+['08:15','',[],'Parks Canada 셔틀로 모레인 레이크 (예약 필수)'],
+['08:30','~10:30',[],'모레인 레이크 · 록파일 전망 (30분) · 호숫가 산책'],
+['10:45','',[],'호수 연결 셔틀 → 레이크 루이스'],
+['11:15','~13:00',[],'레이크 루이스 호숫가 산책 · 샤토 레이크 루이스에서 차 한 잔'],
+['13:15','',[],'셔틀로 주차장 → 레이크루이스 마을 베이커리 점심'],
+['14:30','~16:00',['car'],'보우밸리 파크웨이 경치 길로 귀가 (차량 통제 구간이면 1번 고속도로)'],
+['18:30','',[],'저녁 · 숙소에서 연어 구이와 샐러드']],see:['moraine','louise'],eat:['salmongrill'],
+note:'모레인 레이크는 개인 차가 들어갈 수 없어요. 차는 파크앤라이드에 두고 셔틀을 타요. 아침 빛이 좋아서 모레인을 먼저 보는 순서예요.'},
+{d:'9/14',w:'화',t:'아이스필드 파크웨이 드라이브',sub:'빙하와 호수',stay:'캔모어',items:[
+['07:00','',['car'],'캔모어 출발 · 레이크루이스에서 주유 (이후 약 80 km 주유소 없음)'],
+['08:45','',[],'⑤ 보우 레이크'],
+['09:30','~10:15',[],'⑥ 페이토 레이크 전망대 (왕복 30분)'],
+['10:45','',[],'⑦ 미스타야 캐니언 (선택, 돌아올 때 오르막)'],
+['11:30','',[],'⑧ 사스캐처원 리버 크로싱 휴식'],
+['12:45','~15:00',[],'⑨ 컬럼비아 아이스필드 · 점심 · 아사바스카 빙하 설상차'],
+['15:00','~18:30',['car'],'같은 길로 귀가 · 워터파울 호수에서 사진'],
+['19:00','',[],'저녁 · 캔모어 아시아 음식점 (두부·채소 요리)']],see:['peyto','icefield'],eat:['veg'],
+note:'이 도로는 휴대폰이 거의 안 터져요. 지도를 미리 저장하고 겉옷, 물, 간식을 챙기세요. 운전자는 1시간마다 교대해요.'},
+{d:'9/15',w:'수',t:'캔모어 → 캘거리 → 밴쿠버',sub:'산에서 바다로 · 차 반납',stay:'밴쿠버',items:[
+['08:00','',[],'아침 · 에어비앤비 체크아웃 (설거지·쓰레기 정리 규칙 확인)'],
+['09:00','~10:30',[],'캔모어 보우강 산책로 · 쓰리 시스터즈 전망'],
+['11:00','~12:30',['car'],'YYC 캘거리 국제공항으로 이동 · 주유 후 렌터카 반납'],
+['15:00','→ 15:30',['all'],'YYC → YVR 밴쿠버 (약 1시간 30분, 시간대 1시간 늦어짐)','편명 미정'],
+['16:15','',['bus'],'캐나다 라인 스카이트레인으로 시내 (약 25분) · 짐 많으면 택시 2대'],
+['17:30','',[],'밴쿠버 에어비앤비 체크인'],
+['19:00','',['bus'],'개스타운 산책 · 저녁 해산물 (굴, BC 연어)']],see:['gastown'],eat:['oyster','coho'],
+note:'밴쿠버부터는 차 없이 다녀요. 숙소는 스카이트레인역 근처로 잡으면 편해요.'},
+{d:'9/16',w:'목',t:'빅토리아 당일',sub:'버스 + 페리 + 택시',stay:'밴쿠버',items:[
+['06:45','',['bus'],'캐나다 라인 + 620번 버스로 츠와슨 터미널 (약 1시간 15분)'],
+['09:00','→ 10:35',['fer'],'츠와슨 → 스와츠 베이 (걸어서 승선, 1시간 35분)','BC 페리'],
+['10:45','',['bus'],'미리 예약한 대형 택시로 부차트 가든 (약 25분)'],
+['11:15','~13:45',[],'부차트 가든 · 다이닝룸 애프터눈 티 점심 (채식 메뉴)'],
+['14:00','',['bus'],'택시로 빅토리아 이너하버 (약 35분)'],
+['14:45','~17:00',[],'이너 하버 · 주의사당 · 엠프레스 호텔 → 하버 페리로 피셔맨스 워프'],
+['17:00','',[],'이른 저녁 · 할리벗 피시앤칩스'],
+['17:45','',['bus'],'택시 또는 70번 버스로 스와츠 베이'],
+['19:00','→ 20:35',['fer'],'스와츠 베이 → 츠와슨','BC 페리'],
+['20:45','~22:00',['bus'],'620번 버스 + 캐나다 라인으로 숙소']],see:['bcferry','butchart','harbour','wharf'],eat:['tea','halibut','chowder'],
+note:'하루가 길어요. 피곤하면 부차트를 빼고 시내만 보거나, 돌아올 때 택시를 타세요. 페리와 버스 시간은 2027년 9월 시간표로 다시 확인해요.'},
 {d:'9/17',w:'금',t:'밴쿠버 오전 → 각 팀 귀국',sub:'밴쿠버 → 인천 / 뉴왁 / 달라스',stay:'귀국',items:[
-['08:00','',[],'아침 식사, 체크아웃'],['08:30','~10:15',['hw','lim'],'캐나다 플레이스 워터프런트 → 그랜빌 아일랜드 마켓 (과일 · 선물 쇼핑)'],['08:45','',['yg'],'Young팀 먼저 YVR 밴쿠버 국제공항 도착 (미국 입국 사전심사)'],['11:00','',['hw','lim'],'YVR 밴쿠버 국제공항 도착'],['11:45','',['yg'],'DFW 달라스행 출발 (후보)','AA1415'],['14:20','',['hw'],'ICN 인천행 출발 (예정)','KE72'],['15:25','',['lim'],'EWR 뉴왁행 출발 (후보)','AC546'],['17:50','9/18',['hw'],'ICN 인천국제공항 도착']],see:['waterfront','granville'],eat:['smoked','maple','icewine','peach','blueberry']}
+['08:00','',[],'아침, 체크아웃'],
+['08:15','',['yg','bus'],'Young팀 먼저 YVR 밴쿠버 국제공항 (미국 입국 사전심사)'],
+['08:30','~10:15',['hw','lim'],'스탠리 파크 씨월 일부 산책 또는 그랜빌 아일랜드 마켓 (과일 · 선물)'],
+['10:30','~11:00',['hw','lim','bus'],'택시 또는 캐나다 라인으로 YVR 밴쿠버 국제공항'],
+['11:45','',['yg'],'DFW 달라스행 출발 (후보)','AA1415'],
+['14:20','',['hw'],'ICN 인천행 출발','KE72'],
+['15:25','',['lim'],'EWR 뉴왁행 출발 (후보)','AC546']],see:['seawall','granville','waterfront'],eat:['smoked','maple','nanaimo'],
+note:'미국으로 가는 Lim팀·Young팀은 밴쿠버 공항에서 미국 입국 심사를 미리 받아요. 출발 3시간 전 도착을 권장해요.'}
 ];
 document.getElementById('sum').innerHTML=days.map((x,i)=>`<li><a class="d" href="#day${i}">${x.d}</a><a href="#day${i}">${x.t}</a><span class="s">${x.stay}</span></li>`).join('');
 document.getElementById('days').innerHTML=days.map((x,i)=>`<a href="#day${i}" class="${x.n?'new':''}"><small>${x.w}요일</small><b>${x.d}</b></a>`).join('');
 document.getElementById('dayList').innerHTML=days.map((x,i)=>`<article class="day ${x.n?'new':''}" id="day${i}">
 <div class="dh"><div><div class="n">${x.d} (${x.w}) · DAY ${i+1}</div><h3>${x.t}</h3><div style="font-size:13px;color:var(--mute)">${x.sub}</div></div><span class="stay">숙박 · ${x.stay}</span></div>
-<ol class="tl">${x.items.map(it=>`<li><div class="tm">${it[0]}${it[1]?`<small>${it[1]}</small>`:''}</div><div class="ev">${it[2].map(tag).join('')}${it[3]}${it[4]?`<span class="fl">${it[4]}</span>`:''}</div></li>`).join('')}</ol>
+<ol class="tl">${x.items.map(it=>`<li${it[5]?` data-sc="${it[5]}"`:''}><div class="tm">${it[0]}${it[1]?`<small>${it[1]}</small>`:''}</div><div class="ev">${it[2].map(tag).join('')}${it[3]}${it[4]?`<span class="fl">${it[4]}</span>`:''}</div></li>`).join('')}</ol>
 ${rail(x.see,'볼거리',i)}${rail(x.eat,'먹거리 · 제철',i+'e')}
 ${x.note?`<div class="note">${x.note}</div>`:''}</article>`).join('');
 
@@ -400,9 +712,9 @@ const fl=[
 {d:'9/11',who:['hw'],no:'KE71',a:['ICN','18:45'],b:['YVR','12:35'],dur:'9시간 50분',s:'ok'},
 {d:'9/11',who:['yg'],no:'AA1415',a:['DFW','08:21'],b:['YVR','10:45'],dur:'4시간 24분',s:'c'},
 {d:'9/11',who:['hw','yg'],no:'WS120',a:['YVR','15:40'],b:['YYC','18:10'],dur:'1시간 30분',s:'c'},
-{d:'9/14',who:['hw','lim','yg'],no:'WestJet (편명 미정)',a:['YYC','17:50'],b:['SEA','18:45'],dur:'1시간 55분',s:'n'},
-{d:'9/16',who:['hw','lim','yg'],no:'빅토리아 클리퍼',a:['시애틀','08:00'],b:['빅토리아','10:45'],dur:'약 2시간 45분',s:'n',ship:1},
-{d:'9/16',who:['hw','lim','yg'],no:'BC 페리',a:['스와츠베이','17:00'],b:['츠와센','18:35'],dur:'1시간 35분',s:'n',ship:1},
+{d:'9/15',who:['hw','lim','yg'],no:'편명 미정',a:['YYC','15:00'],b:['YVR','15:30'],dur:'약 1시간 30분',s:'n'},
+{d:'9/16',who:['hw','lim','yg'],no:'BC 페리',a:['츠와슨','09:00'],b:['스와츠베이','10:35'],dur:'1시간 35분',s:'n',ship:1},
+{d:'9/16',who:['hw','lim','yg'],no:'BC 페리',a:['스와츠베이','19:00'],b:['츠와슨','20:35'],dur:'1시간 35분',s:'n',ship:1},
 {d:'9/17',who:['yg'],no:'AA1415',a:['YVR','11:45'],b:['DFW','17:57'],dur:'4시간 12분',s:'c'},
 {d:'9/17',who:['hw'],no:'KE72',a:['YVR','14:20'],b:['ICN','17:50 +1일'],dur:'11시간 30분',s:'ok'},
 {d:'9/17',who:['lim'],no:'AC546',a:['YVR','15:25'],b:['EWR','23:46'],dur:'5시간 21분',s:'c'}];
@@ -438,13 +750,13 @@ const steps=[['yvr',-26,-16,'① 9/11'],['yyc',-8,34,'② 9/14'],['sea',10,20,'�
 s+=steps.map(([k,dx,dy,t])=>{const[x,y]=pt(k);return `<text x="${x+dx}" y="${y+dy}" font-size="11" fill="#5b6b76" text-anchor="${dx<0?'end':'start'}">${t}</text>`}).join('');
 const ms=document.getElementById('mapsvg');if(ms)ms.innerHTML=s;
 
-const prep=[['항공권 (국제선·국내선, 캘거리 → 시애틀)',1],['여권 및 캐나다 입국 자격 (eTA 해당 여부)',0],['Hwang팀 미국 ESTA 신청',1],['렌터카 (9/14 캘거리 공항 반납)',1],['숙소: 밴프 3박 (9/11–14)',1],['숙소: 시애틀 2박 (9/14–16)',1],['숙소: 밴쿠버 1박 (9/16–17)',1],['국립공원 패스',0],['밴프 곤돌라',0],['모레인 레이크 셔틀',0],['컬럼비아 아이스필드 빙하 투어',0],['스페이스 니들 · 치훌리 가든 입장권',1],['빅토리아 클리퍼 (시애틀 → 빅토리아)',1],['BC 페리 (스와츠 베이 → 츠와센)',1],['부차트 가든 (애프터눈 티 예약)',1],['여행자 보험',0]];
-let done={};try{done=JSON.parse(localStorage.getItem('ca27prepB')||'{}')}catch(e){}
+const prep=[['항공권 (국제선 · 9/11 YVR→YYC · 9/15 YYC→YVR)',1],['여권 · 캐나다 eTA (Hwang팀) / 입국 자격 확인',0],['렌터카: 12인승 밴 또는 SUV 2대 (YYC 9/11 인수 · 9/15 반납)',1],['운전자 등록 (2–3명) · 한국 국제운전면허증',1],['캔모어 에어비앤비 4박 (허가 번호 · 욕실 2개 · 6인 · 주차)',1],['밴쿠버 에어비앤비 2박 (등록 번호 · 스카이트레인역 근처)',1],['국립공원 패스',0],['밴프 곤돌라 시간 예약',0],['모레인 · 레이크 루이스 셔틀 예약',1],['아이스필드 설상차 예약',1],['빅토리아 섬 대형 택시(6인) 예약',1],['부차트 가든 애프터눈 티 (채식 메뉴 24시간 전 요청)',1],['교통카드: 밴쿠버 Compass 카드 또는 비접촉 카드 결제',0],['식당 예약 시 “고기 없이” 요청 메모',0],['여행자 보험 (렌터카 보험 포함 여부 확인)',0]];
+let done={};try{done=JSON.parse(localStorage.getItem('ca27prepM1')||'{}')}catch(e){}
 const chk=document.getElementById('chk');
 chk.innerHTML=prep.map((p,i)=>`<li><label><input type="checkbox" id="p${i}" ${done[i]?'checked':''}><span>${p[0]}</span></label></li>`).join('');
 const prog=()=>{const n=prep.filter((_,i)=>done[i]).length;document.getElementById('progBar').style.width=(n/prep.length*100)+'%';
 document.getElementById('progTxt').textContent=`${prep.length}개 중 ${n}개 완료 · 체크는 이 휴대폰에 기억돼요.`};
-chk.addEventListener('change',e=>{const i=e.target.id.slice(1);done[i]=e.target.checked;try{localStorage.setItem('ca27prepB',JSON.stringify(done))}catch(_){}prog()});
+chk.addEventListener('change',e=>{const i=e.target.id.slice(1);done[i]=e.target.checked;try{localStorage.setItem('ca27prepM1',JSON.stringify(done))}catch(_){}prog()});
 prog();
 
 const dd=Math.ceil((new Date(2027,8,11)-new Date(new Date().toDateString()))/864e5);
