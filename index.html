@@ -174,7 +174,25 @@ body.sA .onlyB,body.sB .onlyA{display:none}
 .cmp th,.cmp td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
 .cmp th{font-size:12.5px;color:var(--mute);background:var(--soft)}
 .cmp td:first-child{font-weight:700;width:24%}
-.cmp.rt td:first-child{width:46px;white-space:nowrap}.cmp.rt td:nth-child(3){width:30%;font-size:12.5px;color:#4a5a65}.cmp .ha{color:#5b4bd1}.cmp .hb{color:#2f8a4c}
+.cmp.rt td:first-child{width:46px;white-space:nowrap}.cmp.rt td:nth-child(3){width:30%;font-size:12.5px;color:#4a5a65}.kv{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed #d6e6db;font-size:13.5px}.kv:last-child{border:0}.kv span{color:var(--mute);flex:none}.kv b{text-align:right;font-weight:600}
+.hcards{display:grid;gap:12px;margin:12px 0}
+.hc{border:1px solid var(--line);border-radius:16px;padding:14px;background:#fff;position:relative}
+.hc.top{border:2px solid #1d6b38;background:linear-gradient(180deg,#f2faf5,#fff 40%)}
+.hrib{display:inline-block;font-size:12px;font-weight:800;color:#fff;background:#1d6b38;border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.hrib.g{background:#5b6b76}
+.hc h3{margin:0 0 6px;font-size:16px;line-height:1.35}
+.hmeta{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}.hmeta span{font-size:12px;background:var(--soft);border-radius:6px;padding:2px 7px;color:#33414b}
+.hc p{margin:0 0 8px;font-size:14px;line-height:1.6}
+.hnote{font-size:13px;color:#8a4b00;background:#fff6e8;border-radius:8px;padding:6px 9px;margin-bottom:8px}
+.hbtn{display:flex;gap:8px;flex-wrap:wrap}.hbtn a{flex:1;text-align:center;text-decoration:none;background:#14212b;color:#fff;font-weight:700;font-size:14px;border-radius:10px;padding:10px 12px}.hbtn a.s{background:#fff;color:#14212b;border:1px solid var(--line);flex:0 0 auto}
+.cl{display:block;font-size:14px;margin:8px 0}.cl b{float:right;color:var(--lake)}.cl input{width:100%;accent-color:var(--lake);margin-top:6px}
+.cpre{display:flex;gap:6px;margin:4px 0 10px}.cpre button{flex:1;border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 2px;font:600 12.5px inherit;font-family:inherit;color:var(--ink)}.cpre button.on{background:var(--lake);color:#fff;border-color:var(--lake)}
+.crow{display:flex;justify-content:space-between;font-size:14px;padding:6px 0;border-bottom:1px solid var(--line)}.crow span{color:var(--mute)}.crow.tot{font-size:17px;border-bottom:2px solid var(--ink)}.crow.tot span{color:var(--ink);font-weight:800}
+.split{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}.split div{background:var(--soft);border-radius:10px;padding:8px;text-align:center}.split i{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;color:#fff;font-style:normal;font-weight:800;font-size:12px}.split span{display:block;font-size:12px;color:var(--mute);margin-top:3px}.split b{display:block;font-size:15px}
+.areas{display:grid;gap:8px}.area{border:1px solid var(--line);border-radius:14px;padding:12px}.area.best{border:2px solid #1d6b38;background:#f4faf6}.ah{display:flex;justify-content:space-between;align-items:center;gap:8px}.ah b{font-size:15px}.ah .pill{font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 9px;color:#fff;white-space:nowrap}.area p{margin:6px 0 8px;font-size:13.8px;line-height:1.6}
+.fitrow{display:grid;grid-template-columns:auto 1fr;gap:4px 8px;align-items:center;font-size:11.5px;color:var(--mute)}.fitrow i{display:block;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--lake) var(--w),#e9eef1 var(--w))}
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mini2{border:1px solid var(--line);border-radius:12px;padding:10px}.mini2 b{display:block;font-size:14px}.mini2 span{font-size:12.5px;color:var(--mute)}
+.cmp .ha{color:#5b4bd1}.cmp .hb{color:#2f8a4c}
 .pc2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .pc2>div{border-radius:12px;padding:10px 12px;font-size:13.5px}
 .pc2 .a{background:#efedfc}.pc2 .b{background:#eaf6ee}
@@ -224,7 +242,7 @@ body.sA .onlyB,body.sB .onlyA{display:none}
 </header>
 
 <nav aria-label="섹션"><div class="in">
-<a href="#overview">개요</a><a href="#maps">지도</a><a href="#scen">교통</a><a href="#plan">일정</a><a href="#stay">에어비앤비</a><a href="#food">식사</a><a href="#flights">이동편</a><a href="#prep">준비</a>
+<a href="#overview">개요</a><a href="#maps">지도</a><a href="#scen">교통</a><a href="#plan">일정</a><a href="#canmore">캔모어 숙박</a><a href="#vanstay">밴쿠버 숙박</a><a href="#stay">숙소 규정</a><a href="#food">식사</a><a href="#flights">이동편</a><a href="#prep">준비</a>
 </div></nav>
 
 <section id="overview">
@@ -474,6 +492,184 @@ body.sA .onlyB,body.sB .onlyA{display:none}
 <li>캔모어: 대형 밴 주차 가능 · 밴쿠버: 스카이트레인역 걸어서 10분 이내 · 세탁기</li>
 <li>허가 번호가 적힌 숙소 · 무료 취소 기간 확인</li>
 </ul></div>
+</section>
+
+<section id="canmore">
+<h2>캔모어 숙박 (9/11–15, 4박)</h2>
+<p class="lead">6명이 한집에 지내는 기준이에요. 실제 검색해서 확인되는 숙소만 골랐고, 사진은 각 링크에서 보세요. 2027년 9월 예약 가능 여부와 실제 가격은 아직 알 수 없어요.</p>
+
+<div class="card" style="background:#f4f9f6;border-color:#cfe5d6">
+<div style="font-weight:800;margin-bottom:6px">고르는 기준 (우리 팀)</div>
+<div class="kv"><span>침실</span><b>3개 이상 · 4개면 각 팀 방 + 여유</b></div>
+<div class="kv"><span>욕실</span><b>2개 이상 (3개 이상이면 아침이 편함)</b></div>
+<div class="kv"><span>계단</span><b>타운하우스는 3–4층 계단이 많음 → 1층 침실 확인</b></div>
+<div class="kv"><span>주차</span><b>12인승 밴은 실내 주차장 높이 제한 확인</b></div>
+<div class="kv"><span>허가</span><b>설명에 Canmore 허가 번호(예: RES-xxxxx)</b></div>
+<div class="kv"><span>취소</span><b>무료 취소 기간이 긴 숙소</b></div>
+</div>
+
+<div class="hcards">
+<article class="hc top"><div class="hrib">1순위 · 6명에 가장 넉넉</div>
+<h3>Miner's Peak – Private Hot Tub – 4Bed/4Bath</h3>
+<div class="hmeta"><span>타운하우스</span><span>최대 8명</span><span>침실 4</span><span>욕실 3.5</span><span>슈퍼호스트</span></div>
+<p>오픈형 주방·거실과 큰 벽난로, 8인용 <b>개인 온수 욕조</b>와 가스 BBQ가 있는 테라스. 각 팀이 방을 따로 쓰고도 한 칸이 남아요. 에어컨은 6/15–9/15만 운영.</p>
+<div class="hnote">⚠ 타운하우스라 층간 계단이 있어요. 1층 침실 여부를 호스트에게 확인.</div>
+<div class="hbtn"><a href="https://www.airbnb.com/rooms/689032998625329590" target="_blank" rel="noopener">사진 보기 · Airbnb →</a></div></article>
+
+<article class="hc"><div class="hrib g">2순위 · 개울과 숲 전망</div>
+<h3>Creekside Retreat With Views | Walk to Downtown</h3>
+<div class="hmeta"><span>콘도</span><span>침실 3</span><span>욕실 3</span><span>온수 욕조</span><span>주차</span></div>
+<p>큰 창으로 산, 나무, 개울이 보이는 3침실 숙소. 시내까지 걸어서 가고, 세탁기·헬스장·온수 욕조가 있어요. 체크인 16시, 체크아웃 11시.</p>
+<div class="hbtn"><a href="https://www.expedia.com/Canmore-Hotels-Executive-Condo-3-Bed-3-Bath.h114469976.Hotel-Information" target="_blank" rel="noopener">사진 보기 · Expedia →</a><a class="s" href="https://www.airbnb.com/s/Canmore--Alberta--Canada/homes?query=Creekside%20Retreat%20With%20Views" target="_blank" rel="noopener">Airbnb에서 찾기</a></div></article>
+
+<article class="hc"><div class="hrib g">옥상 온수 욕조</div>
+<h3>Rundleview – Impeccable Design and Private Hot Tub</h3>
+<div class="hmeta"><span>타운하우스</span><span>침실 3</span><span>욕실 3.5</span><span>개인 온수 욕조</span></div>
+<p>맨 위층이 주방·식당·거실이고 옥상 데크에 개인 온수 욕조. 키패드 셀프 체크인, 시내 식당·카페까지 걸어서.</p>
+<div class="hnote">⚠ 호스트가 계단이 많아 거동이 불편한 분께는 맞지 않는다고 적어 두었어요.</div>
+<div class="hbtn"><a href="https://www.airbnb.com/rooms/45452648" target="_blank" rel="noopener">사진 보기 · Airbnb →</a></div></article>
+
+<article class="hc"><div class="hrib g">쓰리 시스터즈 전망</div>
+<h3>Rooftop Oasis – private hot tub, 3BR, sleeps 8 (ML4)</h3>
+<div class="hmeta"><span>타운하우스</span><span>최대 8명</span><span>침실 3 (모두 욕실 딸림)</span><span>욕실 3.5</span></div>
+<p>옥상 발코니의 4인용 개인 온수 욕조에서 쓰리 시스터즈가 정면으로 보여요. 차고 1대 + 무료 길가 주차.</p>
+<div class="hnote">⚠ 여러 층 구조라 계단을 올라야 해요.</div>
+<div class="hbtn"><a href="https://www.vrbo.com/en-gb/p4211559vb" target="_blank" rel="noopener">사진 보기 · Vrbo →</a></div></article>
+
+<article class="hc"><div class="hrib g">넓은 펜트하우스</div>
+<h3>“Rocky Mountain High” – Private hot tub!</h3>
+<div class="hmeta"><span>아파트</span><span>최대 8명</span><span>침실 3</span><span>욕실 2</span><span>약 2,000 sq ft</span></div>
+<p>파노라마 산 전망 펜트하우스. 옥상 데크 개인 온수 욕조, 벽난로, 호텔 수영장 이용. 아파트형이라 타운하우스보다 계단 부담이 적을 수 있어요(엘리베이터 확인).</p>
+<div class="hbtn"><a href="https://www.airbnb.com/rooms/34976186" target="_blank" rel="noopener">사진 보기 · Airbnb →</a></div></article>
+
+<article class="hc"><div class="hrib g">밴프에 가장 가까움</div>
+<h3>Panorama Stay – Banff Gate, Hot Tub, BBQ</h3>
+<div class="hmeta"><span>타운하우스</span><span>최대 9명</span><span>침실 3</span><span>욕실 2.5</span><span>★ 4.85 · 후기 86</span></div>
+<p>캔모어 서쪽 하비 하이츠(Harvie Heights), 밴프 공원 입구 바로 앞. 런들산·쓰리 시스터즈 전망, 공용 온수 욕조, 세탁기, BBQ. 매일 밴프·레이크루이스로 다니기엔 가장 짧은 거리예요. 단 주차는 1대.</p>
+<div class="hbtn"><a href="https://www.airbnb.com/rooms/1317769031708670087" target="_blank" rel="noopener">사진 보기 · Airbnb →</a></div></article>
+</div>
+
+<div class="card">
+<div style="font-weight:800;margin-bottom:4px">Airbnb 말고 직접 예약하는 대안</div>
+<p style="margin:0 0 6px;font-size:14px">Spring Creek Vacations(캔모어 Spring Creek 지구)는 허가받은 숙박시설이라 규정 걱정이 없어요. <b>4침실 빌라</b>는 약 180 m², 욕실 3개, 최대 8명, 개인 야외 온수 욕조가 있어요. 1층에 식료품점·카페가 있는 Tamarack Lodge 콘도도 있어요.</p>
+<div class="hbtn"><a href="https://hotels.com/ho2448014592/the-tamarack-lodge-canmore-canada" target="_blank" rel="noopener">객실 사진 · Hotels.com →</a></div>
+</div>
+
+<div class="card" id="calc">
+<div style="font-weight:800">4박 예상 숙박비 계산</div>
+<p class="note" style="margin:6px 0 10px">견적이 아니라 예산용 추정이에요. 캐나다 달러(CAD) 기준.</p>
+<label class="cl">1박 요금 <b id="cNv">C$700</b><input type="range" id="cN" min="400" max="1200" step="25" value="700"></label>
+<div class="cpre"><button data-v="550">알뜰 C$550</button><button data-v="700" class="on">보통 C$700</button><button data-v="900">좋은 전망 C$900</button></div>
+<label class="cl">청소비 (1회) <b id="cCv">C$250</b><input type="range" id="cC" min="0" max="500" step="25" value="250"></label>
+<div class="crow"><span>숙박 4박</span><b id="cq1"></b></div>
+<div class="crow"><span>청소비</span><b id="cq2"></b></div>
+<div class="crow"><span>Airbnb 서비스 수수료 (약 14%)</span><b id="cq3"></b></div>
+<div class="crow"><span>앨버타 관광세 6% + GST 5%</span><b id="cq4"></b></div>
+<div class="crow tot"><span>4박 합계</span><b id="cq5"></b></div>
+<div class="crow"><span>미화 환산 (1 CAD ≈ 0.72 USD 가정)</span><b id="cq6"></b></div>
+<div class="split"><div><i class="c-hw">H</i><span>Hwang팀 3명</span><b id="cs1"></b></div><div><i class="c-lim">L</i><span>Lim팀 2명</span><b id="cs2"></b></div><div><i class="c-yg">Y</i><span>Young팀 1명</span><b id="cs3"></b></div></div>
+<p class="note" style="margin:8px 0 0">인원수 비례 분담 · 1인당 <b id="cpp"></b></p>
+</div>
+<div class="note">가격 근거: Expedia 집계상 캔모어 휴가용 숙소의 <b>9월 평균 1박 요금은 약 $462</b>(2인 기준 기본요금)이고, 침실 3–4개 + 온수 욕조 + 전망 숙소는 이보다 높아 C$550–900로 잡았어요. 앨버타 관광세는 2026년 4월부터 4%에서 6%로 올랐어요.</div>
+
+<h3 style="font-size:17px;margin:20px 0 6px">숙소 주변 아침·저녁 산책</h3>
+<div class="two2">
+<div class="mini2"><b>폴리스맨스 크릭 보드워크</b><span>시내 한가운데 개울 따라 평지 나무길 · 30분</span></div>
+<div class="mini2"><b>보우강 산책로</b><span>강변 평지 · 쓰리 시스터즈 사진 · 40분</span></div>
+<div class="mini2"><b>쿼리 레이크</b><span>차로 5분 · 호수 한 바퀴 평지 · 일출 반영</span></div>
+<div class="mini2"><b>그라시 호수</b><span>오르막 있는 하이킹 · 컨디션 좋은 분만</span></div>
+</div>
+</section>
+
+<section id="vanstay">
+<h2>밴쿠버 숙박 (9/15–17, 2박)</h2>
+<p class="lead">9/16 빅토리아는 당일치기라 빅토리아 숙소는 잡지 않고, <b>밴쿠버 한 곳에서 2박</b>해요. 여섯 명이 짐을 들고 숙소를 옮길 필요가 없고, 9/16에는 가벼운 가방만 들고 나가면 돼요.</p>
+
+<div class="card" style="background:#fff7ec;border-color:#f1d9ab">
+<div style="font-weight:800;margin-bottom:4px">밴쿠버 에어비앤비 규칙 — 꼭 확인</div>
+<p style="margin:0;font-size:14px;line-height:1.65">집주인이 <b>실제로 사는 집(주 거주지)</b>만 단기 임대할 수 있고, 모든 숙소 광고에 <b>시 사업자 번호</b>를 적어야 해요. 그래서 6명이 쓸 침실 3개짜리 집은 많지 않고, 번호가 없는 숙소는 예약 후 취소될 위험이 있어요. 침실 2개짜리 <b>스위트 호텔 2실</b>(부엌 있음)은 이 규칙과 상관없어서 가장 안전한 대안이에요.</p>
+</div>
+
+<h3 style="font-size:17px;margin:18px 0 8px">지역 고르기 — 우리 동선 기준</h3>
+<div class="areas">
+<div class="area best"><div class="ah"><b>① 예일타운 · 폴스 크릭</b><span class="pill ok">교통 1순위</span></div>
+<p>캐나다 라인 <b>Yaletown–Roundhouse역</b>에서 공항까지 환승 없이, 9/16 츠와슨행 620번 버스 타는 Bridgeport역까지도 한 번에 가요. 수변 산책로, 해산물 식당, 작은 아쿠아버스로 그랜빌 아일랜드까지.</p>
+<div class="fitrow"><span>공항</span><i style="--w:95%"></i><span>페리 방향</span><i style="--w:90%"></i><span>전망</span><i style="--w:70%"></i></div></div>
+<div class="area"><div class="ah"><b>② 콜 하버</b><span class="pill lim">전망 1순위</span></div>
+<p>요트 항구와 노스쇼어 산이 보이는 고층 콘도 지역. 스탠리 파크 씨월이 바로 앞이라 아침 산책에 최고. 공항은 Waterfront역에서 캐나다 라인.</p>
+<div class="fitrow"><span>공항</span><i style="--w:80%"></i><span>페리 방향</span><i style="--w:70%"></i><span>전망</span><i style="--w:98%"></i></div></div>
+<div class="area"><div class="ah"><b>③ 웨스트엔드 · 잉글리시 베이</b><span class="pill lim">분위기</span></div>
+<p>해변 석양, 덴먼·롭슨 거리 식당과 카페, 스탠리 파크 입구. 가장 가까운 역이 걸어서 15분 정도라 짐 들고는 택시가 편해요.</p>
+<div class="fitrow"><span>공항</span><i style="--w:60%"></i><span>페리 방향</span><i style="--w:55%"></i><span>전망</span><i style="--w:85%"></i></div></div>
+<div class="area"><div class="ah"><b>④ 리치먼드 · 스티브스턴</b><span class="pill no">비추천</span></div>
+<p>어촌 분위기와 수산물, 공항·페리 터미널과는 가까워요. 하지만 9/15 저녁, 9/17 오전 시내 관광에는 멀고, 차 없이 다니기엔 불편해요.</p>
+<div class="fitrow"><span>공항</span><i style="--w:98%"></i><span>페리 방향</span><i style="--w:85%"></i><span>전망</span><i style="--w:45%"></i></div></div>
+</div>
+
+<h3 style="font-size:17px;margin:20px 0 8px">실제 숙소 후보</h3>
+<div class="hcards">
+<article class="hc top"><div class="hrib">1순위 · 규칙 걱정 없음</div>
+<h3>Carmana Hotel &amp; Suites — 2침실 스위트 × 2실</h3>
+<div class="hmeta"><span>스위트 호텔</span><span>2침실 약 819 sq ft</span><span>전 객실 부엌</span><span>롭슨 거리 5분</span></div>
+<p>Hwang팀 1실, Lim+Young팀 1실로 나눠 써요. <b>모든 스위트에 완전한 부엌</b>이 있어 아침을 직접 해 먹을 수 있고, 워터프런트·콜 하버까지 걸어서 15분 안쪽이에요. 2025년 9월 숙박객도 “밴쿠버에 에어비앤비가 없어 이 호텔 2침실 스위트를 잡았는데 아주 만족”이라는 후기를 남겼어요.</p>
+<div class="hbtn"><a href="https://www.expedia.com/Vancouver-Hotels-Carmana-Plaza.h793788.Hotel-Information" target="_blank" rel="noopener">사진 보기 · Expedia →</a></div></article>
+
+<article class="hc"><div class="hrib g">스탠리 파크 옆</div>
+<h3>Times Square Suites Hotel (웨스트엔드)</h3>
+<div class="hmeta"><span>아파트형 호텔</span><span>1·2침실 스위트</span><span>부엌 · 세탁기</span><span>옥상 테라스</span></div>
+<p>롭슨·덴먼 모퉁이, 스탠리 파크와 잉글리시 베이까지 걸어서. 스위트마다 세탁기·건조기·벽난로가 있고 옥상 데크에서 콜 하버와 그라우스산이 보여요. 2침실 + 1침실 조합 추천.</p>
+<div class="hnote">⚠ 만 19세 이상만 예약 가능 · 주차 하루 C$30(우리는 차 없음)</div>
+<div class="hbtn"><a href="https://www.destinationvancouver.com/places-to-stay/times-square-suites-hotel" target="_blank" rel="noopener">사진 보기 · Destination Vancouver →</a></div></article>
+
+<article class="hc"><div class="hrib g">35층 파노라마</div>
+<h3>Patio in the Sky Penthouse</h3>
+<div class="hmeta"><span>콘도 · Airbnb</span><span>최대 6명</span><span>침실 3</span><span>욕실 2</span><span>★ 4.93 · 후기 73</span></div>
+<p>35층에서 콜 하버, 산, 폴스 크릭이 270도로 보여요. 수영장, 스마트락 셀프 체크인.</p>
+<div class="hbtn"><a href="https://www.airbnb.ca/rooms/622217" target="_blank" rel="noopener">사진 보기 · Airbnb →</a></div></article>
+
+<article class="hc"><div class="hrib g">폴스 크릭 전망</div>
+<h3>3-Bed, 2-Bath Condo with Pool &amp; Scenic Views</h3>
+<div class="hmeta"><span>아파트 · Airbnb</span><span>최대 6명</span><span>침실 3</span><span>욕실 2</span><span>★ 4.76 · 후기 161</span></div>
+<p>폴스 크릭 물가가 보이는 3침실. 열린 구조의 거실·주방. 후기가 많아 검증된 편이에요.</p>
+<div class="hbtn"><a href="https://www.airbnb.co.uk/rooms/53868586" target="_blank" rel="noopener">사진 보기 · Airbnb →</a></div></article>
+
+<article class="hc"><div class="hrib g">예일타운 펜트하우스</div>
+<h3>Yaletown Oceanview Luxe Penthouse</h3>
+<div class="hmeta"><span>Vrbo</span><span>최대 6명</span><span>침실 3</span><span>욕실 3</span><span>차고 주차</span></div>
+<p>예일타운 고층, 모든 방에서 바다·물 전망. 욕실이 3개라 6명 아침 준비가 편해요. 캐나다 라인 역과도 가까운 동네.</p>
+<div class="hbtn"><a href="https://www.vrbo.com/en-sg/p5132661vb" target="_blank" rel="noopener">사진 보기 · Vrbo →</a></div></article>
+
+<article class="hc"><div class="hrib g">슈퍼호스트 13년</div>
+<h3>Sky High 3BR/2BTH – Spectacular Views</h3>
+<div class="hmeta"><span>콘도 · Airbnb</span><span>최대 6명</span><span>침실 2 + 덴(3번째 방)</span><span>욕실 2</span></div>
+<p>약 950 sq ft. 세 번째 방이 ‘덴’(작은 방)이라 Young팀 1명이 쓰기 좋아요. 체크인 16시, 체크아웃 11시.</p>
+<div class="hbtn"><a href="https://airbnb.com/rooms/18581544" target="_blank" rel="noopener">사진 보기 · Airbnb →</a></div></article>
+</div>
+
+<div class="card" id="vcalc">
+<div style="font-weight:800">2박 예상 숙박비 계산</div>
+<p class="note" style="margin:6px 0 10px">예산용 추정이에요. 캐나다 달러(CAD) 기준.</p>
+<div class="cpre" id="vType"><button data-t="h" class="on">스위트 호텔 2실</button><button data-t="a">Airbnb 3침실</button></div>
+<label class="cl">1박 요금 (전체) <b id="vNv"></b><input type="range" id="vN" min="400" max="1400" step="25" value="750"></label>
+<div class="cpre" id="vPre"><button data-v="600">알뜰 C$600</button><button data-v="750">보통 C$750</button><button data-v="1000">전망 C$1,000</button></div>
+<div class="crow"><span>숙박 2박</span><b id="vq1"></b></div>
+<div class="crow"><span>청소비</span><b id="vq2"></b></div>
+<div class="crow"><span>Airbnb 서비스 수수료 (약 14%)</span><b id="vq3"></b></div>
+<div class="crow"><span>숙박세 약 19% (PST·MRDT·GST)</span><b id="vq4"></b></div>
+<div class="crow tot"><span>2박 합계</span><b id="vq5"></b></div>
+<div class="crow"><span>미화 환산 (1 CAD ≈ 0.72 USD)</span><b id="vq6"></b></div>
+<div class="split"><div><i class="c-hw">H</i><span>Hwang팀 3명</span><b id="vs1"></b></div><div><i class="c-lim">L</i><span>Lim팀 2명</span><b id="vs2"></b></div><div><i class="c-yg">Y</i><span>Young팀 1명</span><b id="vs3"></b></div></div>
+<p class="note" style="margin:8px 0 0">1인당 <b id="vpp"></b> · 호텔 2실은 방별로 나눠 내도 돼요.</p>
+</div>
+<div class="note">근거: Expedia 집계로 밴쿠버 호텔 <b>9월 평균 1박은 약 37–38만 원</b>(1실, 2인)이에요. 2실 또는 침실 3개 콘도로 잡아 C$600–1,000로 계산했어요. 밴쿠버 숙박에는 PST 8%, MRDT 3%, 2030년 1월까지 붙는 Major Events MRDT 2.5%가 더해지고, 그 합계에 GST 5%가 다시 붙어요.</div>
+
+<h3 style="font-size:17px;margin:20px 0 6px">숙소 주변 아침·저녁</h3>
+<div class="two2">
+<div class="mini2"><b>스탠리 파크 씨월</b><span>바닷가 평지 산책로 · 원하는 만큼만</span></div>
+<div class="mini2"><b>폴스 크릭 아쿠아버스</b><span>작은 물택시로 그랜빌 아일랜드까지</span></div>
+<div class="mini2"><b>개스타운</b><span>증기시계 · 옛 거리 저녁 산책</span></div>
+<div class="mini2"><b>잉글리시 베이 석양</b><span>9월 일몰은 저녁 7시 반 전후</span></div>
+</div>
 </section>
 
 <section id="food">
@@ -767,5 +963,25 @@ const spy=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)lin
 links.forEach(a=>{const t=document.querySelector(a.getAttribute('href'));if(t)spy.observe(t)});
 }
 </script>
-</body>
+<script>
+(function(){const N=document.getElementById('cN'),Cl=document.getElementById('cC');if(!N)return;
+const f=v=>'C$'+Math.round(v).toLocaleString('en-US');const u=v=>'US$'+Math.round(v).toLocaleString('en-US');
+function calc(){const n=+N.value,c=+Cl.value,base=n*4,fee=(base+c)*0.14,tax=(base+c+fee)*0.11,t=base+c+fee+tax;
+document.getElementById('cNv').textContent=f(n);document.getElementById('cCv').textContent=f(c);
+document.getElementById('cq1').textContent=f(base);document.getElementById('cq2').textContent=f(c);document.getElementById('cq3').textContent=f(fee);document.getElementById('cq4').textContent=f(tax);document.getElementById('cq5').textContent=f(t);document.getElementById('cq6').textContent='약 '+u(t*0.72);
+document.getElementById('cs1').textContent=f(t/2);document.getElementById('cs2').textContent=f(t/3);document.getElementById('cs3').textContent=f(t/6);document.getElementById('cpp').textContent=f(t/6)+' (약 '+u(t/6*0.72)+')';
+document.querySelectorAll('.cpre button').forEach(b=>b.classList.toggle('on',+b.dataset.v===n))}
+N.addEventListener('input',calc);Cl.addEventListener('input',calc);
+document.querySelectorAll('.cpre button').forEach(b=>b.addEventListener('click',()=>{N.value=b.dataset.v;calc()}));calc()})();
+(function(){const N=document.getElementById('vN');if(!N)return;let T='h';
+const f=v=>'C$'+Math.round(v).toLocaleString('en-US'),u=v=>'US$'+Math.round(v).toLocaleString('en-US'),$=id=>document.getElementById(id);
+function calc(){const n=+N.value,base=n*2,cl=T==='a'?200:0,fee=T==='a'?(base+cl)*0.14:0,tax=(base+cl)*0.19,t=base+cl+fee+tax;
+$('vNv').textContent=f(n);$('vq1').textContent=f(base);$('vq2').textContent=cl?f(cl):'없음';$('vq3').textContent=fee?f(fee):'없음';$('vq4').textContent=f(tax);$('vq5').textContent=f(t);$('vq6').textContent='약 '+u(t*0.72);
+$('vs1').textContent=f(t/2);$('vs2').textContent=f(t/3);$('vs3').textContent=f(t/6);$('vpp').textContent=f(t/6)+' (약 '+u(t/6*0.72)+')';
+document.querySelectorAll('#vPre button').forEach(b=>b.classList.toggle('on',+b.dataset.v===n));
+document.querySelectorAll('#vType button').forEach(b=>b.classList.toggle('on',b.dataset.t===T))}
+N.addEventListener('input',calc);
+document.querySelectorAll('#vPre button').forEach(b=>b.addEventListener('click',()=>{N.value=b.dataset.v;calc()}));
+document.querySelectorAll('#vType button').forEach(b=>b.addEventListener('click',()=>{T=b.dataset.t;calc()}));calc()})();
+</script></body>
 </html>
