@@ -191,6 +191,21 @@ body.sA .onlyB,body.sB .onlyA{display:none}
 .split{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}.split div{background:var(--soft);border-radius:10px;padding:8px;text-align:center}.split i{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;color:#fff;font-style:normal;font-weight:800;font-size:12px}.split span{display:block;font-size:12px;color:var(--mute);margin-top:3px}.split b{display:block;font-size:15px}
 .areas{display:grid;gap:8px}.area{border:1px solid var(--line);border-radius:14px;padding:12px}.area.best{border:2px solid #1d6b38;background:#f4faf6}.ah{display:flex;justify-content:space-between;align-items:center;gap:8px}.ah b{font-size:15px}.ah .pill{font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 9px;color:#fff;white-space:nowrap}.area p{margin:6px 0 8px;font-size:13.8px;line-height:1.6}
 .fitrow{display:grid;grid-template-columns:auto 1fr;gap:4px 8px;align-items:center;font-size:11.5px;color:var(--mute)}.fitrow i{display:block;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--lake) var(--w),#e9eef1 var(--w))}
+.cmpwrap{overflow-x:auto;margin:12px -4px;-webkit-overflow-scrolling:touch}
+.cmpx{border-collapse:collapse;font-size:12.5px;min-width:620px}
+.cmpx th,.cmpx td{padding:8px 7px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.cmpx th{font-size:12.5px;background:var(--soft)}.cmpx th small{font-weight:500;color:var(--mute)}
+.cmpx td:first-child{position:sticky;left:0;background:#fff;font-weight:700;color:var(--mute);white-space:nowrap}
+.cmpx a{color:var(--lake);font-weight:700}.cmpx .w{background:#eef8f1}.cmpx th.w{background:#d7efdf;color:#14532d}.cmpx .bad{color:#a3261e}
+.drv{border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.dh2,.dr{display:grid;grid-template-columns:118px 1fr 1fr;gap:8px;align-items:center;font-size:12.5px;padding:4px 0}
+.dh2 b{font-size:12px;color:var(--mute)}.dr span{color:#33414b}
+.dr i{font-style:normal;font-size:11.5px;font-weight:800;color:#fff;background:#1d6b38;border-radius:6px;padding:3px 6px;width:max(var(--w),40px);white-space:nowrap}
+.dr i.b{background:#7a8691}
+.dr.tot{border-top:1px solid var(--line);margin-top:4px;padding-top:8px}.dr.tot b{font-size:13px}
+.qbar{border:1px solid var(--line);border-radius:14px;padding:10px 12px}.qr{display:grid;grid-template-columns:120px 1fr 74px;gap:8px;align-items:center;padding:5px 0;font-size:12.5px}.qr span small{display:block;color:var(--mute);font-size:11px}.qr i{font-style:normal;font-weight:800;font-size:12px;color:#fff;background:#1d6b38;border-radius:6px;padding:4px 7px;width:var(--w)}.qr i.b{background:#a3261e}.qr i.g{background:#9aa3ad}.qr em{font-style:normal;font-size:11.5px;color:var(--mute);text-align:right}
+.rank{display:grid;gap:8px}.rk{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:start;border:1px solid var(--line);border-radius:14px;padding:11px 12px}.rk.top{border:2px solid #1d6b38;background:#f3faf5}.rk.alt{background:#fafafa;border-style:dashed}.rk>b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#14212b;color:#fff;font-size:14px}.rk.top>b{background:#1d6b38}.rk h4{margin:0 0 2px;font-size:14.5px}.rk p{margin:0;font-size:12.8px;color:#33414b}.rk p.why{color:var(--mute);margin-top:3px}.rk em{font-style:normal;font-weight:800;font-size:15px;text-align:right;white-space:nowrap}.rk em small{display:block;font-weight:600;font-size:11.5px;color:var(--mute)}
+.tip2{background:#fff7ec;border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.7;margin:10px 0}
 .two2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mini2{border:1px solid var(--line);border-radius:12px;padding:10px}.mini2 b{display:block;font-size:14px}.mini2 span{font-size:12.5px;color:var(--mute)}
 .cmp .ha{color:#5b4bd1}.cmp .hb{color:#2f8a4c}
 .pc2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
@@ -495,7 +510,32 @@ body.sA .onlyB,body.sB .onlyA{display:none}
 
 <section id="canmore">
 <h2>캔모어 숙박 (9/11–15, 4박)</h2>
-<p class="lead">6명이 한집에 지내는 기준이에요. 실제 검색해서 확인되는 숙소만 골랐고, 사진은 각 링크에서 보세요. 2027년 9월 예약 가능 여부와 실제 가격은 아직 알 수 없어요.</p>
+<p class="lead">6명이 한집에 지내는 기준이에요. 실제 검색해서 확인되는 숙소만 골랐고, 사진은 각 링크에서 보세요. 2027년 9월 예약 가능 여부와 실제 가격은 아직 알 수 없어요.</p><div class="card" id="pick" style="border:2px solid #1d6b38">
+<div style="font-size:13px;font-weight:800;color:#1d6b38">캔모어 최종 비교 · 9/11–15 · 6명 · 허가 번호 확인 (12/6)</div>
+<div style="font-size:19px;font-weight:800;margin:4px 0 6px">1순위 El Refugio · $3,035</div>
+<p style="margin:0;font-size:14px;line-height:1.65">허가 번호가 확인된 숙소만 남겼어요(예약이 끝난 Ascent Lodge 제외). El Refugio는 허가가 있고, 2개 층이라 계단이 가장 적어요. 에어컨, 욕실 2.5개, 차 2대 주차까지 되고, 같은 조건의 숙소 중 가장 싸요. 다만 친구 두 분은 2층 침대 아래 칸에서 자야 해요. 그게 불편하면 <b>2순위 타운홈(+$350)</b>은 모두 일반 침대예요.</p>
+</div>
+<p class="note" style="margin:10px 0 0">우리 구성: <b>부부 2쌍 + 2명</b> → 방 3개(2명이 한 방) 또는 4개. 금액은 Airbnb의 9/11–15 · 4박 총액(수수료 포함, USD)이에요.</p>
+
+<h3 style="font-size:16px;margin:12px 0 6px">추천 순위 (허가 번호 확인된 곳만)</h3>
+<div class="rank">
+<div class="rk top"><b>1</b><div><h4>El Refugio – 남향 큰 데크 타운하우스</h4><p>침실 3 · 침대 6 · 욕실 2.5 · ★4.96 (178) · RES-09688</p><p class="why">2개 층(위층 거실·주방·안방 / 아래층 방 2개) · 에어컨 · 집 안 세탁기 · 진입로 주차 2대 · 시내 걸어서 10–15분. 침대: 킹 / 퀸 / 2층 침대 2세트.</p><div class="hbtn" style="margin-top:8px"><a href="https://www.airbnb.com/rooms/48241850" target="_blank" rel="noopener">사진 보기 · Airbnb →</a></div></div><em>$3,035<small>1인 $506</small></em></div>
+<div class="rk"><b>2</b><div><h4>Mountain View 3BR 타운홈</h4><p>침실 3 · 침대 6 · 욕실 2 · ★4.93 (165) · RES-09689</p><p class="why">침대가 우리 구성에 딱 맞아요: 킹 / 퀸 2개 / 퀸 → 친구 두 분도 각자 퀸. 단 3개 층이라 계단이 더 많고, 지정 주차는 1자리(방문자·길가 주차 가능). 무료 취소 8/12까지.</p><div class="hbtn" style="margin-top:8px"><a href="https://www.airbnb.com/rooms/1068426826781105371" target="_blank" rel="noopener">사진 보기 · Airbnb →</a></div></div><em>$3,385<small>1인 $564</small></em></div>
+<div class="rk"><b>3</b><div><h4>Spacious Premier Mtn Retreat (Spring Creek)</h4><p>침실 3 + 덴 · 침대 4 · 욕실 2 · ★5.0 (61) · RES-10459</p><p class="why">주차장에 엘리베이터가 있어 짐 옮기기가 가장 쉬워요. 단 받은 견적이 1명 기준이라 6명 금액을 다시 확인해야 해요.</p><div class="hbtn" style="margin-top:8px"><a href="https://www.airbnb.com/rooms/1005235153109513385" target="_blank" rel="noopener">사진 보기 · Airbnb →</a></div></div><em>$3,547+<small>6명 재확인</small></em></div>
+<div class="rk"><b>4</b><div><h4>The Grandview Residence</h4><p>침실 3 · 침대 3 · 욕실 3.5 (방마다 욕실) · ★5.0 (13) · RES 10415</p><p class="why">방마다 욕실이 있어 편하지만 가장 비싸고, 친구 두 분이 퀸 침대 하나를 같이 써야 해요. 후기도 13개뿐.</p><div class="hbtn" style="margin-top:8px"><a href="https://www.airbnb.com/rooms/1734879843692088056" target="_blank" rel="noopener">사진 보기 · Airbnb →</a></div></div><em>$4,834<small>1인 $806</small></em></div>
+</div>
+
+
+<h3 style="font-size:16px;margin:16px 0 6px">팀별 분담 (인원 비례, USD)</h3>
+<div class="cmpwrap"><table class="cmpx" style="min-width:0;width:100%">
+<tr><th></th><th>Hwang 3명</th><th>Lim 2명</th><th>Young 1명</th></tr>
+<tr><td>1순위 $3,035</td><td>$1,518</td><td>$1,012</td><td>$506</td></tr>
+<tr><td>2순위 $3,385</td><td>$1,693</td><td>$1,128</td><td>$564</td></tr>
+</table></div>
+
+<div class="tip2"><b>1순위 예약 전에 호스트에게 물어볼 것</b><br>· 2층 침대가 성인용(트윈 이상)인지, 아래 칸 2개를 쓸 수 있는지<br>· 위·아래층 사이 계단 수<br>· 무료 취소 마감일</div>
+<p class="note">캔모어 안의 숙소는 어디든 밴프 곤돌라 약 25분, 레이크루이스 주차장 약 55분, 아이스필드 약 2시간 45분, 캘거리 공항 약 1시간 10분으로 거의 같아요. 허가 번호가 확인되지 않은 숙소는 모두 뺐어요.</p>
+<h3 style="font-size:16px;margin:20px 0 6px">그 밖의 후보</h3>
 
 <div class="card" style="background:#f4f9f6;border-color:#cfe5d6">
 <div style="font-weight:800;margin-bottom:6px">고르는 기준 (우리 팀)</div>
@@ -508,50 +548,12 @@ body.sA .onlyB,body.sB .onlyA{display:none}
 </div>
 
 <div class="hcards">
-<article class="hc top"><div class="hrib">1순위 · 6명에 가장 넉넉</div>
-<h3>Miner's Peak – Private Hot Tub – 4Bed/4Bath</h3>
-<div class="hmeta"><span>타운하우스</span><span>최대 8명</span><span>침실 4</span><span>욕실 3.5</span><span>슈퍼호스트</span></div>
-<p>오픈형 주방·거실과 큰 벽난로, 8인용 <b>개인 온수 욕조</b>와 가스 BBQ가 있는 테라스. 각 팀이 방을 따로 쓰고도 한 칸이 남아요. 에어컨은 6/15–9/15만 운영.</p>
-<div class="hnote">⚠ 타운하우스라 층간 계단이 있어요. 1층 침실 여부를 호스트에게 확인.</div>
-<div class="hbtn"><a href="https://www.airbnb.com/rooms/689032998625329590" target="_blank" rel="noopener">사진 보기 · Airbnb →</a></div></article>
-
-<article class="hc"><div class="hrib g">2순위 · 개울과 숲 전망</div>
-<h3>Creekside Retreat With Views | Walk to Downtown</h3>
-<div class="hmeta"><span>콘도</span><span>침실 3</span><span>욕실 3</span><span>온수 욕조</span><span>주차</span></div>
-<p>큰 창으로 산, 나무, 개울이 보이는 3침실 숙소. 시내까지 걸어서 가고, 세탁기·헬스장·온수 욕조가 있어요. 체크인 16시, 체크아웃 11시.</p>
-<div class="hbtn"><a href="https://www.expedia.com/Canmore-Hotels-Executive-Condo-3-Bed-3-Bath.h114469976.Hotel-Information" target="_blank" rel="noopener">사진 보기 · Expedia →</a><a class="s" href="https://www.airbnb.com/s/Canmore--Alberta--Canada/homes?query=Creekside%20Retreat%20With%20Views" target="_blank" rel="noopener">Airbnb에서 찾기</a></div></article>
-
-<article class="hc"><div class="hrib g">옥상 온수 욕조</div>
+<article class="hc"><div class="hrib g">옥상 온수 욕조 · RES-09716</div>
 <h3>Rundleview – Impeccable Design and Private Hot Tub</h3>
 <div class="hmeta"><span>타운하우스</span><span>침실 3</span><span>욕실 3.5</span><span>개인 온수 욕조</span></div>
 <p>맨 위층이 주방·식당·거실이고 옥상 데크에 개인 온수 욕조. 키패드 셀프 체크인, 시내 식당·카페까지 걸어서.</p>
 <div class="hnote">⚠ 호스트가 계단이 많아 거동이 불편한 분께는 맞지 않는다고 적어 두었어요.</div>
 <div class="hbtn"><a href="https://www.airbnb.com/rooms/45452648" target="_blank" rel="noopener">사진 보기 · Airbnb →</a></div></article>
-
-<article class="hc"><div class="hrib g">쓰리 시스터즈 전망</div>
-<h3>Rooftop Oasis – private hot tub, 3BR, sleeps 8 (ML4)</h3>
-<div class="hmeta"><span>타운하우스</span><span>최대 8명</span><span>침실 3 (모두 욕실 딸림)</span><span>욕실 3.5</span></div>
-<p>옥상 발코니의 4인용 개인 온수 욕조에서 쓰리 시스터즈가 정면으로 보여요. 차고 1대 + 무료 길가 주차.</p>
-<div class="hnote">⚠ 여러 층 구조라 계단을 올라야 해요.</div>
-<div class="hbtn"><a href="https://www.vrbo.com/en-gb/p4211559vb" target="_blank" rel="noopener">사진 보기 · Vrbo →</a></div></article>
-
-<article class="hc"><div class="hrib g">넓은 펜트하우스</div>
-<h3>“Rocky Mountain High” – Private hot tub!</h3>
-<div class="hmeta"><span>아파트</span><span>최대 8명</span><span>침실 3</span><span>욕실 2</span><span>약 2,000 sq ft</span></div>
-<p>파노라마 산 전망 펜트하우스. 옥상 데크 개인 온수 욕조, 벽난로, 호텔 수영장 이용. 아파트형이라 타운하우스보다 계단 부담이 적을 수 있어요(엘리베이터 확인).</p>
-<div class="hbtn"><a href="https://www.airbnb.com/rooms/34976186" target="_blank" rel="noopener">사진 보기 · Airbnb →</a></div></article>
-
-<article class="hc"><div class="hrib g">밴프에 가장 가까움</div>
-<h3>Panorama Stay – Banff Gate, Hot Tub, BBQ</h3>
-<div class="hmeta"><span>타운하우스</span><span>최대 9명</span><span>침실 3</span><span>욕실 2.5</span><span>★ 4.85 · 후기 86</span></div>
-<p>캔모어 서쪽 하비 하이츠(Harvie Heights), 밴프 공원 입구 바로 앞. 런들산·쓰리 시스터즈 전망, 공용 온수 욕조, 세탁기, BBQ. 매일 밴프·레이크루이스로 다니기엔 가장 짧은 거리예요. 단 주차는 1대.</p>
-<div class="hbtn"><a href="https://www.airbnb.com/rooms/1317769031708670087" target="_blank" rel="noopener">사진 보기 · Airbnb →</a></div></article>
-</div>
-
-<div class="card">
-<div style="font-weight:800;margin-bottom:4px">Airbnb 말고 직접 예약하는 대안</div>
-<p style="margin:0 0 6px;font-size:14px">Spring Creek Vacations(캔모어 Spring Creek 지구)는 허가받은 숙박시설이라 규정 걱정이 없어요. <b>4침실 빌라</b>는 약 180 m², 욕실 3개, 최대 8명, 개인 야외 온수 욕조가 있어요. 1층에 식료품점·카페가 있는 Tamarack Lodge 콘도도 있어요.</p>
-<div class="hbtn"><a href="https://hotels.com/ho2448014592/the-tamarack-lodge-canmore-canada" target="_blank" rel="noopener">객실 사진 · Hotels.com →</a></div>
 </div>
 
 <div class="card" id="calc">
