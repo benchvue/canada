@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>올리기 · 물따라 바람따라</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Gowun+Batang:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#14212b;--mute:#5b6b76;--line:#e5eaee;--soft:#f4f7f8;--lake:#0b7a83;--lake2:#e3f3f4}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;-webkit-text-size-adjust:100%}
+.wrap{max-width:560px;margin:0 auto;padding-bottom:60px}
+.top{background:linear-gradient(135deg,#1e8c95,#24406b);color:#fff;padding:18px 18px 16px}
+.top a{color:#fff;text-decoration:none;font-size:14px;font-weight:700;opacity:.9}
+.top h1{font-family:"Gowun Batang",serif;font-size:30px;margin:6px 0 2px;font-weight:700}
+.top p{margin:0;font-size:14px;opacity:.9}
+.tabs{position:sticky;top:0;z-index:5;display:flex;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
+.tabs button{flex:1;border:0;background:none;font:700 15px inherit;font-family:inherit;color:var(--mute);padding:14px 4px;border-bottom:3px solid transparent;cursor:pointer}
+.tabs button.on{color:var(--lake);border-color:var(--lake)}
+.pane{display:none;padding:18px 16px}.pane.on{display:block}
+h2{font-size:20px;margin:0 0 4px;font-weight:900}
+.lead{color:var(--mute);margin:0 0 14px;font-size:14.5px}
+.card{border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;background:#fff}
+label.f{display:block;font-weight:800;font-size:14px;margin:16px 0 6px}
+label.f small{font-weight:500;color:var(--mute)}
+input[type=text],input[type=number],input[type=date],select,textarea{width:100%;font:16px inherit;font-family:inherit;border:1px solid #cfd8de;border-radius:12px;padding:11px 12px;background:#fff;color:var(--ink)}
+textarea{min-height:64px}
+.split{display:flex;gap:10px;align-items:flex-start;background:#eef8f1;border:1.5px solid #1d6b38;border-radius:14px;padding:12px}
+.split b{color:#1d6b38}.split input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:#1d6b38}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font:700 13.5px inherit;font-family:inherit;color:var(--ink);cursor:pointer}
+.chips button.on{background:var(--lake);border-color:var(--lake);color:#fff}
+.cats{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.cats button{text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:9px 10px;font:600 13.5px inherit;font-family:inherit;color:var(--ink);cursor:pointer;line-height:1.35}
+.cats button small{display:block;color:var(--mute);font-size:11.5px;font-weight:500}
+.cats button.on{border:2px solid var(--lake);background:var(--lake2)}
+.amt{display:grid;grid-template-columns:1fr auto;gap:8px}
+.cur{display:flex;border:1px solid #cfd8de;border-radius:12px;overflow:hidden}.cur button{border:0;background:#fff;font:800 14px inherit;font-family:inherit;padding:0 14px;cursor:pointer;color:var(--mute)}.cur button.on{background:#14212b;color:#fff}
+.conv{font-size:13px;color:var(--mute);margin-top:6px}
+.file{display:flex;gap:10px;align-items:center;border:1.5px dashed #b9c7cf;border-radius:14px;padding:12px;background:#f7fafb;cursor:pointer}
+.file input{display:none}.file .pv{width:56px;height:56px;border-radius:10px;background:#e9eef1;display:grid;place-items:center;font-size:24px;overflow:hidden;flex:none}.file .pv img{width:100%;height:100%;object-fit:cover}
+.go{width:100%;justify-content:center;margin-top:18px;font-size:16px;padding:14px}
+.msg{margin-top:10px;font-size:14px}.msg.ok{color:#1d6b38;font-weight:700}.msg.no{color:#a3261e}
+.prog{height:8px;background:#e9eef1;border-radius:6px;overflow:hidden;margin-top:10px;display:none}.prog i{display:block;height:100%;width:0;background:var(--lake);transition:width .2s}
+.rm{border:0;background:none;color:#a3261e;font-size:12.5px;font-weight:700;cursor:pointer;padding:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a href="index.html">← 여행 페이지로</a><h1>물따라 바람따라</h1><p>공동 경비 영수증 · 여행 사진 올리기 (등록된 사람만)</p></div>
+<div id="gate" style="padding:18px 16px"></div>
+<div id="app" style="display:none">
+<div class="tabs"><button data-t="exp" class="on">🧾 경비</button><button data-t="pho">📷 사진</button><button data-t="bal">📊 정산</button></div>
+
+<div class="pane on" id="p-exp">
+<div id="who"></div>
+<h2>공동 경비 올리기</h2>
+<p class="lead">여섯 명이 똑같이 나누는 <b>1/N 공동 경비만</b> 올려요. 개인 기념품·개인 식사는 올리지 않아요.</p>
+<div class="split"><input type="checkbox" id="fSplit"><div><b>1/N 공동 분담 (6명)</b><br><span style="font-size:13.5px">이 경비는 6명이 똑같이 나누는 공동 경비가 맞아요. Hwang팀 3/6 · Lim팀 2/6 · Young팀 1/6로 나눠져요.</span></div></div>
+<label class="f">날짜</label>
+<div class="chips" id="fDays"></div>
+<input type="date" id="fDate" style="margin-top:8px">
+<label class="f">카테고리 <small>· 오른쪽 숫자 = 남은 예산</small></label>
+<div class="cats" id="fCats"></div>
+<label class="f">내용</label>
+<input type="text" id="fTitle" placeholder="예: 캔모어 장보기 · 모레인 셔틀 6명 · Barb's 피시앤칩스">
+<label class="f">금액 <small>· 영수증 총액(세금·팁 포함)</small></label>
+<div class="amt"><input type="number" id="fAmt" inputmode="decimal" step="0.01" min="0" placeholder="0.00"><div class="cur" id="fCur"><button data-c="CAD" class="on">C$</button><button data-c="USD">US$</button></div></div>
+<div class="conv" id="fConv"></div>
+<label class="f">결제한 팀</label>
+<select id="fPayer"></select>
+<label class="f">영수증 사진 · PDF <small>· 등록된 사람만 내려받을 수 있어요</small></label>
+<label class="file"><input type="file" id="fFile" accept="image/*,application/pdf"><span class="pv" id="fPv">🧾</span><span id="fFname" style="font-size:14px">눌러서 영수증 찍기 / 고르기</span></label>
+<label class="f">메모 <small>(선택)</small></label>
+<textarea id="fNote" placeholder="예: 팁 15% 포함, 카드 결제"></textarea>
+<button class="mt-btn go" id="fGo">저장하기</button>
+<div class="prog" id="fProg"><i></i></div>
+<div class="msg" id="fMsg"></div>
+</div>
+
+<div class="pane" id="p-pho">
+<h2>여행 사진 올리기</h2>
+<p class="lead">여러 장을 한 번에 골라도 돼요. 올린 사진은 공유 Drive 폴더에 들어가고, 여행 페이지의 “경비 · 사진”에서 등록된 사람만 볼 수 있어요.</p>
+<label class="file"><input type="file" id="pFiles" accept="image/*" multiple><span class="pv">📷</span><span id="pFname" style="font-size:14px">눌러서 사진 고르기 (여러 장 가능)</span></label>
+<button class="mt-btn go" id="pGo">사진 올리기</button>
+<div class="prog" id="pProg"><i></i></div>
+<div class="msg" id="pMsg"></div>
+<h3 style="font-size:16px;margin:22px 0 8px">최근 사진</h3>
+<div id="pRecent"><p class="lead">불러오는 중…</p></div>
+</div>
+
+<div class="pane" id="p-bal">
+<h2>정산 · 차액</h2>
+<p class="lead">1/N 공동 경비만 계산해요. 캐나다 달러는 <span id="bRate"></span> 기준으로 미국 달러로 바꿨어요.</p>
+<div id="bSettle"><p class="lead">불러오는 중…</p></div>
+<h3 style="font-size:16px;margin:18px 0 8px">카테고리별 사용 / 예산</h3>
+<div class="card" id="bCats"></div>
+<h3 style="font-size:16px;margin:18px 0 8px">전체 목록</h3>
+<div class="card" id="bList"></div>
+</div>
+</div>
+</div>
+<script>
+/* ===== 물따라 바람따라 · 공용 모듈 (index.html · upload.html 같은 코드) =====
+   로그인: Google 계정 → 아래 USERS 에 있는 이메일만 통과
+   저장소: Google Drive 폴더 하나 (ROOT_FOLDER)
+     · 사진        : 폴더 바로 안의 이미지 파일
+     · 영수증      : 하위 폴더 "receipts 영수증"
+     · 경비 기록   : 폴더 바로 안의 "_expenses.json"
+   Drive 폴더도 등록된 사람에게만 공유해 두면, 페이지를 우회해도 파일을 볼 수 없습니다. */
+var MT_CONFIG = {
+  CLIENT_ID: "593033301810-dfh86dk388fbpc8gf0rrfjgk4jrecp0h.apps.googleusercontent.com",   /* ← Google Cloud 의 OAuth 웹 클라이언트 ID (SETUP.md 참고) */
+  ROOT_FOLDER: "1p4wTyifHOO1L31-CBL-GYsKZVc2PAM9k",
+  USERS: {
+    "jinyoungbae1987@gmail.com": { team: "yg",  name: "Young팀" },
+    "benchvue101@gmail.com":     { team: "lim", name: "Lim팀" }
+    /* Hwang팀 이메일이 정해지면 여기에 한 줄 추가:  "xxx@gmail.com": { team: "hw", name: "Hwang팀" } */
+  },
+  TEAMS: { hw: { name: "Hwang팀", n: 3, c: "#1f63c6" }, lim: { name: "Lim팀", n: 2, c: "#cf2f3c" }, yg: { name: "Young팀", n: 1, c: "#e06f12" } },
+  PEOPLE: 6,
+  CAD_USD: 0.72,   /* 1 CAD = 0.72 USD (여행 직전에 고치기) */
+  CATS: [
+    { k: "lodge",  ic: "🏠", name: "숙박 (에어비앤비·호텔)", budget: 5715, note: "캔모어 4박 $4,430 + 밴쿠버 2박 약 $1,285" },
+    { k: "car",    ic: "🚐", name: "렌터카",               budget: 900,  note: "SUV 2대 또는 밴 · 4일" },
+    { k: "fuel",   ic: "⛽", name: "주유 · 주차",           budget: 260,  note: "아이스필드 왕복 포함" },
+    { k: "food",   ic: "🍽", name: "식당",                 budget: 2100, note: "6명 · 7일" },
+    { k: "grocery",ic: "🛒", name: "장보기",               budget: 350,  note: "캔모어 숙소 아침·도시락" },
+    { k: "ferry",  ic: "⛴", name: "페리",                 budget: 180,  note: "츠와슨 ↔ 스와츠 베이 왕복 · 걸어서 승선" },
+    { k: "ticket", ic: "🎟", name: "입장료 · 공원 패스",     budget: 950,  note: "국립공원 패스 · 부차트 · 설상차" },
+    { k: "gondola",ic: "🚡", name: "곤돌라",               budget: 330,  note: "밴프 곤돌라 6명" },
+    { k: "transit",ic: "🚆", name: "버스 · 택시 · 셔틀",     budget: 250,  note: "스카이트레인 · 620번 · 빅토리아 택시 · 모레인 셔틀" },
+    { k: "etc",    ic: "📦", name: "기타",                 budget: 250,  note: "" }
+  ]
+};
+MT_CONFIG.CATS.forEach(function (c) { MT_CONFIG.CATS[c.k] = c; });
+
+var MT = (function () {
+  var C = MT_CONFIG, S = { token: null, exp: 0, email: null, user: null };
+  var DB_NAME = "_expenses.json", RC_NAME = "receipts 영수증", rcFolder = null;
+  var API = "https://www.googleapis.com/drive/v3/files", UP = "https://www.googleapis.com/upload/drive/v3/files";
+  var ALL = "&supportsAllDrives=true&includeItemsFromAllDrives=true";
+
+  function restore() {
+    try {
+      var j = JSON.parse(localStorage.getItem("mt_auth") || "null");
+      if (j && j.exp > Date.now() + 60000 && C.USERS[j.email]) { S.token = j.token; S.exp = j.exp; S.email = j.email; S.user = C.USERS[j.email]; }
+    } catch (e) {}
+  }
+  function save() { try { localStorage.setItem("mt_auth", JSON.stringify({ token: S.token, exp: S.exp, email: S.email })); } catch (e) {} }
+  function logout() {
+    try { if (S.token && window.google && google.accounts) google.accounts.oauth2.revoke(S.token, function () {}); } catch (e) {}
+    try { localStorage.removeItem("mt_auth"); } catch (e) {}
+    S.token = null; S.email = null; S.user = null; S.exp = 0;
+  }
+  var gisP = null;
+  function gis() {
+    if (gisP) return gisP;
+    gisP = new Promise(function (res, rej) {
+      if (window.google && google.accounts && google.accounts.oauth2) return res();
+      var s = document.createElement("script"); s.src = "https://accounts.google.com/gsi/client"; s.async = true;
+      s.onload = function () { res(); }; s.onerror = function () { gisP = null; rej(new Error("NOGIS")); };
+      document.head.appendChild(s);
+    });
+    return gisP;
+  }
+  function login() {
+    return new Promise(function (res, rej) {
+      if (!C.CLIENT_ID) return rej(new Error("NOCLIENT"));
+      gis().then(function () {
+        var tc = google.accounts.oauth2.initTokenClient({
+          client_id: C.CLIENT_ID,
+          scope: "openid email https://www.googleapis.com/auth/drive",
+          callback: function (r) {
+            if (r.error) return rej(new Error(r.error));
+            S.token = r.access_token; S.exp = Date.now() + (r.expires_in || 3600) * 1000;
+            fetch("https://www.googleapis.com/oauth2/v3/userinfo", { headers: { Authorization: "Bearer " + S.token } })
+              .then(function (x) { return x.json(); })
+              .then(function (u) {
+                var em = String(u.email || "").toLowerCase();
+                if (!C.USERS[em]) { logout(); return rej(new Error("NOTREG:" + em)); }
+                S.email = em; S.user = C.USERS[em]; save(); res(S.user);
+              }).catch(rej);
+          }
+        });
+        tc.requestAccessToken({ prompt: "" });
+      }).catch(rej);
+    });
+  }
+  function api(url, opt) {
+    opt = opt || {}; opt.headers = opt.headers || {};
+    if (!S.token) return Promise.reject(new Error("LOGIN"));
+    opt.headers.Authorization = "Bearer " + S.token;
+    return fetch(url, opt).then(function (r) {
+      if (r.status === 401) { logout(); throw new Error("LOGIN"); }
+      if (!r.ok) return r.text().then(function (t) { throw new Error("HTTP " + r.status + " " + t.slice(0, 160)); });
+      return r;
+    });
+  }
+  function list(folder, extra) {
+    var q = encodeURIComponent("'" + folder + "' in parents and trashed=false" + (extra ? " and " + extra : ""));
+    return api(API + "?q=" + q + "&orderBy=createdTime desc&pageSize=1000&fields=files(id,name,mimeType,thumbnailLink,createdTime,size,imageMediaMetadata(time))" + ALL)
+      .then(function (r) { return r.json(); }).then(function (j) { return j.files || []; });
+  }
+  function blob(id) { return api(API + "/" + id + "?alt=media" + ALL).then(function (r) { return r.blob(); }); }
+  function upload(file, parent, name) {
+    var fd = new FormData();
+    fd.append("metadata", new Blob([JSON.stringify({ name: name || file.name, parents: [parent] })], { type: "application/json" }));
+    fd.append("file", file);
+    return api(UP + "?uploadType=multipart&fields=id,name,mimeType,thumbnailLink,createdTime" + ALL, { method: "POST", body: fd }).then(function (r) { return r.json(); });
+  }
+  /* 지우기는 휴지통으로 (30일 안에 Drive 에서 되살릴 수 있음) */
+  function remove(id) { return api(API + "/" + id + "?" + ALL.slice(1), { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ trashed: true }) }); }
+  function receiptsFolder() {
+    if (rcFolder) return Promise.resolve(rcFolder);
+    return list(C.ROOT_FOLDER, "mimeType='application/vnd.google-apps.folder' and name='" + RC_NAME + "'").then(function (f) {
+      if (f.length) return (rcFolder = f[0].id);
+      return api(API + "?fields=id" + ALL, { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: RC_NAME, mimeType: "application/vnd.google-apps.folder", parents: [C.ROOT_FOLDER] }) })
+        .then(function (r) { return r.json(); }).then(function (j) { return (rcFolder = j.id); });
+    });
+  }
+  /* 경비 DB: {v:1, items:[...]} */
+  function dbFind() { return list(C.ROOT_FOLDER, "name='" + DB_NAME + "'").then(function (f) { return f[0] || null; }); }
+  function dbLoad() {
+    return dbFind().then(function (f) {
+      if (!f) return { file: null, data: { v: 1, items: [] } };
+      return api(API + "/" + f.id + "?alt=media" + ALL).then(function (r) { return r.json(); })
+        .then(function (d) { if (!d || !d.items) d = { v: 1, items: [] }; return { file: f, data: d }; });
+    });
+  }
+  function dbSave(file, data) {
+    var body = JSON.stringify(data, null, 1);
+    if (file) return api(UP + "/" + file.id + "?uploadType=media" + ALL, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: body });
+    return upload(new Blob([body], { type: "application/json" }), C.ROOT_FOLDER, DB_NAME);
+  }
+  /* 다시 읽고 → 고치고 → 저장 (두 사람이 동시에 저장해도 덜 꼬이게) */
+  function dbUpdate(fn) { return dbLoad().then(function (x) { fn(x.data); return dbSave(x.file, x.data).then(function () { return x.data; }); }); }
+
+  function usd(it) { var a = +it.amount || 0; return it.cur === "CAD" ? a * C.CAD_USD : a; }
+  function money(v, cur) { var r = Math.round(v * 100) / 100, d = r % 1 ? 2 : 0; return (cur === "CAD" ? "C$" : "$") + r.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: 2 }); }
+  /* 정산: 1/N → 팀 부담 = 총액 × 팀 인원 / 6 */
+  function settle(items) {
+    var total = 0, paid = {}, out = {};
+    Object.keys(C.TEAMS).forEach(function (k) { paid[k] = 0; });
+    items.forEach(function (it) { var u = usd(it); total += u; if (paid[it.payer] != null) paid[it.payer] += u; });
+    Object.keys(C.TEAMS).forEach(function (k) {
+      var share = total * C.TEAMS[k].n / C.PEOPLE;
+      out[k] = { paid: paid[k], share: share, diff: paid[k] - share };
+    });
+    /* 누가 누구에게 얼마 — 받을 팀(+)과 낼 팀(−)을 짝지움 */
+    var pos = [], neg = [], tx = [];
+    Object.keys(out).forEach(function (k) { var d = Math.round(out[k].diff * 100) / 100; if (d > 0.5) pos.push([k, d]); else if (d < -0.5) neg.push([k, -d]); });
+    pos.sort(function (a, b) { return b[1] - a[1]; }); neg.sort(function (a, b) { return b[1] - a[1]; });
+    var i = 0, j = 0;
+    while (i < neg.length && j < pos.length) {
+      var m = Math.min(neg[i][1], pos[j][1]); tx.push({ from: neg[i][0], to: pos[j][0], amt: m });
+      neg[i][1] -= m; pos[j][1] -= m; if (neg[i][1] < 0.5) i++; if (pos[j][1] < 0.5) j++;
+    }
+    return { total: total, teams: out, tx: tx };
+  }
+  function byCat(items) { var m = {}; items.forEach(function (it) { m[it.cat] = (m[it.cat] || 0) + usd(it); }); return m; }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function errText(e) {
+    var m = String(e && e.message || e);
+    if (m === "NOCLIENT") return "아직 Google 로그인 설정(CLIENT_ID)이 비어 있어요. SETUP.md 1–4단계를 먼저 해 주세요.";
+    if (m === "NOGIS") return "Google 로그인을 불러오지 못했어요. 인터넷 연결을 확인하거나, claude.ai 미리보기가 아닌 실제 사이트(GitHub Pages)에서 열어 주세요.";
+    if (m.indexOf("NOTREG:") === 0) return "등록되지 않은 계정이에요 (" + m.slice(7) + "). 등록된 Google 계정으로 로그인해 주세요.";
+    if (m === "LOGIN") return "로그인이 만료됐어요. 다시 로그인해 주세요.";
+    if (m.indexOf("HTTP 404") === 0 || m.indexOf("HTTP 403") === 0) return "Drive 폴더에 접근할 수 없어요. 폴더가 이 계정에 '편집자'로 공유되어 있는지 확인해 주세요. (" + m.slice(0, 8) + ")";
+    if (m === "popup_closed" || m === "access_denied") return "로그인이 취소됐어요.";
+    return "문제가 생겼어요: " + m;
+  }
+  /* 이미지·영수증: Drive 썸네일 → 안 되면 파일을 직접 받아 보여줌 */
+  function thumb(img, f, size) {
+    var done = false;
+    function viaBlob() { if (done) return; done = true; blob(f.id).then(function (b) { img.src = URL.createObjectURL(b); }).catch(function () { img.alt = "불러오지 못함"; }); }
+    if (f.thumbnailLink) { img.onerror = viaBlob; img.src = f.thumbnailLink.replace(/=s\d+$/, "=s" + (size || 400)); }
+    else viaBlob();
+  }
+  function download(f) {
+    return blob(f.id).then(function (b) {
+      var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = f.name || "file";
+      document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+    });
+  }
+  restore();
+  return { S: S, C: C, login: login, logout: logout, list: list, blob: blob, upload: upload, remove: remove,
+    receiptsFolder: receiptsFolder, dbLoad: dbLoad, dbUpdate: dbUpdate, settle: settle, byCat: byCat,
+    usd: usd, money: money, esc: esc, errText: errText, thumb: thumb, download: download,
+    isIn: function () { return !!(S.token && S.user && S.exp > Date.now()); } };
+})();
+
+/* 공용 화면 조각: 정산 카드 · 카테고리 막대 · 예산 표 */
+var MTUI = {
+  budgetTable: function (spent) {
+    var C = MT_CONFIG, tot = 0, sp = 0, h = "";
+    C.CATS.forEach(function (c) {
+      tot += c.budget; var s = spent ? (spent[c.k] || 0) : null; if (s != null) sp += s;
+      var pct = s != null ? Math.min(100, s / c.budget * 100) : 0, over = s != null && s > c.budget;
+      h += '<div class="mt-cat"><div class="mt-ch"><span>' + c.ic + " " + c.name + '</span><b>' + (s != null ? MT.money(s) + " / " : "") + MT.money(c.budget) + '</b></div>' +
+        (s != null ? '<div class="mt-bar"><i style="width:' + pct.toFixed(1) + '%;background:' + (over ? "#cf2f3c" : "var(--lake)") + '"></i></div>' : "") +
+        (c.note ? '<div class="mt-cn">' + MT.esc(c.note) + "</div>" : "") + "</div>";
+    });
+    return h + '<div class="mt-ch mt-tot"><span>합계 (6명 · 1/N 공동 경비)</span><b>' + (spent ? MT.money(sp) + " / " : "") + MT.money(tot) + "</b></div>";
+  },
+  settleHTML: function (items) {
+    var C = MT_CONFIG, r = MT.settle(items), h = '<div class="mt-big"><span>지금까지 쓴 공동 경비</span><b>' + MT.money(r.total) + '</b><small>약 ' + MT.money(r.total / C.CAD_USD, "CAD") + " · " + items.length + "건 · 1인당 " + MT.money(r.total / C.PEOPLE) + "</small></div>";
+    h += '<table class="mt-tb"><tr><th>팀</th><th>낸 돈</th><th>부담 (1/N)</th><th>차액</th></tr>';
+    Object.keys(C.TEAMS).forEach(function (k) {
+      var t = r.teams[k], d = t.diff;
+      h += '<tr><td><b style="color:' + C.TEAMS[k].c + '">' + C.TEAMS[k].name + '</b><br><small>' + C.TEAMS[k].n + "명</small></td><td>" + MT.money(t.paid) + "</td><td>" + MT.money(t.share) + '</td><td class="' + (d > 0.5 ? "mt-plus" : d < -0.5 ? "mt-minus" : "") + '">' + (d > 0.5 ? "+" : d < -0.5 ? "−" : "") + MT.money(Math.abs(d)) + "<br><small>" + (d > 0.5 ? "받을 돈" : d < -0.5 ? "낼 돈" : "정산 끝") + "</small></td></tr>";
+    });
+    h += "</table>";
+    if (r.tx.length) h += '<div class="mt-tx"><b>이렇게 주고받으면 끝</b>' + r.tx.map(function (t) { return "<div>" + C.TEAMS[t.from].name + " → " + C.TEAMS[t.to].name + " <b>" + MT.money(t.amt) + "</b></div>"; }).join("") + "</div>";
+    return h;
+  },
+  css: ".mt-cat{padding:9px 0;border-bottom:1px solid var(--line)}.mt-ch{display:flex;justify-content:space-between;gap:10px;font-size:14px}.mt-ch b{white-space:nowrap}.mt-cn{font-size:12px;color:var(--mute);margin-top:2px}.mt-tot{padding-top:10px;font-weight:800;font-size:15px}" +
+    ".mt-bar{height:8px;background:#e9eef1;border-radius:6px;overflow:hidden;margin-top:5px}.mt-bar i{display:block;height:100%;border-radius:6px}" +
+    ".mt-big{background:linear-gradient(135deg,#0b7a83,#24406b);color:#fff;border-radius:16px;padding:16px;margin-bottom:12px}.mt-big span{font-size:13px;opacity:.85}.mt-big b{display:block;font-size:30px;font-weight:900;line-height:1.2}.mt-big small{font-size:12.5px;opacity:.85}" +
+    ".mt-tb{width:100%;border-collapse:collapse;font-size:13.5px}.mt-tb th{font-size:12px;color:var(--mute);text-align:left;padding:6px 4px;border-bottom:1px solid var(--line)}.mt-tb td{padding:8px 4px;border-bottom:1px solid var(--line);vertical-align:top}.mt-tb small{color:var(--mute);font-size:11.5px}.mt-plus{color:#1d6b38;font-weight:800}.mt-minus{color:#cf2f3c;font-weight:800}" +
+    ".mt-tx{background:#f4faf6;border-radius:12px;padding:10px 12px;margin-top:10px;font-size:14px;line-height:1.8}" +
+    ".mt-btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:12px;background:#14212b;color:#fff;font:700 15px inherit;font-family:inherit;padding:12px 16px;cursor:pointer;text-decoration:none}.mt-btn.g{background:#fff;color:#14212b;border:1px solid var(--line)}.mt-btn.s{padding:7px 11px;font-size:13px;border-radius:9px}" +
+    ".mt-lock{text-align:center;padding:22px 16px;border:1px dashed #b9c7cf;border-radius:16px;background:#f7fafb}.mt-lock p{margin:6px 0 14px;color:var(--mute);font-size:14px}.mt-err{color:#a3261e;font-size:13.5px;margin-top:10px}" +
+    ".mt-who{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--soft);border-radius:12px;padding:8px 12px;font-size:13.5px;margin-bottom:12px}" +
+    ".mt-gal{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.mt-gal button{border:0;padding:0;background:#eef2f4;aspect-ratio:1;border-radius:8px;overflow:hidden;cursor:pointer}.mt-gal img{width:100%;height:100%;object-fit:cover;display:block}" +
+    ".mt-rc{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}.mt-rc .ic{flex:none;width:34px;height:34px;border-radius:9px;background:var(--soft);display:grid;place-items:center;font-size:18px}.mt-rc .tx{flex:1}.mt-rc small{display:block;color:var(--mute);font-size:12px}.mt-rc .am{font-weight:800;white-space:nowrap}" +
+    ".mt-view{position:fixed;inset:0;background:rgba(10,14,18,.94);z-index:99;display:none;flex-direction:column}.mt-view.on{display:flex}.mt-view img{flex:1;min-height:0;object-fit:contain;width:100%}.mt-view .bar{display:flex;gap:8px;justify-content:space-between;padding:12px;color:#fff;font-size:13px;align-items:center}"
+};
+
+/* ===== upload.html ===== */
+(function () {
+  var C = MT_CONFIG, $ = function (id) { return document.getElementById(id); };
+  var st = document.createElement("style"); st.textContent = MTUI.css; document.head.appendChild(st);
+  var F = { date: "", cat: "", cur: "CAD", file: null }, DATA = [];
+
+  function gate(msg) {
+    $("app").style.display = "none";
+    $("gate").innerHTML = '<div class="mt-lock"><div style="font-size:30px">🔐</div><b>등록된 사람만 올릴 수 있어요</b><p>등록된 Google 계정으로 로그인해 주세요.<br>현재 등록: Young팀 · Lim팀</p><button class="mt-btn" id="gLogin">Google 계정으로 로그인</button>' + (msg ? '<div class="mt-err">' + MT.esc(msg) + "</div>" : "") + "</div>";
+    $("gLogin").onclick = function () { this.disabled = true; this.textContent = "로그인 중…"; MT.login().then(start).catch(function (e) { gate(MT.errText(e)); }); };
+  }
+  function start() {
+    $("gate").innerHTML = ""; $("app").style.display = "";
+    var u = MT.S.user;
+    $("who").innerHTML = '<div class="mt-who"><span>👋 <b>' + MT.esc(u.name) + "</b> · " + MT.esc(MT.S.email) + '</span><button class="mt-btn s g" id="out">로그아웃</button></div>';
+    $("out").onclick = function () { MT.logout(); gate(); };
+    $("fPayer").innerHTML = Object.keys(C.TEAMS).map(function (k) { return '<option value="' + k + '"' + (k === u.team ? " selected" : "") + ">" + C.TEAMS[k].name + " (" + C.TEAMS[k].n + "명)</option>"; }).join("");
+    $("bRate").textContent = "1 CAD = " + C.CAD_USD + " USD";
+    refresh(); photos();
+  }
+  /* 탭 */
+  document.querySelectorAll(".tabs button").forEach(function (b) {
+    b.onclick = function () {
+      document.querySelectorAll(".tabs button").forEach(function (x) { x.classList.toggle("on", x === b); });
+      document.querySelectorAll(".pane").forEach(function (p) { p.classList.toggle("on", p.id === "p-" + b.dataset.t); });
+      window.scrollTo(0, 0);
+    };
+  });
+  /* 날짜 칩 9/10 – 9/17 */
+  var days = [["2027-09-10", "9/10 금"], ["2027-09-11", "9/11 토"], ["2027-09-12", "9/12 일"], ["2027-09-13", "9/13 월"], ["2027-09-14", "9/14 화"], ["2027-09-15", "9/15 수"], ["2027-09-16", "9/16 목"], ["2027-09-17", "9/17 금"], ["", "여행 전 예약"]];
+  $("fDays").innerHTML = days.map(function (d) { return '<button data-d="' + d[0] + '">' + d[1] + "</button>"; }).join("");
+  function setDate(d) { F.date = d; $("fDate").value = d; document.querySelectorAll("#fDays button").forEach(function (b) { b.classList.toggle("on", b.dataset.d === d && d !== ""); }); }
+  $("fDays").onclick = function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.d) setDate(b.dataset.d); else { $("fDate").focus(); if ($("fDate").showPicker) try { $("fDate").showPicker(); } catch (x) {} }
+  };
+  $("fDate").onchange = function () { setDate(this.value); };
+  var today = new Date().toISOString().slice(0, 10);
+  setDate(today >= "2027-09-10" && today <= "2027-09-17" ? today : "");
+  /* 카테고리 */
+  function cats() {
+    var spent = MT.byCat(DATA);
+    $("fCats").innerHTML = C.CATS.map(function (c) {
+      var left = c.budget - (spent[c.k] || 0);
+      return '<button data-k="' + c.k + '"' + (F.cat === c.k ? ' class="on"' : "") + ">" + c.ic + " " + c.name + "<small>" + (left >= 0 ? "남은 예산 " + MT.money(left) : "예산 초과 " + MT.money(-left)) + "</small></button>";
+    }).join("");
+  }
+  $("fCats").onclick = function (e) { var b = e.target.closest("button"); if (!b) return; F.cat = b.dataset.k; cats(); };
+  cats();
+  /* 금액 · 통화 */
+  function conv() {
+    var a = parseFloat($("fAmt").value) || 0; if (!a) { $("fConv").textContent = ""; return; }
+    var u = F.cur === "CAD" ? a * C.CAD_USD : a;
+    $("fConv").textContent = (F.cur === "CAD" ? "약 " + MT.money(u) + " · " : "") + "1인 " + MT.money(u / C.PEOPLE) + " · Hwang팀 " + MT.money(u * 3 / 6) + " · Lim팀 " + MT.money(u * 2 / 6) + " · Young팀 " + MT.money(u / 6);
+  }
+  $("fAmt").oninput = conv;
+  $("fCur").onclick = function (e) { var b = e.target.closest("button"); if (!b) return; F.cur = b.dataset.c; $("fCur").querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x === b); }); conv(); };
+  /* 영수증 파일 */
+  $("fFile").onchange = function () {
+    var f = this.files[0]; F.file = f || null;
+    $("fFname").textContent = f ? f.name + " · " + Math.round(f.size / 1024) + " KB" : "눌러서 영수증 찍기 / 고르기";
+    $("fPv").innerHTML = f && /^image\//.test(f.type) ? '<img src="' + URL.createObjectURL(f) + '" alt="">' : f ? "📄" : "🧾";
+  };
+  function msg(id, t, ok) { $(id).className = "msg " + (ok ? "ok" : "no"); $(id).textContent = t; }
+  function prog(id, v) { $(id).style.display = v == null ? "none" : "block"; $(id).firstChild.style.width = (v || 0) + "%"; }
+  /* 저장 */
+  $("fGo").onclick = function () {
+    var amt = parseFloat($("fAmt").value), title = $("fTitle").value.trim(), btn = this;
+    if (!$("fSplit").checked) return msg("fMsg", "1/N 공동 분담 경비가 맞는지 맨 위 칸을 체크해 주세요. 공동 경비만 올릴 수 있어요.");
+    if (!F.date) return msg("fMsg", "날짜를 골라 주세요.");
+    if (!F.cat) return msg("fMsg", "카테고리를 골라 주세요.");
+    if (!(amt > 0)) return msg("fMsg", "금액을 넣어 주세요.");
+    btn.disabled = true; msg("fMsg", "저장 중…", true); prog("fProg", 15);
+    var it = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), date: F.date, cat: F.cat, title: title || C.CATS[F.cat].name,
+      amount: Math.round(amt * 100) / 100, cur: F.cur, payer: $("fPayer").value, split: "1/N", note: $("fNote").value.trim(), by: MT.S.email, created: new Date().toISOString() };
+    var p = Promise.resolve();
+    if (F.file) {
+      var ext = (F.file.name.match(/\.[a-z0-9]+$/i) || [".jpg"])[0];
+      var nm = it.date + "_" + C.CATS[it.cat].name.split(" ")[0] + "_" + C.TEAMS[it.payer].name + "_" + it.amount + it.cur + "_" + it.id + ext;
+      p = MT.receiptsFolder().then(function (fid) { prog("fProg", 40); return MT.upload(F.file, fid, nm); }).then(function (r) { it.receiptId = r.id; it.receiptName = r.name; prog("fProg", 70); });
+    }
+    p.then(function () { return MT.dbUpdate(function (d) { d.items.push(it); }); })
+      .then(function (d) {
+        DATA = d.items; prog("fProg", 100);
+        msg("fMsg", "✓ 저장했어요 — " + C.CATS[it.cat].ic + " " + it.title + " " + MT.money(it.amount, it.cur) + (it.receiptId ? " · 영수증 포함" : ""), true);
+        $("fAmt").value = ""; $("fTitle").value = ""; $("fNote").value = ""; $("fFile").value = ""; F.file = null; $("fFname").textContent = "눌러서 영수증 찍기 / 고르기"; $("fPv").textContent = "🧾"; $("fConv").textContent = ""; $("fSplit").checked = false;
+        cats(); render(); setTimeout(function () { prog("fProg", null); }, 800);
+      })
+      .catch(function (e) { prog("fProg", null); msg("fMsg", MT.errText(e)); if (String(e.message) === "LOGIN") gate(MT.errText(e)); })
+      .then(function () { btn.disabled = false; });
+  };
+  /* 정산 · 목록 */
+  function refresh() { MT.dbLoad().then(function (x) { DATA = x.data.items; cats(); render(); }).catch(function (e) { $("bSettle").innerHTML = '<div class="mt-err">' + MT.esc(MT.errText(e)) + "</div>"; }); }
+  function render() {
+    var items = DATA.slice().sort(function (a, b) { return (b.date + b.created).localeCompare(a.date + a.created); });
+    $("bSettle").innerHTML = MTUI.settleHTML(items);
+    $("bCats").innerHTML = MTUI.budgetTable(MT.byCat(items));
+    $("bList").innerHTML = items.length ? items.map(function (it) {
+      var c = C.CATS[it.cat] || C.CATS.etc, t = C.TEAMS[it.payer] || { name: it.payer }, mine = it.by === MT.S.email;
+      return '<div class="mt-rc"><span class="ic">' + c.ic + '</span><span class="tx">' + MT.esc(it.title) + "<small>" + MT.esc(it.date) + " · " + MT.esc(t.name) + " 결제 · " + MT.esc(it.by || "") + (it.note ? " · " + MT.esc(it.note) : "") + "</small>" +
+        (mine ? '<button class="rm" data-del="' + it.id + '">지우기</button>' : "") + '</span><span class="am">' + MT.money(+it.amount, it.cur) + "</span>" +
+        (it.receiptId ? ' <button class="mt-btn s g" data-rid="' + MT.esc(it.receiptId) + '" data-rn="' + MT.esc(it.receiptName || "receipt") + '">🧾 받기</button>' : "") + "</div>";
+    }).join("") : '<p class="lead" style="margin:0">아직 올린 경비가 없어요.</p>';
+  }
+  $("bList").onclick = function (e) {
+    var r = e.target.closest("[data-rid]"), d = e.target.closest("[data-del]");
+    if (r) MT.download({ id: r.dataset.rid, name: r.dataset.rn }).catch(function (er) { alert(MT.errText(er)); });
+    if (d) {
+      var it = DATA.filter(function (x) { return x.id === d.dataset.del; })[0]; if (!it) return;
+      if (!confirm(it.title + " " + MT.money(+it.amount, it.cur) + " 를 지울까요? 영수증 파일은 Drive 휴지통으로 가요.")) return;
+      d.disabled = true;
+      MT.dbUpdate(function (db) { db.items = db.items.filter(function (x) { return !(x.id === it.id && x.by === MT.S.email); }); })
+        .then(function (db) { DATA = db.items; render(); cats(); if (it.receiptId) return MT.remove(it.receiptId); })
+        .catch(function (er) { alert(MT.errText(er)); });
+    }
+  };
+  /* 사진 */
+  $("pFiles").onchange = function () { var n = this.files.length; $("pFname").textContent = n ? n + "장 골랐어요" : "눌러서 사진 고르기 (여러 장 가능)"; };
+  $("pGo").onclick = function () {
+    var fs = Array.prototype.slice.call($("pFiles").files), btn = this, ok = 0, bad = 0;
+    if (!fs.length) return msg("pMsg", "사진을 골라 주세요.");
+    btn.disabled = true; prog("pProg", 2);
+    var who = MT.S.user.name;
+    fs.reduce(function (p, f, i) {
+      return p.then(function () {
+        msg("pMsg", "올리는 중 " + (i + 1) + " / " + fs.length, true);
+        return MT.upload(f, C.ROOT_FOLDER, who + "_" + f.name).then(function () { ok++; }).catch(function (e) { bad++; if (String(e.message) === "LOGIN") throw e; });
+      }).then(function () { prog("pProg", Math.round((i + 1) / fs.length * 100)); });
+    }, Promise.resolve())
+      .then(function () { msg("pMsg", "✓ " + ok + "장 올렸어요" + (bad ? " · " + bad + "장 실패" : ""), !bad); $("pFiles").value = ""; $("pFname").textContent = "눌러서 사진 고르기 (여러 장 가능)"; photos(); })
+      .catch(function (e) { msg("pMsg", MT.errText(e)); if (String(e.message) === "LOGIN") gate(MT.errText(e)); })
+      .then(function () { btn.disabled = false; setTimeout(function () { prog("pProg", null); }, 800); });
+  };
+  function photos() {
+    MT.list(C.ROOT_FOLDER, "mimeType contains 'image/'").then(function (fs) {
+      if (!fs.length) { $("pRecent").innerHTML = '<p class="lead">아직 사진이 없어요.</p>'; return; }
+      $("pRecent").innerHTML = '<p class="lead" style="margin:0 0 8px">전체 ' + fs.length + "장 중 최근 12장</p>" + '<div class="mt-gal"></div>';
+      var G = $("pRecent").querySelector(".mt-gal");
+      fs.slice(0, 12).forEach(function (f) { var b = document.createElement("button"), im = document.createElement("img"); im.alt = f.name; b.appendChild(im); b.onclick = function () { MT.download(f).catch(function (e) { alert(MT.errText(e)); }); }; G.appendChild(b); MT.thumb(im, f, 300); });
+    }).catch(function (e) { $("pRecent").innerHTML = '<div class="mt-err">' + MT.esc(MT.errText(e)) + "</div>"; });
+  }
+  if (MT.isIn()) start(); else gate();
+})();
+
+</script>
+</body>
+</html>
