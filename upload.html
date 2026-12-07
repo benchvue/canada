@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>올리기 · 물따라 바람따라</title>
+<title>사진 · 경비 · 물따라 바람따라</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Gowun+Batang:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -48,13 +48,13 @@ textarea{min-height:64px}
 </head>
 <body>
 <div class="wrap">
-<div class="top"><a href="index.html">← 여행 페이지로</a><h1>물따라 바람따라</h1><p>공동 경비 영수증 · 여행 사진 올리기 (등록된 사람만)</p></div>
+<div class="top"><a href="index.html">← 여행 페이지로</a><h1>물따라 바람따라</h1><p>여행 사진 · 공동 경비 · 영수증 · 정산 (등록된 사람만)</p></div>
 <div id="gate" style="padding:18px 16px"></div>
 <div id="app" style="display:none">
-<div class="tabs"><button data-t="exp" class="on">🧾 경비</button><button data-t="pho">📷 사진</button><button data-t="bal">📊 정산</button></div>
+<div id="who" style="padding:12px 16px 0"></div>
+<div class="tabs"><button data-t="pho" class="on">사진</button><button data-t="exp">경비 올리기</button><button data-t="bal">정산</button></div>
 
-<div class="pane on" id="p-exp">
-<div id="who"></div>
+<div class="pane" id="p-exp">
 <h2>공동 경비 올리기</h2>
 <p class="lead">여섯 명이 똑같이 나누는 <b>1/N 공동 경비만</b> 올려요. 개인 기념품·개인 식사는 올리지 않아요.</p>
 <div class="split"><input type="checkbox" id="fSplit"><div><b>1/N 공동 분담 (6명)</b><br><span style="font-size:13.5px">이 경비는 6명이 똑같이 나누는 공동 경비가 맞아요. Hwang팀 3/6 · Lim팀 2/6 · Young팀 1/6로 나눠져요.</span></div></div>
@@ -79,14 +79,14 @@ textarea{min-height:64px}
 <div class="msg" id="fMsg"></div>
 </div>
 
-<div class="pane" id="p-pho">
-<h2>여행 사진 올리기</h2>
-<p class="lead">여러 장을 한 번에 골라도 돼요. 올린 사진은 공유 Drive 폴더에 들어가고, 여행 페이지의 “경비 · 사진”에서 등록된 사람만 볼 수 있어요.</p>
+<div class="pane on" id="p-pho">
+<h2>여행 사진</h2>
+<p class="lead">사진을 누르면 크게 보고 내려받을 수 있어요. 여러 장을 한 번에 올릴 수도 있어요.</p>
 <label class="file"><input type="file" id="pFiles" accept="image/*" multiple><span class="pv">📷</span><span id="pFname" style="font-size:14px">눌러서 사진 고르기 (여러 장 가능)</span></label>
 <button class="mt-btn go" id="pGo">사진 올리기</button>
 <div class="prog" id="pProg"><i></i></div>
 <div class="msg" id="pMsg"></div>
-<h3 style="font-size:16px;margin:22px 0 8px">최근 사진</h3>
+<h3 style="font-size:16px;margin:22px 0 8px">모든 사진</h3>
 <div id="pRecent"><p class="lead">불러오는 중…</p></div>
 </div>
 
@@ -352,13 +352,13 @@ var MTUI = {
 
   function gate(msg) {
     $("app").style.display = "none";
-    $("gate").innerHTML = '<div class="mt-lock"><div style="font-size:30px">🔐</div><b>등록된 사람만 올릴 수 있어요</b><p>등록된 Google 계정으로 로그인해 주세요.<br>현재 등록: Young팀 · Lim팀</p><button class="mt-btn" id="gLogin">Google 계정으로 로그인</button>' + (msg ? '<div class="mt-err">' + MT.esc(msg) + "</div>" : "") + "</div>";
+    $("gate").innerHTML = '<div class="mt-lock"><div style="font-size:30px">🔐</div><b>등록된 사람만 볼 수 있어요</b><p>여행 사진 · 공동 경비 · 영수증 · 정산은<br>등록된 Google 계정으로 로그인해야 보여요.</p><button class="mt-btn" id="gLogin">Google 계정으로 로그인</button>' + (msg ? '<div class="mt-err">' + MT.esc(msg) + "</div>" : "") + "</div>";
     $("gLogin").onclick = function () { this.disabled = true; this.textContent = "로그인 중…"; MT.login().then(start).catch(function (e) { gate(MT.errText(e)); }); };
   }
   function start() {
     $("gate").innerHTML = ""; $("app").style.display = "";
     var u = MT.S.user;
-    $("who").innerHTML = '<div class="mt-who"><span>👋 <b>' + MT.esc(u.name) + "</b> · " + MT.esc(MT.S.email) + '</span><button class="mt-btn s g" id="out">로그아웃</button></div>';
+    $("who").innerHTML = '<div class="mt-who" style="margin:0"><span><b>' + MT.esc(u.name) + "</b> · " + MT.esc(MT.S.email) + '</span><button class="mt-btn s g" id="out">로그아웃</button></div>';
     $("out").onclick = function () { MT.logout(); gate(); };
     $("fPayer").innerHTML = Object.keys(C.TEAMS).map(function (k) { return '<option value="' + k + '"' + (k === u.team ? " selected" : "") + ">" + C.TEAMS[k].name + " (" + C.TEAMS[k].n + "명)</option>"; }).join("");
     $("bRate").textContent = "1 CAD = " + C.CAD_USD + " USD";
@@ -445,7 +445,7 @@ var MTUI = {
       var c = C.CATS[it.cat] || C.CATS.etc, t = C.TEAMS[it.payer] || { name: it.payer }, mine = it.by === MT.S.email;
       return '<div class="mt-rc"><span class="ic">' + c.ic + '</span><span class="tx">' + MT.esc(it.title) + "<small>" + MT.esc(it.date) + " · " + MT.esc(t.name) + " 결제 · " + MT.esc(it.by || "") + (it.note ? " · " + MT.esc(it.note) : "") + "</small>" +
         (mine ? '<button class="rm" data-del="' + it.id + '">지우기</button>' : "") + '</span><span class="am">' + MT.money(+it.amount, it.cur) + "</span>" +
-        (it.receiptId ? ' <button class="mt-btn s g" data-rid="' + MT.esc(it.receiptId) + '" data-rn="' + MT.esc(it.receiptName || "receipt") + '">🧾 받기</button>' : "") + "</div>";
+        (it.receiptId ? ' <button class="mt-btn s g" data-rid="' + MT.esc(it.receiptId) + '" data-rn="' + MT.esc(it.receiptName || "receipt") + '">영수증</button>' : "") + "</div>";
     }).join("") : '<p class="lead" style="margin:0">아직 올린 경비가 없어요.</p>';
   }
   $("bList").onclick = function (e) {
@@ -477,14 +477,34 @@ var MTUI = {
       .catch(function (e) { msg("pMsg", MT.errText(e)); if (String(e.message) === "LOGIN") gate(MT.errText(e)); })
       .then(function () { btn.disabled = false; setTimeout(function () { prog("pProg", null); }, 800); });
   };
+  /* 사진 크게 보기 */
+  var view = document.createElement("div"); view.className = "mt-view";
+  view.innerHTML = '<div class="bar"><span id="vName"></span><span><button class="mt-btn s g" id="vDl">내려받기</button> <button class="mt-btn s g" id="vX">닫기</button></span></div><img id="vImg" alt="">';
+  document.body.appendChild(view);
+  var curF = null;
+  view.querySelector("#vX").onclick = function () { view.classList.remove("on"); };
+  view.querySelector("#vDl").onclick = function () { if (curF) MT.download(curF).catch(function (e) { alert(MT.errText(e)); }); };
+  function openPhoto(f) { curF = f; var im = view.querySelector("#vImg"); im.removeAttribute("src"); view.querySelector("#vName").textContent = f.name; MT.thumb(im, f, 1600); view.classList.add("on"); }
   function photos() {
     MT.list(C.ROOT_FOLDER, "mimeType contains 'image/'").then(function (fs) {
-      if (!fs.length) { $("pRecent").innerHTML = '<p class="lead">아직 사진이 없어요.</p>'; return; }
-      $("pRecent").innerHTML = '<p class="lead" style="margin:0 0 8px">전체 ' + fs.length + "장 중 최근 12장</p>" + '<div class="mt-gal"></div>';
-      var G = $("pRecent").querySelector(".mt-gal");
-      fs.slice(0, 12).forEach(function (f) { var b = document.createElement("button"), im = document.createElement("img"); im.alt = f.name; b.appendChild(im); b.onclick = function () { MT.download(f).catch(function (e) { alert(MT.errText(e)); }); }; G.appendChild(b); MT.thumb(im, f, 300); });
+      var P = $("pRecent");
+      if (!fs.length) { P.innerHTML = '<p class="lead">아직 사진이 없어요. 위에서 올리거나 공유 Drive 폴더에 넣으면 여기에 보여요.</p>'; return; }
+      P.innerHTML = '<p class="lead" style="margin:0 0 8px">' + fs.length + '장</p><div class="mt-gal"></div>';
+      var G = P.querySelector(".mt-gal"), shown = 0;
+      function add() {
+        fs.slice(shown, shown + 24).forEach(function (f) { var b = document.createElement("button"), im = document.createElement("img"); im.loading = "lazy"; im.alt = f.name; b.appendChild(im); b.onclick = function () { openPhoto(f); }; G.appendChild(b); MT.thumb(im, f, 400); });
+        shown += 24;
+        var o = P.querySelector(".mt-more"); if (o) o.remove();
+        if (shown < fs.length) { var m = document.createElement("button"); m.className = "mt-btn s g mt-more"; m.style.marginTop = "10px"; m.textContent = "사진 더 보기 (" + (fs.length - shown) + ")"; m.onclick = add; P.appendChild(m); }
+      }
+      add();
     }).catch(function (e) { $("pRecent").innerHTML = '<div class="mt-err">' + MT.esc(MT.errText(e)) + "</div>"; });
   }
+  /* 정산 목록의 영수증: 사진이면 크게 보기 */
+  $("bList").addEventListener("click", function (e) {
+    var r = e.target.closest("[data-rid]"); if (!r) return;
+    if (/\.(jpe?g|png|webp|gif|heic)$/i.test(r.dataset.rn)) { e.stopImmediatePropagation(); openPhoto({ id: r.dataset.rid, name: r.dataset.rn }); }
+  }, true);
   if (MT.isIn()) start(); else gate();
 })();
 

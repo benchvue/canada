@@ -238,6 +238,7 @@ body.sA .onlyB,body.sB .onlyA{display:none}
 .mtxt p{margin:0 0 14px;font-size:15px;opacity:.95;text-shadow:0 1px 6px rgba(0,0,0,.4)}
 .mlogin{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.95);color:#0b3a44;font-weight:800;font-size:14.5px;border-radius:999px;padding:10px 16px;text-decoration:none}
 .mcred{position:absolute;right:8px;top:8px;z-index:3;font-size:10px;color:rgba(255,255,255,.85);text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.mt-go{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:16px;text-decoration:none;color:var(--ink);background:linear-gradient(135deg,#eef8f8,#eef3fb)}.mt-gi{font-size:26px}.mt-go b{display:block;font-size:16px}.mt-go small{display:block;color:var(--mute);font-size:13px}.mt-ga{margin-left:auto;font-size:20px;color:var(--lake);font-weight:800}
 .mt-h3{font-size:16px;margin:18px 0 8px}
 #money summary{font-weight:800;cursor:pointer}
 </style>
@@ -250,7 +251,7 @@ body.sA .onlyB,body.sB .onlyA{display:none}
 <path d="M0 270 L70 200 L120 240 L180 185 L250 245 L320 205 L400 255 L400 320 L0 320Z" fill="#3c6577"/>
 <rect y="300" width="400" height="140" fill="#1e8c95"/><path d="M0 312 H400 M40 330 H140 M220 346 H360 M80 368 H200" stroke="#7fd0d4" stroke-width="2" opacity=".5"/>
 <path d="M0 300 L30 260 L45 300Z M18 300 L40 245 L62 300Z M350 300 L372 250 L394 300Z M330 300 L348 268 L366 300Z" fill="#1d4a3f"/>
-</svg></div><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Moraine_Lake_17092005.jpg?width=1280" alt="모레인 호수와 텐 피크스" onerror="this.remove()"><span class="mcred">사진: 모레인 호수 · Wikimedia Commons</span><div class="mtxt"><small>2027 · CANADA WEST</small><h1 class="mtitle">물따라 바람따라</h1><p>로키의 빙하 호수에서 태평양 바다까지,<br>여섯 명이 함께 걷는 9월의 일주일</p><a class="mlogin" href="#money" id="heroLogin">🔐 로그인 · 경비와 사진</a></div></div>
+</svg></div><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Moraine_Lake_17092005.jpg?width=1280" alt="모레인 호수와 텐 피크스" onerror="this.remove()"><span class="mcred">사진: 모레인 호수 · Wikimedia Commons</span><div class="mtxt"><small>2027 · CANADA WEST</small><h1 class="mtitle">물따라 바람따라</h1><p>로키의 빙하 호수에서 태평양 바다까지,<br>여섯 명이 함께 걷는 9월의 일주일</p><a class="mlogin" href="upload.html">사진 · 경비 보기 (등록된 사람만) →</a></div></div>
 <header class="hero">
 <div class="mapwrap"><svg class="rmap" viewBox="0 0 400 377.0" role="img" aria-label="여행 경로 지도: 밴쿠버, 캘거리, 캔모어·밴프, 레이크 루이스, 아이스필드, 빅토리아">
 <defs><marker id="ar-1f63c6" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1f63c6"/></marker><marker id="ar-2f8a4c" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f8a4c"/></marker><marker id="ar-8a3fb5" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#8a3fb5"/></marker><linearGradient id="sea" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fd0f0"/><stop offset="1" stop-color="#c4e4f7"/></linearGradient>
@@ -278,7 +279,7 @@ body.sA .onlyB,body.sB .onlyA{display:none}
 </header>
 
 <nav aria-label="섹션"><div class="in">
-<a href="#money">💰 경비·사진</a><a href="#overview">개요</a><a href="#maps">지도</a><a href="#scen">교통</a><a href="#plan">일정</a><a href="#stay">숙박 고려</a><a href="#canmore">캔모어 숙박</a><a href="#vanstay">밴쿠버 숙박</a><a href="#food">식사</a><a href="#flights">이동편</a><a href="#prep">준비</a>
+<a href="#money">사진·경비</a><a href="#overview">개요</a><a href="#maps">지도</a><a href="#scen">교통</a><a href="#plan">일정</a><a href="#stay">숙박 고려</a><a href="#canmore">캔모어 숙박</a><a href="#vanstay">밴쿠버 숙박</a><a href="#food">식사</a><a href="#flights">이동편</a><a href="#prep">준비</a>
 </div></nav>
 
 <section id="overview">
@@ -725,10 +726,9 @@ body.sA .onlyB,body.sB .onlyA{display:none}
 
 
 <section id="money">
-<h2>경비 · 사진</h2>
-<p class="lead">공동 경비(1/N)와 영수증, 여행 사진은 <b>등록된 사람만</b> 보고 내려받을 수 있어요. 금액은 미국 달러 기준이에요.</p>
-<div id="mtBox"></div>
-<details class="card" id="mtBudgetWrap"><summary>예상 경비 · 카테고리별 예산 (추정)</summary><div id="mtBudget" style="margin-top:8px"></div></details>
+<h2>사진 · 경비</h2>
+<p class="lead">여행 사진, 공동 경비(1/N), 영수증, 정산은 <b>등록된 사람만</b> 볼 수 있어서 따로 모아 두었어요. Google 계정으로 로그인해야 열려요.</p>
+<a class="mt-go" href="upload.html"><span class="mt-gi">🔐</span><span><b>사진 · 경비 페이지 열기</b><small>사진 보기·올리기 · 영수증 올리기 · 팀별 정산(차액)</small></span><span class="mt-ga">→</span></a>
 </section>
 
 <section id="prep">
@@ -1015,329 +1015,5 @@ document.querySelectorAll('#vType button').forEach(b=>b.classList.toggle('on',b.
 N.addEventListener('input',calc);
 document.querySelectorAll('#vPre button').forEach(b=>b.addEventListener('click',()=>{N.value=b.dataset.v;calc()}));
 document.querySelectorAll('#vType button').forEach(b=>b.addEventListener('click',()=>{T=b.dataset.t;calc()}));calc()})();
-</script><script>
-/* ===== 물따라 바람따라 · 공용 모듈 (index.html · upload.html 같은 코드) =====
-   로그인: Google 계정 → 아래 USERS 에 있는 이메일만 통과
-   저장소: Google Drive 폴더 하나 (ROOT_FOLDER)
-     · 사진        : 폴더 바로 안의 이미지 파일
-     · 영수증      : 하위 폴더 "receipts 영수증"
-     · 경비 기록   : 폴더 바로 안의 "_expenses.json"
-   Drive 폴더도 등록된 사람에게만 공유해 두면, 페이지를 우회해도 파일을 볼 수 없습니다. */
-var MT_CONFIG = {
-  CLIENT_ID: "593033301810-dfh86dk388fbpc8gf0rrfjgk4jrecp0h.apps.googleusercontent.com",   /* ← Google Cloud 의 OAuth 웹 클라이언트 ID (SETUP.md 참고) */
-  ROOT_FOLDER: "1p4wTyifHOO1L31-CBL-GYsKZVc2PAM9k",
-  USERS: {
-    "jinyoungbae1987@gmail.com": { team: "yg",  name: "Young팀" },
-    "benchvue101@gmail.com":     { team: "lim", name: "Lim팀" }
-    /* Hwang팀 이메일이 정해지면 여기에 한 줄 추가:  "xxx@gmail.com": { team: "hw", name: "Hwang팀" } */
-  },
-  TEAMS: { hw: { name: "Hwang팀", n: 3, c: "#1f63c6" }, lim: { name: "Lim팀", n: 2, c: "#cf2f3c" }, yg: { name: "Young팀", n: 1, c: "#e06f12" } },
-  PEOPLE: 6,
-  CAD_USD: 0.72,   /* 1 CAD = 0.72 USD (여행 직전에 고치기) */
-  CATS: [
-    { k: "lodge",  ic: "🏠", name: "숙박 (에어비앤비·호텔)", budget: 5715, note: "캔모어 4박 $4,430 + 밴쿠버 2박 약 $1,285" },
-    { k: "car",    ic: "🚐", name: "렌터카",               budget: 900,  note: "SUV 2대 또는 밴 · 4일" },
-    { k: "fuel",   ic: "⛽", name: "주유 · 주차",           budget: 260,  note: "아이스필드 왕복 포함" },
-    { k: "food",   ic: "🍽", name: "식당",                 budget: 2100, note: "6명 · 7일" },
-    { k: "grocery",ic: "🛒", name: "장보기",               budget: 350,  note: "캔모어 숙소 아침·도시락" },
-    { k: "ferry",  ic: "⛴", name: "페리",                 budget: 180,  note: "츠와슨 ↔ 스와츠 베이 왕복 · 걸어서 승선" },
-    { k: "ticket", ic: "🎟", name: "입장료 · 공원 패스",     budget: 950,  note: "국립공원 패스 · 부차트 · 설상차" },
-    { k: "gondola",ic: "🚡", name: "곤돌라",               budget: 330,  note: "밴프 곤돌라 6명" },
-    { k: "transit",ic: "🚆", name: "버스 · 택시 · 셔틀",     budget: 250,  note: "스카이트레인 · 620번 · 빅토리아 택시 · 모레인 셔틀" },
-    { k: "etc",    ic: "📦", name: "기타",                 budget: 250,  note: "" }
-  ]
-};
-MT_CONFIG.CATS.forEach(function (c) { MT_CONFIG.CATS[c.k] = c; });
-
-var MT = (function () {
-  var C = MT_CONFIG, S = { token: null, exp: 0, email: null, user: null };
-  var DB_NAME = "_expenses.json", RC_NAME = "receipts 영수증", rcFolder = null;
-  var API = "https://www.googleapis.com/drive/v3/files", UP = "https://www.googleapis.com/upload/drive/v3/files";
-  var ALL = "&supportsAllDrives=true&includeItemsFromAllDrives=true";
-
-  function restore() {
-    try {
-      var j = JSON.parse(localStorage.getItem("mt_auth") || "null");
-      if (j && j.exp > Date.now() + 60000 && C.USERS[j.email]) { S.token = j.token; S.exp = j.exp; S.email = j.email; S.user = C.USERS[j.email]; }
-    } catch (e) {}
-  }
-  function save() { try { localStorage.setItem("mt_auth", JSON.stringify({ token: S.token, exp: S.exp, email: S.email })); } catch (e) {} }
-  function logout() {
-    try { if (S.token && window.google && google.accounts) google.accounts.oauth2.revoke(S.token, function () {}); } catch (e) {}
-    try { localStorage.removeItem("mt_auth"); } catch (e) {}
-    S.token = null; S.email = null; S.user = null; S.exp = 0;
-  }
-  var gisP = null;
-  function gis() {
-    if (gisP) return gisP;
-    gisP = new Promise(function (res, rej) {
-      if (window.google && google.accounts && google.accounts.oauth2) return res();
-      var s = document.createElement("script"); s.src = "https://accounts.google.com/gsi/client"; s.async = true;
-      s.onload = function () { res(); }; s.onerror = function () { gisP = null; rej(new Error("NOGIS")); };
-      document.head.appendChild(s);
-    });
-    return gisP;
-  }
-  function login() {
-    return new Promise(function (res, rej) {
-      if (!C.CLIENT_ID) return rej(new Error("NOCLIENT"));
-      gis().then(function () {
-        var tc = google.accounts.oauth2.initTokenClient({
-          client_id: C.CLIENT_ID,
-          scope: "openid email https://www.googleapis.com/auth/drive",
-          callback: function (r) {
-            if (r.error) return rej(new Error(r.error));
-            /* 로그인 창에서 "Google Drive" 체크를 안 켜면 토큰에 Drive 권한이 없음 → 403 */
-            if (google.accounts.oauth2.hasGrantedAllScopes && !google.accounts.oauth2.hasGrantedAllScopes(r, "https://www.googleapis.com/auth/drive")) {
-              try { localStorage.setItem("mt_consent", "1"); } catch (e) {}
-              return rej(new Error("NOSCOPE"));
-            }
-            S.token = r.access_token; S.exp = Date.now() + (r.expires_in || 3600) * 1000;
-            fetch("https://www.googleapis.com/oauth2/v3/userinfo", { headers: { Authorization: "Bearer " + S.token } })
-              .then(function (x) { return x.json(); })
-              .then(function (u) {
-                var em = String(u.email || "").toLowerCase();
-                if (!C.USERS[em]) { logout(); return rej(new Error("NOTREG:" + em)); }
-                S.email = em; S.user = C.USERS[em]; save(); res(S.user);
-              }).catch(rej);
-          }
-        });
-        var again = false; try { again = localStorage.getItem("mt_consent") === "1"; localStorage.removeItem("mt_consent"); } catch (e) {}
-        tc.requestAccessToken({ prompt: again ? "consent" : "" });
-      }).catch(rej);
-    });
-  }
-  function api(url, opt) {
-    opt = opt || {}; opt.headers = opt.headers || {};
-    if (!S.token) return Promise.reject(new Error("LOGIN"));
-    opt.headers.Authorization = "Bearer " + S.token;
-    return fetch(url, opt).then(function (r) {
-      if (r.status === 401) { logout(); throw new Error("LOGIN"); }
-      if (r.status === 403) return r.text().then(function (t) {
-        var j = {}; try { j = JSON.parse(t).error || {}; } catch (e) {}
-        var why = ((j.errors && j.errors[0] && j.errors[0].reason) || j.status || "") + " " + (j.message || t.slice(0, 160));
-        if (/insufficient|scope/i.test(why)) { logout(); try { localStorage.setItem("mt_consent", "1"); } catch (e) {} throw new Error("NOSCOPE"); }
-        if (/has not been used|is disabled|accessNotConfigured|SERVICE_DISABLED/i.test(why)) throw new Error("NOAPI:" + why);
-        throw new Error("HTTP 403 " + why);
-      });
-      if (!r.ok) return r.text().then(function (t) { throw new Error("HTTP " + r.status + " " + t.slice(0, 160)); });
-      return r;
-    });
-  }
-  function list(folder, extra) {
-    var q = encodeURIComponent("'" + folder + "' in parents and trashed=false" + (extra ? " and " + extra : ""));
-    return api(API + "?q=" + q + "&orderBy=createdTime desc&pageSize=1000&fields=files(id,name,mimeType,thumbnailLink,createdTime,size,imageMediaMetadata(time))" + ALL)
-      .then(function (r) { return r.json(); }).then(function (j) { return j.files || []; });
-  }
-  function blob(id) { return api(API + "/" + id + "?alt=media" + ALL).then(function (r) { return r.blob(); }); }
-  function upload(file, parent, name) {
-    var fd = new FormData();
-    fd.append("metadata", new Blob([JSON.stringify({ name: name || file.name, parents: [parent] })], { type: "application/json" }));
-    fd.append("file", file);
-    return api(UP + "?uploadType=multipart&fields=id,name,mimeType,thumbnailLink,createdTime" + ALL, { method: "POST", body: fd }).then(function (r) { return r.json(); });
-  }
-  /* 지우기는 휴지통으로 (30일 안에 Drive 에서 되살릴 수 있음) */
-  function remove(id) { return api(API + "/" + id + "?" + ALL.slice(1), { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ trashed: true }) }); }
-  function receiptsFolder() {
-    if (rcFolder) return Promise.resolve(rcFolder);
-    return list(C.ROOT_FOLDER, "mimeType='application/vnd.google-apps.folder' and name='" + RC_NAME + "'").then(function (f) {
-      if (f.length) return (rcFolder = f[0].id);
-      return api(API + "?fields=id" + ALL, { method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: RC_NAME, mimeType: "application/vnd.google-apps.folder", parents: [C.ROOT_FOLDER] }) })
-        .then(function (r) { return r.json(); }).then(function (j) { return (rcFolder = j.id); });
-    });
-  }
-  /* 경비 DB: {v:1, items:[...]} */
-  function dbFind() { return list(C.ROOT_FOLDER, "name='" + DB_NAME + "'").then(function (f) { return f[0] || null; }); }
-  function dbLoad() {
-    return dbFind().then(function (f) {
-      if (!f) return { file: null, data: { v: 1, items: [] } };
-      return api(API + "/" + f.id + "?alt=media" + ALL).then(function (r) { return r.json(); })
-        .then(function (d) { if (!d || !d.items) d = { v: 1, items: [] }; return { file: f, data: d }; });
-    });
-  }
-  function dbSave(file, data) {
-    var body = JSON.stringify(data, null, 1);
-    if (file) return api(UP + "/" + file.id + "?uploadType=media" + ALL, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: body });
-    return upload(new Blob([body], { type: "application/json" }), C.ROOT_FOLDER, DB_NAME);
-  }
-  /* 다시 읽고 → 고치고 → 저장 (두 사람이 동시에 저장해도 덜 꼬이게) */
-  function dbUpdate(fn) { return dbLoad().then(function (x) { fn(x.data); return dbSave(x.file, x.data).then(function () { return x.data; }); }); }
-
-  function usd(it) { var a = +it.amount || 0; return it.cur === "CAD" ? a * C.CAD_USD : a; }
-  function money(v, cur) { var r = Math.round(v * 100) / 100, d = r % 1 ? 2 : 0; return (cur === "CAD" ? "C$" : "$") + r.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: 2 }); }
-  /* 정산: 1/N → 팀 부담 = 총액 × 팀 인원 / 6 */
-  function settle(items) {
-    var total = 0, paid = {}, out = {};
-    Object.keys(C.TEAMS).forEach(function (k) { paid[k] = 0; });
-    items.forEach(function (it) { var u = usd(it); total += u; if (paid[it.payer] != null) paid[it.payer] += u; });
-    Object.keys(C.TEAMS).forEach(function (k) {
-      var share = total * C.TEAMS[k].n / C.PEOPLE;
-      out[k] = { paid: paid[k], share: share, diff: paid[k] - share };
-    });
-    /* 누가 누구에게 얼마 — 받을 팀(+)과 낼 팀(−)을 짝지움 */
-    var pos = [], neg = [], tx = [];
-    Object.keys(out).forEach(function (k) { var d = Math.round(out[k].diff * 100) / 100; if (d > 0.5) pos.push([k, d]); else if (d < -0.5) neg.push([k, -d]); });
-    pos.sort(function (a, b) { return b[1] - a[1]; }); neg.sort(function (a, b) { return b[1] - a[1]; });
-    var i = 0, j = 0;
-    while (i < neg.length && j < pos.length) {
-      var m = Math.min(neg[i][1], pos[j][1]); tx.push({ from: neg[i][0], to: pos[j][0], amt: m });
-      neg[i][1] -= m; pos[j][1] -= m; if (neg[i][1] < 0.5) i++; if (pos[j][1] < 0.5) j++;
-    }
-    return { total: total, teams: out, tx: tx };
-  }
-  function byCat(items) { var m = {}; items.forEach(function (it) { m[it.cat] = (m[it.cat] || 0) + usd(it); }); return m; }
-  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  function errText(e) {
-    var m = String(e && e.message || e);
-    if (m === "NOCLIENT") return "아직 Google 로그인 설정(CLIENT_ID)이 비어 있어요. SETUP.md 1–4단계를 먼저 해 주세요.";
-    if (m === "NOGIS") return "Google 로그인을 불러오지 못했어요. 인터넷 연결을 확인하거나, claude.ai 미리보기가 아닌 실제 사이트(GitHub Pages)에서 열어 주세요.";
-    if (m.indexOf("NOTREG:") === 0) return "등록되지 않은 계정이에요 (" + m.slice(7) + "). 등록된 Google 계정으로 로그인해 주세요.";
-    if (m === "LOGIN") return "로그인이 만료됐어요. 다시 로그인해 주세요.";
-    if (m === "NOSCOPE") return "Google Drive 권한이 허용되지 않았어요. 로그아웃 후 다시 로그인하고, Google 창에서 “Google Drive의 모든 파일 보기, 수정…” 체크박스를 꼭 켜 주세요.";
-    if (m.indexOf("NOAPI:") === 0) return "Google Cloud 프로젝트에서 Google Drive API가 아직 꺼져 있어요. Cloud 콘솔 → APIs & Services → Library → Google Drive API → ENABLE 을 누르고 2–3분 뒤 다시 열어 주세요.";
-    if (m.indexOf("HTTP 404") === 0) return "Drive 폴더를 찾을 수 없어요. 폴더가 이 계정에 '편집자'로 공유되어 있는지 확인해 주세요. (404)";
-    if (m.indexOf("HTTP 403") === 0) return "Drive가 요청을 거절했어요 (403). Google이 알려준 이유: " + m.slice(9);
-    if (m === "popup_closed" || m === "access_denied") return "로그인이 취소됐어요.";
-    return "문제가 생겼어요: " + m;
-  }
-  /* 이미지·영수증: Drive 썸네일 → 안 되면 파일을 직접 받아 보여줌 */
-  function thumb(img, f, size) {
-    var done = false;
-    function viaBlob() { if (done) return; done = true; blob(f.id).then(function (b) { img.src = URL.createObjectURL(b); }).catch(function () { img.alt = "불러오지 못함"; }); }
-    if (f.thumbnailLink) { img.onerror = viaBlob; img.src = f.thumbnailLink.replace(/=s\d+$/, "=s" + (size || 400)); }
-    else viaBlob();
-  }
-  function download(f) {
-    return blob(f.id).then(function (b) {
-      var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = f.name || "file";
-      document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
-    });
-  }
-  restore();
-  return { S: S, C: C, login: login, logout: logout, list: list, blob: blob, upload: upload, remove: remove,
-    receiptsFolder: receiptsFolder, dbLoad: dbLoad, dbUpdate: dbUpdate, settle: settle, byCat: byCat,
-    usd: usd, money: money, esc: esc, errText: errText, thumb: thumb, download: download,
-    isIn: function () { return !!(S.token && S.user && S.exp > Date.now()); } };
-})();
-
-/* 공용 화면 조각: 정산 카드 · 카테고리 막대 · 예산 표 */
-var MTUI = {
-  budgetTable: function (spent) {
-    var C = MT_CONFIG, tot = 0, sp = 0, h = "";
-    C.CATS.forEach(function (c) {
-      tot += c.budget; var s = spent ? (spent[c.k] || 0) : null; if (s != null) sp += s;
-      var pct = s != null ? Math.min(100, s / c.budget * 100) : 0, over = s != null && s > c.budget;
-      h += '<div class="mt-cat"><div class="mt-ch"><span>' + c.ic + " " + c.name + '</span><b>' + (s != null ? MT.money(s) + " / " : "") + MT.money(c.budget) + '</b></div>' +
-        (s != null ? '<div class="mt-bar"><i style="width:' + pct.toFixed(1) + '%;background:' + (over ? "#cf2f3c" : "var(--lake)") + '"></i></div>' : "") +
-        (c.note ? '<div class="mt-cn">' + MT.esc(c.note) + "</div>" : "") + "</div>";
-    });
-    return h + '<div class="mt-ch mt-tot"><span>합계 (6명 · 1/N 공동 경비)</span><b>' + (spent ? MT.money(sp) + " / " : "") + MT.money(tot) + "</b></div>";
-  },
-  settleHTML: function (items) {
-    var C = MT_CONFIG, r = MT.settle(items), h = '<div class="mt-big"><span>지금까지 쓴 공동 경비</span><b>' + MT.money(r.total) + '</b><small>약 ' + MT.money(r.total / C.CAD_USD, "CAD") + " · " + items.length + "건 · 1인당 " + MT.money(r.total / C.PEOPLE) + "</small></div>";
-    h += '<table class="mt-tb"><tr><th>팀</th><th>낸 돈</th><th>부담 (1/N)</th><th>차액</th></tr>';
-    Object.keys(C.TEAMS).forEach(function (k) {
-      var t = r.teams[k], d = t.diff;
-      h += '<tr><td><b style="color:' + C.TEAMS[k].c + '">' + C.TEAMS[k].name + '</b><br><small>' + C.TEAMS[k].n + "명</small></td><td>" + MT.money(t.paid) + "</td><td>" + MT.money(t.share) + '</td><td class="' + (d > 0.5 ? "mt-plus" : d < -0.5 ? "mt-minus" : "") + '">' + (d > 0.5 ? "+" : d < -0.5 ? "−" : "") + MT.money(Math.abs(d)) + "<br><small>" + (d > 0.5 ? "받을 돈" : d < -0.5 ? "낼 돈" : "정산 끝") + "</small></td></tr>";
-    });
-    h += "</table>";
-    if (r.tx.length) h += '<div class="mt-tx"><b>이렇게 주고받으면 끝</b>' + r.tx.map(function (t) { return "<div>" + C.TEAMS[t.from].name + " → " + C.TEAMS[t.to].name + " <b>" + MT.money(t.amt) + "</b></div>"; }).join("") + "</div>";
-    return h;
-  },
-  css: ".mt-cat{padding:9px 0;border-bottom:1px solid var(--line)}.mt-ch{display:flex;justify-content:space-between;gap:10px;font-size:14px}.mt-ch b{white-space:nowrap}.mt-cn{font-size:12px;color:var(--mute);margin-top:2px}.mt-tot{padding-top:10px;font-weight:800;font-size:15px}" +
-    ".mt-bar{height:8px;background:#e9eef1;border-radius:6px;overflow:hidden;margin-top:5px}.mt-bar i{display:block;height:100%;border-radius:6px}" +
-    ".mt-big{background:linear-gradient(135deg,#0b7a83,#24406b);color:#fff;border-radius:16px;padding:16px;margin-bottom:12px}.mt-big span{font-size:13px;opacity:.85}.mt-big b{display:block;font-size:30px;font-weight:900;line-height:1.2}.mt-big small{font-size:12.5px;opacity:.85}" +
-    ".mt-tb{width:100%;border-collapse:collapse;font-size:13.5px}.mt-tb th{font-size:12px;color:var(--mute);text-align:left;padding:6px 4px;border-bottom:1px solid var(--line)}.mt-tb td{padding:8px 4px;border-bottom:1px solid var(--line);vertical-align:top}.mt-tb small{color:var(--mute);font-size:11.5px}.mt-plus{color:#1d6b38;font-weight:800}.mt-minus{color:#cf2f3c;font-weight:800}" +
-    ".mt-tx{background:#f4faf6;border-radius:12px;padding:10px 12px;margin-top:10px;font-size:14px;line-height:1.8}" +
-    ".mt-btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:12px;background:#14212b;color:#fff;font:700 15px inherit;font-family:inherit;padding:12px 16px;cursor:pointer;text-decoration:none}.mt-btn.g{background:#fff;color:#14212b;border:1px solid var(--line)}.mt-btn.s{padding:7px 11px;font-size:13px;border-radius:9px}" +
-    ".mt-lock{text-align:center;padding:22px 16px;border:1px dashed #b9c7cf;border-radius:16px;background:#f7fafb}.mt-lock p{margin:6px 0 14px;color:var(--mute);font-size:14px}.mt-err{color:#a3261e;font-size:13.5px;margin-top:10px}" +
-    ".mt-who{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--soft);border-radius:12px;padding:8px 12px;font-size:13.5px;margin-bottom:12px}" +
-    ".mt-gal{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.mt-gal button{border:0;padding:0;background:#eef2f4;aspect-ratio:1;border-radius:8px;overflow:hidden;cursor:pointer}.mt-gal img{width:100%;height:100%;object-fit:cover;display:block}" +
-    ".mt-rc{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}.mt-rc .ic{flex:none;width:34px;height:34px;border-radius:9px;background:var(--soft);display:grid;place-items:center;font-size:18px}.mt-rc .tx{flex:1}.mt-rc small{display:block;color:var(--mute);font-size:12px}.mt-rc .am{font-weight:800;white-space:nowrap}" +
-    ".mt-view{position:fixed;inset:0;background:rgba(10,14,18,.94);z-index:99;display:none;flex-direction:column}.mt-view.on{display:flex}.mt-view img{flex:1;min-height:0;object-fit:contain;width:100%}.mt-view .bar{display:flex;gap:8px;justify-content:space-between;padding:12px;color:#fff;font-size:13px;align-items:center}"
-};
-
-/* ===== index.html · 경비 · 사진 (등록된 사람만) ===== */
-(function () {
-  var box = document.getElementById("mtBox"), pub = document.getElementById("mtBudget"), pubWrap = document.getElementById("mtBudgetWrap");
-  if (!box) return;
-  var st = document.createElement("style"); st.textContent = MTUI.css; document.head.appendChild(st);
-  pub.innerHTML = MTUI.budgetTable(null);
-  var view = document.createElement("div"); view.className = "mt-view";
-  view.innerHTML = '<div class="bar"><span id="mtVname"></span><span><button class="mt-btn s g" id="mtVdl">⬇ 내려받기</button> <button class="mt-btn s g" id="mtVx">닫기 ✕</button></span></div><img id="mtVimg" alt="">';
-  document.body.appendChild(view);
-  var cur = null;
-  view.querySelector("#mtVx").onclick = function () { view.classList.remove("on"); };
-  view.querySelector("#mtVdl").onclick = function () { if (cur) MT.download(cur).catch(function (e) { alert(MT.errText(e)); }); };
-  function open(f) { cur = f; var im = view.querySelector("#mtVimg"); im.removeAttribute("src"); view.querySelector("#mtVname").textContent = f.name; MT.thumb(im, f, 1600); view.classList.add("on"); }
-
-  function lock(msg) {
-    pubWrap.style.display = "";
-    box.innerHTML = '<div class="mt-lock"><div style="font-size:30px">🔐</div><b>등록된 사람만 볼 수 있어요</b><p>영수증 · 정산(차액) · 여행 사진은<br>등록된 Google 계정으로 로그인해야 보여요.</p><button class="mt-btn" id="mtLogin">Google 계정으로 로그인</button>' + (msg ? '<div class="mt-err">' + MT.esc(msg) + "</div>" : "") + "</div>";
-    box.querySelector("#mtLogin").onclick = function () {
-      this.disabled = true; this.textContent = "로그인 중…";
-      MT.login().then(show).catch(function (e) { lock(MT.errText(e)); });
-    };
-  }
-  function show() {
-    pubWrap.style.display = "none";
-    var u = MT.S.user;
-    box.innerHTML = '<div class="mt-who"><span>👋 <b>' + MT.esc(u.name) + "</b> · " + MT.esc(MT.S.email) + '</span><button class="mt-btn s g" id="mtOut">로그아웃</button></div>' +
-      '<a class="mt-btn" href="upload.html" style="width:100%;justify-content:center;margin-bottom:14px">🧾 영수증 · 📷 사진 올리기</a>' +
-      '<div id="mtSettle"><p class="lead">경비를 불러오는 중…</p></div>' +
-      '<h3 class="mt-h3">카테고리별 사용 / 예산</h3><div class="card" id="mtCats"></div>' +
-      '<h3 class="mt-h3">공동 경비 영수증</h3><div class="card" id="mtList"><p class="lead">불러오는 중…</p></div>' +
-      '<h3 class="mt-h3">여행 사진</h3><div id="mtPhotos"><p class="lead">사진을 불러오는 중…</p></div>';
-    box.querySelector("#mtOut").onclick = function () { MT.logout(); lock(); };
-    MT.dbLoad().then(function (x) {
-      var items = x.data.items.slice().sort(function (a, b) { return (b.date + b.created).localeCompare(a.date + a.created); });
-      document.getElementById("mtSettle").innerHTML = MTUI.settleHTML(items);
-      document.getElementById("mtCats").innerHTML = MTUI.budgetTable(MT.byCat(items));
-      var L = document.getElementById("mtList");
-      if (!items.length) { L.innerHTML = '<p class="lead" style="margin:0">아직 올린 경비가 없어요. 위의 “올리기”에서 첫 영수증을 올려 보세요.</p>'; return; }
-      var n = 0;
-      function more() {
-        var h = items.slice(n, n + 12).map(function (it) {
-          var c = MT_CONFIG.CATS[it.cat] || MT_CONFIG.CATS.etc, t = MT_CONFIG.TEAMS[it.payer] || { name: it.payer };
-          return '<div class="mt-rc"><span class="ic">' + c.ic + '</span><span class="tx">' + MT.esc(it.title || c.name) + "<small>" + MT.esc(it.date) + " · " + MT.esc(t.name) + " 결제 · 1/N</small></span>" +
-            '<span class="am">' + MT.money(+it.amount, it.cur) + "</span>" + (it.receiptId ? ' <button class="mt-btn s g" data-rid="' + MT.esc(it.receiptId) + '" data-rn="' + MT.esc(it.receiptName || "receipt") + '">🧾</button>' : "") + "</div>";
-        }).join("");
-        n += 12;
-        var old = L.querySelector(".mt-more"); if (old) old.remove();
-        L.insertAdjacentHTML("beforeend", h + (n < items.length ? '<button class="mt-btn s g mt-more" style="margin-top:10px">더 보기 (' + (items.length - n) + "건)</button>" : ""));
-        var mb = L.querySelector(".mt-more"); if (mb) mb.onclick = more;
-      }
-      L.innerHTML = ""; more();
-      L.addEventListener("click", function (e) {
-        var b = e.target.closest("[data-rid]"); if (!b) return;
-        var f = { id: b.dataset.rid, name: b.dataset.rn };
-        if (/\.(jpe?g|png|heic|webp|gif)$/i.test(f.name)) open(f); else MT.download(f).catch(function (er) { alert(MT.errText(er)); });
-      });
-    }).catch(function (e) { document.getElementById("mtSettle").innerHTML = '<div class="mt-err">' + MT.esc(MT.errText(e)) + "</div>"; if (String(e.message) === "LOGIN") lock(MT.errText(e)); });
-    MT.list(MT_CONFIG.ROOT_FOLDER, "mimeType contains 'image/'").then(function (fs) {
-      var P = document.getElementById("mtPhotos");
-      if (!fs.length) { P.innerHTML = '<p class="lead">아직 사진이 없어요. 공유 폴더나 “올리기”에서 사진을 넣으면 여기에 보여요.</p>'; return; }
-      var shown = 0;
-      P.innerHTML = '<p class="lead" style="margin:0 0 8px">' + fs.length + '장 · 누르면 크게 보고 내려받을 수 있어요</p><div class="mt-gal"></div>';
-      var G = P.querySelector(".mt-gal");
-      function add() {
-        fs.slice(shown, shown + 24).forEach(function (f) {
-          var b = document.createElement("button"), im = document.createElement("img"); im.loading = "lazy"; im.alt = f.name;
-          b.appendChild(im); b.onclick = function () { open(f); }; G.appendChild(b); MT.thumb(im, f, 400);
-        });
-        shown += 24;
-        var o = P.querySelector(".mt-more"); if (o) o.remove();
-        if (shown < fs.length) { var m = document.createElement("button"); m.className = "mt-btn s g mt-more"; m.style.marginTop = "10px"; m.textContent = "사진 더 보기 (" + (fs.length - shown) + ")"; m.onclick = add; P.appendChild(m); }
-      }
-      add();
-    }).catch(function (e) { document.getElementById("mtPhotos").innerHTML = '<div class="mt-err">' + MT.esc(MT.errText(e)) + "</div>"; });
-  }
-  var hl = document.getElementById("heroLogin");
-  if (hl && MT.isIn()) hl.textContent = "💰 경비 · 📷 사진 보기";
-  if (MT.isIn()) show(); else lock();
-})();
-
-</script>
-</body>
+</script></body>
 </html>
