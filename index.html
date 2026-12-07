@@ -1087,6 +1087,11 @@ var MT = (function () {
           scope: "openid email https://www.googleapis.com/auth/drive",
           callback: function (r) {
             if (r.error) return rej(new Error(r.error));
+            /* 로그인 창에서 "Google Drive" 체크를 안 켜면 토큰에 Drive 권한이 없음 → 403 */
+            if (google.accounts.oauth2.hasGrantedAllScopes && !google.accounts.oauth2.hasGrantedAllScopes(r, "https://www.googleapis.com/auth/drive")) {
+              try { localStorage.setItem("mt_consent", "1"); } catch (e) {}
+              return rej(new Error("NOSCOPE"));
+            }
             S.token = r.access_token; S.exp = Date.now() + (r.expires_in || 3600) * 1000;
             fetch("https://www.googleapis.com/oauth2/v3/userinfo", { headers: { Authorization: "Bearer " + S.token } })
               .then(function (x) { return x.json(); })
@@ -1097,7 +1102,8 @@ var MT = (function () {
               }).catch(rej);
           }
         });
-        tc.requestAccessToken({ prompt: "" });
+        var again = false; try { again = localStorage.getItem("mt_consent") === "1"; localStorage.removeItem("mt_consent"); } catch (e) {}
+        tc.requestAccessToken({ prompt: again ? "consent" : "" });
       }).catch(rej);
     });
   }
@@ -1107,6 +1113,13 @@ var MT = (function () {
     opt.headers.Authorization = "Bearer " + S.token;
     return fetch(url, opt).then(function (r) {
       if (r.status === 401) { logout(); throw new Error("LOGIN"); }
+      if (r.status === 403) return r.text().then(function (t) {
+        var j = {}; try { j = JSON.parse(t).error || {}; } catch (e) {}
+        var why = ((j.errors && j.errors[0] && j.errors[0].reason) || j.status || "") + " " + (j.message || t.slice(0, 160));
+        if (/insufficient|scope/i.test(why)) { logout(); try { localStorage.setItem("mt_consent", "1"); } catch (e) {} throw new Error("NOSCOPE"); }
+        if (/has not been used|is disabled|accessNotConfigured|SERVICE_DISABLED/i.test(why)) throw new Error("NOAPI:" + why);
+        throw new Error("HTTP 403 " + why);
+      });
       if (!r.ok) return r.text().then(function (t) { throw new Error("HTTP " + r.status + " " + t.slice(0, 160)); });
       return r;
     });
@@ -1181,7 +1194,10 @@ var MT = (function () {
     if (m === "NOGIS") return "Google 로그인을 불러오지 못했어요. 인터넷 연결을 확인하거나, claude.ai 미리보기가 아닌 실제 사이트(GitHub Pages)에서 열어 주세요.";
     if (m.indexOf("NOTREG:") === 0) return "등록되지 않은 계정이에요 (" + m.slice(7) + "). 등록된 Google 계정으로 로그인해 주세요.";
     if (m === "LOGIN") return "로그인이 만료됐어요. 다시 로그인해 주세요.";
-    if (m.indexOf("HTTP 404") === 0 || m.indexOf("HTTP 403") === 0) return "Drive 폴더에 접근할 수 없어요. 폴더가 이 계정에 '편집자'로 공유되어 있는지 확인해 주세요. (" + m.slice(0, 8) + ")";
+    if (m === "NOSCOPE") return "Google Drive 권한이 허용되지 않았어요. 로그아웃 후 다시 로그인하고, Google 창에서 “Google Drive의 모든 파일 보기, 수정…” 체크박스를 꼭 켜 주세요.";
+    if (m.indexOf("NOAPI:") === 0) return "Google Cloud 프로젝트에서 Google Drive API가 아직 꺼져 있어요. Cloud 콘솔 → APIs & Services → Library → Google Drive API → ENABLE 을 누르고 2–3분 뒤 다시 열어 주세요.";
+    if (m.indexOf("HTTP 404") === 0) return "Drive 폴더를 찾을 수 없어요. 폴더가 이 계정에 '편집자'로 공유되어 있는지 확인해 주세요. (404)";
+    if (m.indexOf("HTTP 403") === 0) return "Drive가 요청을 거절했어요 (403). Google이 알려준 이유: " + m.slice(9);
     if (m === "popup_closed" || m === "access_denied") return "로그인이 취소됐어요.";
     return "문제가 생겼어요: " + m;
   }
