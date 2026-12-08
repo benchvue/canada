@@ -52,6 +52,7 @@ textarea{min-height:64px}
 <div id="gate" style="padding:18px 16px"></div>
 <div id="app" style="display:none">
 <div id="who" style="padding:12px 16px 0"></div>
+<div class="mt-fx" id="fxBar"><span>금액 보기</span><span class="seg" id="fxSeg"><button data-c="CAD">캐나다 C$</button><button data-c="USD">미국 US$</button></span><span style="color:#7a6a3a">원화(₩)는 참고용 환산</span><span id="fxRate"></span></div>
 <div class="tabs"><button data-t="pho" class="on">사진</button><button data-t="exp">경비 올리기</button><button data-t="bal">정산</button></div>
 
 <div class="pane" id="p-exp">
@@ -92,7 +93,7 @@ textarea{min-height:64px}
 
 <div class="pane" id="p-bal">
 <h2>정산 · 차액</h2>
-<p class="lead">1/N 공동 경비만 계산해요. 캐나다 달러는 <span id="bRate"></span> 기준으로 미국 달러로 바꿨어요.</p>
+<p class="lead">1/N 공동 경비만 계산해요. 위에서 고른 통화(C$ 또는 US$)로 계산하고, 원화는 참고로 환산만 해요. 환율: <span id="bRate"></span></p>
 <div id="bSettle"><p class="lead">불러오는 중…</p></div>
 <h3 style="font-size:16px;margin:18px 0 8px">카테고리별 사용 / 예산</h3>
 <div class="card" id="bCats"></div>
@@ -122,7 +123,9 @@ var MT_CONFIG = {
   },
   TEAMS: { hw: { name: "Hwang팀", n: 3, c: "#1f63c6" }, lim: { name: "Lim팀", n: 2, c: "#cf2f3c" }, yg: { name: "Young팀", n: 1, c: "#e06f12" } },
   PEOPLE: 6,
-  CAD_USD: 0.72,   /* 1 CAD = 0.72 USD (여행 직전에 고치기) */
+  CAD_USD: 0.71,   /* 예비값: 인터넷 환율을 못 받을 때만 씀 (1 CAD = 0.71 USD) */
+  USD_KRW: 1470,   /* 예비값: 1 USD = 1,470원 */
+  FX: { live: false, date: "", src: "예비값" },   /* 페이지가 열릴 때 오늘 중간 환율로 바뀜 */
   CATS: [
     { k: "lodge",  ic: "🏠", name: "숙박 (에어비앤비·호텔)", budget: 5715, note: "캔모어 4박 $4,430 + 밴쿠버 2박 약 $1,285" },
     { k: "car",    ic: "🚐", name: "렌터카",               budget: 900,  note: "SUV 2대 또는 밴 · 4일" },
@@ -253,8 +256,39 @@ var MT = (function () {
   /* 다시 읽고 → 고치고 → 저장 (두 사람이 동시에 저장해도 덜 꼬이게) */
   function dbUpdate(fn) { return dbLoad().then(function (x) { fn(x.data); return dbSave(x.file, x.data).then(function () { return x.data; }); }); }
 
-  function usd(it) { var a = +it.amount || 0; return it.cur === "CAD" ? a * C.CAD_USD : a; }
-  function money(v, cur) { var r = Math.round(v * 100) / 100, d = r % 1 ? 2 : 0; return (cur === "CAD" ? "C$" : "$") + r.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: 2 }); }
+  function usd(it) { var a = +it.amount || 0; return it.cur === "CAD" ? a * C.CAD_USD : it.cur === "KRW" ? a / C.USD_KRW : a; }
+  /* 통화 표시: 원래 통화(cur 지정) 또는 미국 달러 값 → 지금 고른 보기 통화(disp) */
+  var DISP = "USD"; try { DISP = localStorage.getItem("mt_disp") || "USD"; } catch (e) {} if (DISP !== "CAD") DISP = "USD";
+  function fromUSD(v, to) { return to === "CAD" ? v / C.CAD_USD : to === "KRW" ? v * C.USD_KRW : v; }
+  function fmt(v, cur) {
+    if (cur === "KRW") return "₩" + Math.round(v).toLocaleString("ko-KR");
+    var r = Math.round(v * 100) / 100, d = r % 1 ? 2 : 0;
+    return (cur === "CAD" ? "C$" : "US$") + r.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: 2 });
+  }
+  /* 보기 통화는 C$ 또는 US$ · 원화는 참고용으로 환산만 (krw) */
+  function money(v, cur) { return cur ? fmt(v, cur) : fmt(fromUSD(v, DISP), DISP); }
+  function krw(v) { return fmt(v * C.USD_KRW, "KRW"); }
+  function krwS(v) { return '<small class="mt-krw">' + krw(v) + "</small>"; }
+  function tri(v) { return [fmt(fromUSD(v, "CAD"), "CAD"), fmt(v, "USD"), krw(v)]; }
+  function setDisp(c) { DISP = c === "CAD" ? "CAD" : "USD"; try { localStorage.setItem("mt_disp", DISP); } catch (e) {} }
+  /* 환율 = 최근 3개월 평균 (유럽중앙은행 기준 환율, 영업일마다 1개) · 하루 동안 저장해 두고 씀 */
+  function loadFx() {
+    var now = new Date(), today = now.toISOString().slice(0, 10);
+    var from = new Date(now.getTime() - 92 * 864e5).toISOString().slice(0, 10);
+    function apply(x) { C.CAD_USD = x.cad_usd; C.USD_KRW = x.usd_krw; C.FX = { live: true, date: x.date, src: x.src, n: x.n }; }
+    try { var c = JSON.parse(localStorage.getItem("mt_fx3") || "null"); if (c && c.day === today && c.cad_usd && c.usd_krw) { apply(c); return Promise.resolve(c); } } catch (e) {}
+    function keep(x) { x.day = today; apply(x); try { localStorage.setItem("mt_fx3", JSON.stringify(x)); } catch (e) {} return x; }
+    function j(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error("fx " + r.status); return r.json(); }); }
+    function avg(d) {
+      var ks = Object.keys(d.rates || {}).sort(), sc = 0, sk = 0, n = 0;
+      ks.forEach(function (k) { var r = d.rates[k]; if (r && r.CAD && r.KRW) { sc += 1 / r.CAD; sk += r.KRW; n++; } });
+      if (n < 20) throw new Error("fx few");
+      return keep({ cad_usd: sc / n, usd_krw: sk / n, date: ks[0].slice(5).replace("-", "/") + "–" + ks[ks.length - 1].slice(5).replace("-", "/"), n: n, src: "유럽중앙은행 기준 환율 3개월 평균" });
+    }
+    return j("https://api.frankfurter.dev/v1/" + from + ".." + today + "?base=USD&symbols=CAD,KRW").then(avg)
+      .catch(function () { return j("https://api.frankfurter.app/" + from + ".." + today + "?from=USD&to=CAD,KRW").then(avg); })
+      .catch(function () { return null; });
+  }
   /* 정산: 1/N → 팀 부담 = 총액 × 팀 인원 / 6 */
   function settle(items) {
     var total = 0, paid = {}, out = {};
@@ -306,7 +340,7 @@ var MT = (function () {
   restore();
   return { S: S, C: C, login: login, logout: logout, list: list, blob: blob, upload: upload, remove: remove,
     receiptsFolder: receiptsFolder, dbLoad: dbLoad, dbUpdate: dbUpdate, settle: settle, byCat: byCat,
-    usd: usd, money: money, esc: esc, errText: errText, thumb: thumb, download: download,
+    usd: usd, money: money, fmt: fmt, tri: tri, krw: krw, krwS: krwS, fromUSD: fromUSD, loadFx: loadFx, setDisp: setDisp, disp: function () { return DISP; }, esc: esc, errText: errText, thumb: thumb, download: download,
     isIn: function () { return !!(S.token && S.user && S.exp > Date.now()); } };
 })();
 
@@ -317,27 +351,30 @@ var MTUI = {
     C.CATS.forEach(function (c) {
       tot += c.budget; var s = spent ? (spent[c.k] || 0) : null; if (s != null) sp += s;
       var pct = s != null ? Math.min(100, s / c.budget * 100) : 0, over = s != null && s > c.budget;
-      h += '<div class="mt-cat"><div class="mt-ch"><span>' + c.ic + " " + c.name + '</span><b>' + (s != null ? MT.money(s) + " / " : "") + MT.money(c.budget) + '</b></div>' +
+      h += '<div class="mt-cat"><div class="mt-ch"><span>' + c.ic + " " + c.name + '</span><b>' + (s != null ? MT.money(s) + " / " : "") + MT.money(c.budget) + '<small class="mt-krw">' + (s != null ? MT.krw(s) + " / " : "") + MT.krw(c.budget) + "</small></b></div>" +
         (s != null ? '<div class="mt-bar"><i style="width:' + pct.toFixed(1) + '%;background:' + (over ? "#cf2f3c" : "var(--lake)") + '"></i></div>' : "") +
         (c.note ? '<div class="mt-cn">' + MT.esc(c.note) + "</div>" : "") + "</div>";
     });
-    return h + '<div class="mt-ch mt-tot"><span>합계 (6명 · 1/N 공동 경비)</span><b>' + (spent ? MT.money(sp) + " / " : "") + MT.money(tot) + "</b></div>";
+    return h + '<div class="mt-ch mt-tot"><span>합계 (6명 · 1/N 공동 경비)</span><b>' + (spent ? MT.money(sp) + " / " : "") + MT.money(tot) + '<small class="mt-krw">' + (spent ? MT.krw(sp) + " / " : "") + MT.krw(tot) + "</small></b></div>";
   },
   settleHTML: function (items) {
-    var C = MT_CONFIG, r = MT.settle(items), h = '<div class="mt-big"><span>지금까지 쓴 공동 경비</span><b>' + MT.money(r.total) + '</b><small>약 ' + MT.money(r.total / C.CAD_USD, "CAD") + " · " + items.length + "건 · 1인당 " + MT.money(r.total / C.PEOPLE) + "</small></div>";
+    var C = MT_CONFIG, r = MT.settle(items), t3 = MT.tri(r.total), h = '<div class="mt-big"><span>지금까지 쓴 공동 경비</span><b>' + MT.money(r.total) + '</b><div class="mt-tri"><span>' + t3[0] + '</span><span>' + t3[1] + '</span><span>' + t3[2] + '</span></div><small>' + items.length + "건 · 1인당 " + MT.money(r.total / C.PEOPLE) + "</small></div>";
     h += '<table class="mt-tb"><tr><th>팀</th><th>낸 돈</th><th>부담 (1/N)</th><th>차액</th></tr>';
     Object.keys(C.TEAMS).forEach(function (k) {
       var t = r.teams[k], d = t.diff;
-      h += '<tr><td><b style="color:' + C.TEAMS[k].c + '">' + C.TEAMS[k].name + '</b><br><small>' + C.TEAMS[k].n + "명</small></td><td>" + MT.money(t.paid) + "</td><td>" + MT.money(t.share) + '</td><td class="' + (d > 0.5 ? "mt-plus" : d < -0.5 ? "mt-minus" : "") + '">' + (d > 0.5 ? "+" : d < -0.5 ? "−" : "") + MT.money(Math.abs(d)) + "<br><small>" + (d > 0.5 ? "받을 돈" : d < -0.5 ? "낼 돈" : "정산 끝") + "</small></td></tr>";
+      h += '<tr><td><b style="color:' + C.TEAMS[k].c + '">' + C.TEAMS[k].name + '</b><br><small>' + C.TEAMS[k].n + "명</small></td><td>" + MT.money(t.paid) + MT.krwS(t.paid) + "</td><td>" + MT.money(t.share) + MT.krwS(t.share) + '</td><td class="' + (d > 0.5 ? "mt-plus" : d < -0.5 ? "mt-minus" : "") + '">' + (d > 0.5 ? "+" : d < -0.5 ? "−" : "") + MT.money(Math.abs(d)) + MT.krwS(Math.abs(d)) + "<small>" + (d > 0.5 ? "받을 돈" : d < -0.5 ? "낼 돈" : "정산 끝") + "</small></td></tr>";
     });
     h += "</table>";
-    if (r.tx.length) h += '<div class="mt-tx"><b>이렇게 주고받으면 끝</b>' + r.tx.map(function (t) { return "<div>" + C.TEAMS[t.from].name + " → " + C.TEAMS[t.to].name + " <b>" + MT.money(t.amt) + "</b></div>"; }).join("") + "</div>";
+    if (r.tx.length) h += '<div class="mt-tx"><b>이렇게 주고받으면 끝</b>' + r.tx.map(function (t) { return "<div>" + C.TEAMS[t.from].name + " → " + C.TEAMS[t.to].name + " <b>" + MT.money(t.amt) + "</b> <span style=\"color:#7a6a3a;font-size:12.5px\">(" + MT.krw(t.amt) + ")</span></div>"; }).join("") + "</div>";
     return h;
   },
-  css: ".mt-cat{padding:9px 0;border-bottom:1px solid var(--line)}.mt-ch{display:flex;justify-content:space-between;gap:10px;font-size:14px}.mt-ch b{white-space:nowrap}.mt-cn{font-size:12px;color:var(--mute);margin-top:2px}.mt-tot{padding-top:10px;font-weight:800;font-size:15px}" +
+  css: ".mt-cat{padding:9px 0;border-bottom:1px solid var(--line)}.mt-ch{display:flex;justify-content:space-between;gap:10px;font-size:14px}.mt-ch b{text-align:right}.mt-cn{font-size:12px;color:var(--mute);margin-top:2px}.mt-tot{padding-top:10px;font-weight:800;font-size:15px}" +
     ".mt-bar{height:8px;background:#e9eef1;border-radius:6px;overflow:hidden;margin-top:5px}.mt-bar i{display:block;height:100%;border-radius:6px}" +
     ".mt-big{background:linear-gradient(135deg,#0b7a83,#24406b);color:#fff;border-radius:16px;padding:16px;margin-bottom:12px}.mt-big span{font-size:13px;opacity:.85}.mt-big b{display:block;font-size:30px;font-weight:900;line-height:1.2}.mt-big small{font-size:12.5px;opacity:.85}" +
     ".mt-tb{width:100%;border-collapse:collapse;font-size:13.5px}.mt-tb th{font-size:12px;color:var(--mute);text-align:left;padding:6px 4px;border-bottom:1px solid var(--line)}.mt-tb td{padding:8px 4px;border-bottom:1px solid var(--line);vertical-align:top}.mt-tb small{color:var(--mute);font-size:11.5px}.mt-plus{color:#1d6b38;font-weight:800}.mt-minus{color:#cf2f3c;font-weight:800}" +
+    ".mt-krw{display:block;font-size:11.5px;font-weight:500;color:#7a6a3a}.mt-plus .mt-krw,.mt-minus .mt-krw{color:inherit;opacity:.8}" +
+    ".mt-tri{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 4px}.mt-tri span{background:rgba(255,255,255,.16);border-radius:8px;padding:3px 8px;font-size:13px;font-weight:700}" +
+    ".mt-fx{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 16px 0;font-size:12.5px;color:var(--mute)}.mt-fx .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}.mt-fx .seg button{border:0;background:#fff;font:inherit;font-size:13.5px;font-weight:700;padding:6px 12px;cursor:pointer;color:#14212b}.mt-fx .seg button.on{background:#14212b;color:#fff}" +
     ".mt-tx{background:#f4faf6;border-radius:12px;padding:10px 12px;margin-top:10px;font-size:14px;line-height:1.8}" +
     ".mt-btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:12px;background:#14212b;color:#fff;font:700 15px inherit;font-family:inherit;padding:12px 16px;cursor:pointer;text-decoration:none}.mt-btn.g{background:#fff;color:#14212b;border:1px solid var(--line)}.mt-btn.s{padding:7px 11px;font-size:13px;border-radius:9px}" +
     ".mt-lock{text-align:center;padding:22px 16px;border:1px dashed #b9c7cf;border-radius:16px;background:#f7fafb}.mt-lock p{margin:6px 0 14px;color:var(--mute);font-size:14px}.mt-err{color:#a3261e;font-size:13.5px;margin-top:10px}" +
@@ -364,9 +401,17 @@ var MTUI = {
     $("who").innerHTML = '<div class="mt-who" style="margin:0"><span><b>' + MT.esc(u.name) + "</b> · " + MT.esc(MT.S.email) + '</span><button class="mt-btn s g" id="out">로그아웃</button></div>';
     $("out").onclick = function () { MT.logout(); gate(); };
     $("fPayer").innerHTML = Object.keys(C.TEAMS).map(function (k) { return '<option value="' + k + '"' + (k === u.team ? " selected" : "") + ">" + C.TEAMS[k].name + " (" + C.TEAMS[k].n + "명)</option>"; }).join("");
-    $("bRate").textContent = "1 CAD = " + C.CAD_USD + " USD";
-    refresh(); photos();
+    fxShow(); refresh(); photos();
+    MT.loadFx().then(function () { fxShow(); cats(); conv(); render(); });
   }
+  /* 통화 보기 (C$ · US$ · ₩) + 오늘 환율 */
+  function fxShow() {
+    var fx = C.FX, line = "1 US$ = ₩" + Math.round(C.USD_KRW).toLocaleString("ko-KR") + " · 1 C$ = US$" + C.CAD_USD.toFixed(4) + " · 1 C$ = ₩" + Math.round(C.USD_KRW * C.CAD_USD).toLocaleString("ko-KR");
+    $("fxRate").textContent = line + (fx.live ? " (" + fx.date + " · " + fx.n + "일 평균 · 유럽중앙은행 기준 환율)" : " (예비값 · 3개월 평균 환율 받는 중)");
+    $("bRate").textContent = line + (fx.live ? " · 최근 3개월(" + fx.date + ") 평균" : " · 예비값");
+    $("fxSeg").querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", b.dataset.c === MT.disp()); });
+  }
+  $("fxSeg").onclick = function (e) { var b = e.target.closest("button"); if (!b) return; MT.setDisp(b.dataset.c); fxShow(); cats(); conv(); render(); };
   /* 탭 */
   document.querySelectorAll(".tabs button").forEach(function (b) {
     b.onclick = function () {
@@ -400,7 +445,7 @@ var MTUI = {
   function conv() {
     var a = parseFloat($("fAmt").value) || 0; if (!a) { $("fConv").textContent = ""; return; }
     var u = F.cur === "CAD" ? a * C.CAD_USD : a;
-    $("fConv").textContent = (F.cur === "CAD" ? "약 " + MT.money(u) + " · " : "") + "1인 " + MT.money(u / C.PEOPLE) + " · Hwang팀 " + MT.money(u * 3 / 6) + " · Lim팀 " + MT.money(u * 2 / 6) + " · Young팀 " + MT.money(u / 6);
+    var t3 = MT.tri(u); $("fConv").textContent = (a ? t3.join(" = ") + " · " : "") + "1인 " + MT.money(u / C.PEOPLE) + " · Hwang팀 " + MT.money(u * 3 / 6) + " · Lim팀 " + MT.money(u * 2 / 6) + " · Young팀 " + MT.money(u / 6);
   }
   $("fAmt").oninput = conv;
   $("fCur").onclick = function (e) { var b = e.target.closest("button"); if (!b) return; F.cur = b.dataset.c; $("fCur").querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x === b); }); conv(); };
@@ -447,7 +492,7 @@ var MTUI = {
     $("bList").innerHTML = items.length ? items.map(function (it) {
       var c = C.CATS[it.cat] || C.CATS.etc, t = C.TEAMS[it.payer] || { name: it.payer }, mine = it.by === MT.S.email;
       return '<div class="mt-rc"><span class="ic">' + c.ic + '</span><span class="tx">' + MT.esc(it.title) + "<small>" + MT.esc(it.date) + " · " + MT.esc(t.name) + " 결제 · " + MT.esc(it.by || "") + (it.note ? " · " + MT.esc(it.note) : "") + "</small>" +
-        (mine ? '<button class="rm" data-del="' + it.id + '">지우기</button>' : "") + '</span><span class="am">' + MT.money(+it.amount, it.cur) + "</span>" +
+        (mine ? '<button class="rm" data-del="' + it.id + '">지우기</button>' : "") + '</span><span class="am">' + MT.money(+it.amount, it.cur) + (MT.disp() !== (it.cur || "USD") ? '<small style="display:block;font-weight:500;color:var(--mute);font-size:11.5px">≈ ' + MT.money(MT.usd(it)) + "</small>" : "") + '<small class="mt-krw">≈ ' + MT.krw(MT.usd(it)) + "</small>" + "</span>" +
         (it.receiptId ? ' <button class="mt-btn s g" data-rid="' + MT.esc(it.receiptId) + '" data-rn="' + MT.esc(it.receiptName || "receipt") + '">영수증</button>' : "") + "</div>";
     }).join("") : '<p class="lead" style="margin:0">아직 올린 경비가 없어요.</p>';
   }
