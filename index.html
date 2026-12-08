@@ -226,7 +226,8 @@ body.sA .onlyB,body.sB .onlyA{display:none}
 .glink{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:12px;text-decoration:none;color:var(--ink);background:linear-gradient(135deg,#f0f8f3,#eef5fb)}
 .glink b{display:block;font-size:16px}.glink span{font-size:13px;color:var(--mute)}
 .glink i{font-style:normal;font-size:26px}
-
+.card.kr .kv{display:block!important;padding:9px 0;border-bottom:1px solid var(--line)}.card.kr .kv:last-child{border:0}.card.kr .kv span{display:block;font-weight:800;color:#14212b;font-size:15px;margin-bottom:2px}.card.kr .kv b{display:block;font-weight:400;font-size:13.5px;text-align:left;line-height:1.65;color:#3b4650}.card.kr .dist{display:block;font-style:normal;font-weight:700;color:#0b7a83;margin:1px 0}.card.kr .kv b a{color:var(--lake);font-weight:700;white-space:nowrap}
+.acs tr.our td{background:#fff4cc;font-weight:700}.acs tr.our2 td{background:#fffaf0}
 .mtheme{position:relative;min-height:440px;overflow:hidden;color:#fff;background:linear-gradient(180deg,#7fb6d6 0%,#a9d3e6 38%,#3f8f9e 62%,#1f5e6e 100%)}
 .mtheme img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
 .mtheme .mfall{position:absolute;inset:0;z-index:0}
@@ -279,7 +280,7 @@ body.sA .onlyB,body.sB .onlyA{display:none}
 </header>
 
 <nav aria-label="섹션"><div class="in">
-<a href="#money">사진·경비</a><a href="#overview">개요</a><a href="#maps">지도</a><a href="#plan">일정</a><a href="#stay">숙박 정리</a><a href="#canmore">캔모어 숙박</a><a href="#vanstay">밴쿠버 숙박</a><a href="#food">식사</a><a href="#flights">이동편</a><a href="#prep">준비</a>
+<a href="#money">사진·경비</a><a href="#overview">개요</a><a href="#maps">지도</a><a href="#plan">일정</a><a href="#stay">숙박 정리</a><a href="#canmore">캔모어 숙박</a><a href="#vanstay">밴쿠버 숙박</a><a href="#food">식사</a><a href="#flights">이동편</a><a href="#acsched">AC 시간표</a><a href="#prep">준비</a>
 </div></nav>
 
 <section id="overview">
@@ -524,7 +525,7 @@ body.sA .onlyB,body.sB .onlyA{display:none}
 <div class="kv"><span>9/11 (토)</span><b>캘거리 공항 → 숙소 약 105 km · 1시간 10분 (1번 고속도로 서쪽)</b></div>
 <div class="kv"><span>체크인</span><b>오후 4:00부터 · 일찍 도착하면 캔모어 시내 점심 · 장보기 후 입실</b></div>
 <div class="kv"><span>첫 장보기</span><b>Safeway (1200 Railway Ave) 또는 Save-On-Foods (950 Railway Ave) · 둘 다 매일 7–22시 · 숙소에서 차로 약 5분</b></div>
-<div class="kv"><span>9/15 (수)</span><b>오전 11:00까지 체크아웃 → 캘거리 공항 1시간 10분 → 밴쿠버행</b></div>
+<div class="kv"><span>9/15 (수)</span><b>오전 8시 체크아웃·출발 (11시 전) → 캘거리 공항 → WS 115 11:15 → 밴쿠버 12:00 · 점심은 밴쿠버</b></div>
 </div>
 
 <h3 style="font-size:16px;margin:14px 0 6px">숙소 생활 안내</h3>
@@ -704,6 +705,20 @@ document.querySelectorAll('.rmc').forEach(function(b){b.addEventListener('click'
 <tr><td>9/16</td><td>부차트 가든 <b>The Dining Room (다이닝룸)</b> 애프터눈 티 · <span class="sf">해산물</span>저녁 <b>Barb's Fish &amp; Chips (바브스)</b> 또는 <b>Red Fish Blue Fish (레드피시 블루피시)</b></td></tr>
 <tr><td>9/17</td><td><b>Granville Island Public Market (그랜빌 아일랜드 마켓)</b> — 과일, 훈제 연어(선물)</td></tr>
 </table></div>
+<h3 style="font-size:16px;margin:16px 0 6px">한국 식당 · 캘거리</h3>
+<div class="card kr">
+<div class="kv"><span>SOT (솥)</span><b>잉글우드 · 1216 9 Ave SE · <i class="dist">캔모어 숙소에서 차로 약 1시간 20분 (약 110 km) · 공항에서 약 20분</i> · 셰프 Roy Oh의 한식 · 코스 요리도 있음 · <a href="https://sotyyc.com" target="_blank" rel="noopener">sotyyc.com →</a></b></div>
+<div class="kv"><span>Baekjeong Korean BBQ House (백정) ★4.7</span><b>11660 Sarcee Trl NW, Calgary · <i class="dist">캔모어 숙소에서 차로 약 1시간 (약 100 km) · 캘거리 공항에서 약 20분</i> · 왕갈비 · 꽃갈비살을 테이블에서 직접 구워 먹는 고깃집 · 영업 월–목 16:30–22:00 · 금·토 12:00–23:00 (9/11 토요일 영업) · 시내 북서쪽이라 공항에서 내려 캔모어 가는 길에 들르기 좋아요 · <a href="https://www.google.com/maps/search/?api=1&query=Baekjeong+Korean+BBQ+House+11660+Sarcee+Trl+NW+Calgary" target="_blank" rel="noopener">지도 →</a> · <a href="https://www.opentable.ca/cuisine/best-korean-restaurants-calgary-alberta" target="_blank" rel="noopener">OpenTable 예약 →</a></b></div>
+<div class="kv"><span>Korilla Korean BBQ (코릴라) · 고급 소갈비</span><b>1410 17 Ave SW (벨트라인) · <i class="dist">캔모어 숙소에서 차로 약 1시간 15분 (약 105 km) · 공항에서 약 25분</i> · 갈릭 갈비(약 C$28) · 본갈비살 · 고급스러운 분위기 · OpenTable 평점 4.9 · <a href="https://www.google.com/maps/search/?api=1&query=Korilla+Korean+BBQ+1410+17+Ave+SW+Calgary" target="_blank" rel="noopener">지도 →</a> · <a href="https://www.opentable.ca/cuisine/best-korean-restaurants-calgary-alberta" target="_blank" rel="noopener">OpenTable 예약 →</a></b></div>
+<div class="kv"><span>Namsan Korean Cuisine (남산)</span><b>507 10 St SW (다운타운) · <i class="dist">캔모어 숙소에서 차로 약 1시간 15분 (약 105 km) · 공항에서 약 25분</i> · LA갈비(약 C$29) · 한국식 양념 소갈비 · 시내에서 먹기 편해요 · <a href="https://www.google.com/maps/search/?api=1&query=Namsan+Korean+Cuisine+507+10+St+SW+Calgary" target="_blank" rel="noopener">지도 →</a></b></div>
+</div>
+<h3 style="font-size:16px;margin:14px 0 6px">한국 식당 · 밴쿠버</h3>
+<div class="card kr">
+<div class="kv"><span>Sura (수라)</span><b>롭슨 거리 1518 Robson St · <i class="dist">롭슨 거리 숙소에서 걸어서 5–10분</i> · 돌솥 비빔밥 · 감자전 · <a href="https://surakoreancuisine.com" target="_blank" rel="noopener">surakoreancuisine.com →</a></b></div>
+<div class="kv"><span>Zoomak (주막)</span><b>개스타운 52 Alexander St · <i class="dist">시내 숙소에서 차로 약 10분 · 걸어서 25–30분</i> · 2026 밴쿠버 매거진 한식 1위 · 해물찌개 · 보쌈 · <a href="https://zoomakyvr.com" target="_blank" rel="noopener">zoomakyvr.com →</a></b></div>
+<div class="kv"><span>Kook Korean BBQ (국)</span><b>이스트 밴쿠버 2800 E 1st Ave · <i class="dist">시내 숙소에서 차로 약 15–20분 (약 8 km)</i> · 고깃집 · <a href="https://kookbbq.ca" target="_blank" rel="noopener">kookbbq.ca →</a></b></div>
+</div>
+<p class="note" style="margin:6px 0 0">거리·시간은 막히지 않을 때의 대략적인 추정이에요(퇴근 시간엔 더 걸려요). 밴쿠버는 롭슨 거리 쪽 시내 숙소 기준. 가격은 메뉴 자료 기준이라 2027년엔 달라질 수 있어요. 9/11 캘거리 도착 저녁은 백정, 9/15 밴쿠버 첫 저녁이나 9/16 빅토리아에서 돌아온 저녁은 수라·주막으로 바꿔도 좋아요. 6명이면 미리 예약하세요.</p>
 <div class="note">드시기 어려운 음식이 있으면 주문할 때 “No ___, please.” 라고 말하면 돼요. 빅토리아의 두 피시앤칩스 집은 3–10월만 문을 열어요(9월은 영업).</div>
 </section>
 
@@ -716,6 +731,44 @@ document.querySelectorAll('.rmc').forEach(function(b){b.addEventListener('click'
 <div id="flist"></div>
 <div class="note warn">9/15 캘거리 → 밴쿠버는 WestJet·Air Canada가 하루 여러 편 있어요. 시간과 편명은 2027년 시간표가 나오면 정해요. BC 페리 시간도 2027년 9월 시간표로 다시 확인해야 해요.</div>
 </section>
+
+<section id="acsched">
+<h2>Air Canada 시간표 · 캘거리 ↔ 밴쿠버</h2>
+<p class="lead">2026년 9월(9/8–10/24) 실제 운항표예요. 2027년 9월도 비슷할 거라 시간대만 보면 우리가 탈 편을 미리 고를 수 있어요. 모두 <b>매일</b> 운항 · 비행 약 1시간 30분.</p>
+<div class="note" style="margin:0 0 10px">시간대: 캘거리(YYC)가 밴쿠버(YVR)보다 <b>1시간 빨라요</b>. 그래서 밴쿠버 → 캘거리는 시계로 <b>+2시간 30분</b>, 캘거리 → 밴쿠버는 <b>+35분</b>쯤 뒤에 도착해요.</div>
+
+<h3 style="font-size:16px;margin:14px 0 6px">밴쿠버 → 캘거리 (YVR → YYC)</h3>
+<div class="cmpwrap"><table class="cmpx acs" style="min-width:0;width:100%">
+<tr><th>시간대</th><th>편명</th><th>출발 YVR</th><th>도착 YYC</th></tr>
+<tr><td>아침</td><td>AC 202</td><td>07:00</td><td>09:28</td></tr>
+<tr><td>오전</td><td>AC 204</td><td>08:30</td><td>10:58</td></tr>
+<tr><td>오전</td><td>AC 210</td><td>10:45</td><td>13:13</td></tr>
+<tr><td>점심</td><td>AC 216</td><td>12:55</td><td>15:25</td></tr>
+<tr class="our"><td>오후</td><td>AC 222 ★</td><td>16:45</td><td>19:13</td></tr>
+<tr><td>저녁</td><td>AC 224</td><td>18:00</td><td>20:28</td></tr>
+<tr><td>밤</td><td>AC 226</td><td>20:10</td><td>22:38</td></tr>
+</table></div>
+<p class="note" style="margin:6px 0 0">★ <b>9/11 Hwang팀 · JY</b>: KE71이 밴쿠버에 12:35 도착 → 입국·짐 찾기·국내선 갈아타기에 2시간 이상 필요 → <b>14:30 이후 출발편</b>. Air Canada라면 <b>AC 222 (16:45 → 19:13)</b>, 지금 후보인 WestJet WS120 (15:40 → 18:10)이 1시간 빨라요. 13–16시 사이 Air Canada 편이 더 있는지는 확인되지 않았어요.</p>
+
+<h3 style="font-size:16px;margin:16px 0 6px">캘거리 → 밴쿠버 (YYC → YVR)</h3>
+<div class="cmpwrap"><table class="cmpx acs" style="min-width:0;width:100%">
+<tr><th>시간대</th><th>편명</th><th>출발 YYC</th><th>도착 YVR</th></tr>
+<tr><td>새벽</td><td>AC 201</td><td>06:30</td><td>07:06</td></tr>
+<tr><td>아침</td><td>AC 203</td><td>07:00</td><td>07:36</td></tr>
+<tr class="our"><td>오전</td><td>AC 209 ★</td><td>10:15</td><td>10:51</td></tr>
+<tr><td>점심</td><td>AC 213</td><td>12:20</td><td>12:58</td></tr>
+<tr class="our2"><td>점심</td><td>AC 211</td><td>12:35</td><td>13:11</td></tr>
+<tr><td>오후</td><td>AC 217</td><td>14:10</td><td>14:46</td></tr>
+<tr><td>오후</td><td>AC 221</td><td>16:25</td><td>17:01</td></tr>
+<tr><td>저녁</td><td>AC 223</td><td>19:05</td><td>19:41</td></tr>
+<tr><td>밤</td><td>AC 227</td><td>20:40</td><td>21:16</td></tr>
+</table></div>
+<p class="note" style="margin:6px 0 0">★ <b>9/15 전원</b> · 밴쿠버에서 점심: <b>AC 209 (10:15 → 10:51)</b>면 캔모어에서 07:30 출발, 밴쿠버 시내 12시 전에 도착해요. 조금 여유 있게는 <b>AC 211 (12:35 → 13:11)</b> → 점심은 14시쯤. 지금 일정은 WestJet WS 115 (11:15 → 12:00)으로 잡혀 있어요.</p>
+
+<div class="note warn" style="margin-top:10px">출처: 항공 운항 데이터(FlightMapper) 2026년 9/8–10/24 시간표 · AC 213은 2026년 9월 운항 기록 기준. 2027년 시간표가 나오면(보통 6–9개월 전) 편명·시간을 다시 확인해요. 국내선은 출발 1시간 30분 전 공항 도착을 권해요.</div>
+</section>
+
+
 
 
 
@@ -876,15 +929,19 @@ note:'모레인 레이크는 개인 차가 들어갈 수 없어요. 차는 파�
 ['15:00','~18:30',['car'],'같은 길로 귀가 · 워터파울 호수에서 사진'],
 ['19:00','',[],'저녁 · 캔모어 Rocky Mountain Flatbread (록키 마운틴 플랫브레드) 화덕 피자']],see:['peyto','icefield'],eat:['bison'],
 note:'이 도로는 휴대폰이 거의 안 터져요. 지도를 미리 저장하고 겉옷, 물, 간식을 챙기세요. 운전자는 1시간마다 교대해요.'},
-{d:'9/15',w:'수',t:'캔모어 → 캘거리 → 밴쿠버',sub:'산에서 바다로 · 차 반납',stay:'밴쿠버',items:[
-['08:00','',[],'아침 · 에어비앤비 체크아웃 (설거지·쓰레기 정리 규칙 확인)'],
-['09:00','~10:30',[],'캔모어 보우강 산책로 · 쓰리 시스터즈 전망'],
-['11:00','~12:30',['car'],'YYC 캘거리 국제공항으로 이동 · 주유 후 렌트카 반납'],
-['15:00','→ 15:30',['all'],'YYC → YVR 밴쿠버 (약 1시간 30분, 시간대 1시간 늦어짐)','편명 미정'],
-['16:15','',['bus'],'캐나다 라인 스카이트레인으로 시내 (약 25분) · 짐 많으면 택시 2대'],
-['17:30','',[],'밴쿠버 에어비앤비 체크인'],
-['19:00','',['bus'],'개스타운 산책 · 저녁 해산물 (굴, BC 연어)']],see:['gastown'],eat:['oyster','coho'],
-note:'밴쿠버부터는 차 없이 다녀요. 숙소는 스카이트레인역 근처로 잡으면 편해요.'},
+{d:'9/15',w:'수',t:'캔모어 → 캘거리 → 밴쿠버',sub:'산에서 바다로 · 차 반납 · 밴쿠버 점심',stay:'밴쿠버',items:[
+['07:00','',[],'아침 · 짐 싸기 (설거지·쓰레기 정리 규칙 확인)'],
+['08:00','',[],'체크아웃 · 출발 (체크아웃 11시보다 일찍 나가요)'],
+['08:00','~09:15',['car'],'캘거리 국제공항(YYC)으로 (약 1시간 10분) · 공항 근처 주유'],
+['09:30','',['car'],'렌트카 반납 · 짐 부치기 (출발 1시간 30분 전까지)'],
+['11:15','→ 12:00',['all'],'YYC → YVR 밴쿠버 (약 1시간 45분, 시간대 1시간 늦어짐)','WS 115 · KE 6502 공동운항'],
+['12:30','',['bus'],'캐나다 라인 스카이트레인으로 시내 (약 25분) · 짐 많으면 택시 2대'],
+['13:15','',[],'점심 · 밴쿠버 시내 (짐은 숙소 프런트에 먼저 맡기기)'],
+['15:00','',[],'밴쿠버 숙소 체크인 · 잠깐 쉬기'],
+['16:30','',['bus'],'개스타운 산책 · 증기시계'],
+['19:00','',[],'저녁 · Joe Fortes (조 포티스) 해산물 (굴, BC 연어)']],see:['gastown'],eat:['oyster','coho'],
+note:'점심을 밴쿠버에서 먹으려고 비행기를 오전 11:15 편으로 당겼어요. 캔모어 보우강 산책은 이날 대신 다른 날 아침에 해요. 더 일찍 가려면 WS 103 (09:15 → 10:00), 늦으면 그다음 편을 타요.'},
+
 {d:'9/16',w:'목',t:'빅토리아 당일',sub:'버스 + 페리 + 택시',stay:'밴쿠버',items:[
 ['06:45','',['bus'],'캐나다 라인 + 620번 버스로 츠와슨 터미널 (약 1시간 15분)'],
 ['09:00','→ 10:35',['fer'],'츠와슨 → 스와츠 베이 (걸어서 승선, 1시간 35분)','BC 페리'],
@@ -933,7 +990,7 @@ const fl=[
 {d:'9/11',who:['hw'],no:'KE71',a:['ICN','18:45'],b:['YVR','12:35'],dur:'9시간 50분',s:'ok'},
 {d:'9/11',who:['yg'],no:'AA1415',a:['DFW','08:21'],b:['YVR','10:45'],dur:'4시간 24분',s:'c'},
 {d:'9/11',who:['hw','yg'],no:'WS120',a:['YVR','15:40'],b:['YYC','18:10'],dur:'1시간 30분',s:'c'},
-{d:'9/15',who:['hw','lim','yg'],no:'편명 미정',a:['YYC','15:00'],b:['YVR','15:30'],dur:'약 1시간 30분',s:'n'},
+{d:'9/15',who:['hw','lim','yg'],no:'WS 115 (KE 6502 공동운항)',a:['YYC','11:15'],b:['YVR','12:00'],dur:'약 1시간 45분',s:'c'},
 {d:'9/16',who:['hw','lim','yg'],no:'BC 페리',a:['츠와슨','09:00'],b:['스와츠베이','10:35'],dur:'1시간 35분',s:'n',ship:1},
 {d:'9/16',who:['hw','lim','yg'],no:'BC 페리',a:['스와츠베이','19:00'],b:['츠와슨','20:35'],dur:'1시간 35분',s:'n',ship:1},
 {d:'9/17',who:['yg'],no:'AA1415',a:['YVR','11:45'],b:['DFW','17:57'],dur:'4시간 12분',s:'c'},
