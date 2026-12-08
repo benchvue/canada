@@ -58,7 +58,7 @@ textarea{min-height:64px}
 <div class="pane" id="p-exp">
 <h2>공동 경비 올리기</h2>
 <p class="lead">여섯 명이 똑같이 나누는 <b>1/N 공동 경비만</b> 올려요. 개인 기념품·개인 식사는 올리지 않아요.</p>
-<div class="split"><input type="checkbox" id="fSplit"><div><b>1/N 공동 분담 (6명)</b><br><span style="font-size:13.5px">이 경비는 6명이 똑같이 나누는 공동 경비가 맞아요. Hwang팀 3/6 · Lim팀 2/6 · Young팀 1/6로 나눠져요.</span></div></div>
+<div class="split"><input type="checkbox" id="fSplit"><div><b>1/N 공동 분담 (6명)</b><br><span style="font-size:13.5px">이 경비는 6명이 똑같이 나누는 공동 경비가 맞아요. Hwang팀 3/6 · Lim팀 2/6 · JY 1/6로 나눠져요.</span></div></div>
 <label class="f">날짜</label>
 <div class="chips" id="fDays"></div>
 <input type="date" id="fDate" style="margin-top:8px">
@@ -114,14 +114,14 @@ var MT_CONFIG = {
   CLIENT_ID: "593033301810-dfh86dk388fbpc8gf0rrfjgk4jrecp0h.apps.googleusercontent.com",   /* ← Google Cloud 의 OAuth 웹 클라이언트 ID (SETUP.md 참고) */
   ROOT_FOLDER: "1p4wTyifHOO1L31-CBL-GYsKZVc2PAM9k",
   USERS: {
-    "jinyoungbae1987@gmail.com": { team: "yg",  name: "Young팀" },
+    "jinyoungbae1987@gmail.com": { team: "yg",  name: "JY" },
     "benchvue101@gmail.com":     { team: "lim", name: "Lim팀" },
     "asagao650@naver.com":       { team: "hw",  name: "Hwang팀" },
     "a01052448140@gmail.com":    { team: "hw",  name: "Hwang팀" },
     "chesself@naver.com":        { team: "hw",  name: "Hwang팀" }
     /* 사람 추가:  "xxx@gmail.com": { team: "hw", name: "Hwang팀" }  (team: hw · lim · yg) */
   },
-  TEAMS: { hw: { name: "Hwang팀", n: 3, c: "#1f63c6" }, lim: { name: "Lim팀", n: 2, c: "#cf2f3c" }, yg: { name: "Young팀", n: 1, c: "#e06f12" } },
+  TEAMS: { hw: { name: "Hwang팀", n: 3, c: "#1f63c6" }, lim: { name: "Lim팀", n: 2, c: "#cf2f3c" }, yg: { name: "JY", n: 1, c: "#e06f12" } },
   PEOPLE: 6,
   CAD_USD: 0.71,   /* 예비값: 인터넷 환율을 못 받을 때만 씀 (1 CAD = 0.71 USD) */
   USD_KRW: 1470,   /* 예비값: 1 USD = 1,470원 */
@@ -447,7 +447,7 @@ var MTUI = {
   function conv() {
     var a = parseFloat($("fAmt").value) || 0; if (!a) { $("fConv").textContent = ""; return; }
     var u = F.cur === "CAD" ? a * C.CAD_USD : a;
-    var t3 = MT.tri(u); $("fConv").textContent = (a ? t3.join(" = ") + " · " : "") + "1인 " + MT.money(u / C.PEOPLE) + " · Hwang팀 " + MT.money(u * 3 / 6) + " · Lim팀 " + MT.money(u * 2 / 6) + " · Young팀 " + MT.money(u / 6);
+    var t3 = MT.tri(u); $("fConv").textContent = (a ? t3.join(" = ") + " · " : "") + "1인 " + MT.money(u / C.PEOPLE) + " · Hwang팀 " + MT.money(u * 3 / 6) + " · Lim팀 " + MT.money(u * 2 / 6) + " · JY " + MT.money(u / 6);
   }
   $("fAmt").oninput = conv;
   $("fCur").onclick = function (e) { var b = e.target.closest("button"); if (!b) return; F.cur = b.dataset.c; $("fCur").querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x === b); }); conv(); };
