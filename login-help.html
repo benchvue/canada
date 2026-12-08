@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>사진·경비 페이지 로그인 방법 · 물따라 바람따라</title>
+<style>
+:root{--ink:#1f2328;--muted:#5f6368;--line:#e3e6ea;--blue:#0b57d0;--teal:#0f6e6e;--warn:#b3261e;--hl:#fff3b0}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;color:var(--ink);background:#fff;line-height:1.65;font-size:17px}
+.wrap{max-width:560px;margin:0 auto;padding:22px 16px 60px}
+h1{font-size:24px;line-height:1.35;margin:4px 0 6px}
+.sub{color:var(--muted);font-size:15px;margin:0 0 18px}
+.box{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0;background:#fafbfc}
+.box.warn{border-color:#f2c4c0;background:#fdf3f2}
+.box.ok{border-color:#bfe0d6;background:#f1faf6}
+.box b{color:var(--teal)}
+.box.warn b{color:var(--warn)}
+.step{border-top:1px solid var(--line);padding:24px 0 8px}
+.num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;font-size:17px;margin-right:8px}
+.step h2{display:flex;align-items:center;font-size:20px;margin:0 0 8px}
+.step p{margin:6px 0}
+.big{font-weight:700;background:var(--hl);padding:0 4px;border-radius:4px}
+/* 휴대폰 그림 */
+.phone{width:270px;margin:16px auto 6px;border:9px solid #23262b;border-radius:34px;background:#fff;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.bar{height:22px;background:#23262b;display:flex;justify-content:center}
+.bar i{width:70px;height:14px;background:#000;border-radius:0 0 10px 10px}
+.url{margin:8px 10px 0;padding:6px 10px;border-radius:18px;background:#eef1f4;font-size:12px;color:#444}
+.scr{padding:18px 18px 20px;min-height:330px;font-size:13.5px;position:relative}
+.g{width:30px;height:30px;border-radius:50%;border:2px solid #c9ced4;display:flex;align-items:center;justify-content:center;font-weight:700;color:#777;font-size:15px;margin-bottom:12px}
+.t{font-size:20px;font-weight:500;margin:0 0 6px;line-height:1.3}
+.d{color:var(--muted);font-size:12.5px;margin-bottom:14px}
+.in{border:1px solid #9aa0a6;border-radius:6px;padding:9px 10px;margin:9px 0;color:#202124;font-size:13px;position:relative;background:#fff}
+.in small{position:absolute;top:-8px;left:8px;background:#fff;padding:0 4px;font-size:10.5px;color:var(--muted)}
+.in.on{border:2px solid var(--blue)}
+.row{display:flex;gap:6px}.row .in{flex:1}
+.btn{display:inline-block;background:var(--blue);color:#fff;border-radius:18px;padding:7px 18px;font-size:13px;font-weight:600}
+.btn.ghost{background:none;color:var(--blue);padding:7px 6px}
+.foot{display:flex;justify-content:flex-end;align-items:center;gap:6px;margin-top:16px}
+.foot.sp{justify-content:space-between}
+.radio{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #eee;font-size:13px;color:#888}
+.radio span{width:14px;height:14px;border:2px solid #aaa;border-radius:50%}
+.link{color:var(--blue);font-weight:600;font-size:13.5px;margin-top:12px;display:inline-block}
+.ring{outline:3px solid #e8453c;outline-offset:3px;border-radius:8px}
+.tap{position:absolute;font-size:12px;font-weight:700;color:#e8453c}
+.mail{border:1px solid #e5e5e5;border-radius:8px;padding:10px;margin-top:8px;font-size:12.5px}
+.mail .from{font-weight:700}
+.code{font-size:24px;font-weight:700;letter-spacing:4px;margin:8px 0;color:#202124}
+.nv{background:#03c75a;color:#fff;font-weight:800;padding:8px 12px;margin:-18px -18px 12px;font-size:14px}
+.cap{text-align:center;color:var(--muted);font-size:13px;margin:4px 0 6px}
+.check{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;margin:10px 0}
+.check span{flex:0 0 16px;height:16px;border:2px solid var(--blue);border-radius:3px;background:var(--blue);color:#fff;font-size:11px;text-align:center;line-height:13px}
+ul{padding-left:20px;margin:6px 0}
+li{margin:3px 0}
+.end{text-align:center;color:var(--muted);font-size:14px;margin-top:28px}
+</style>
+<style>
+.win{max-width:420px;margin:16px auto 6px;border:1px solid #c9ced4;border-radius:10px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.10);background:#fff}
+.wt{background:#e9edf1;padding:7px 10px;display:flex;align-items:center;gap:6px;font-size:11.5px;color:#444}
+.wt i{width:9px;height:9px;border-radius:50%;background:#c4c9cf;display:inline-block}
+.wa{background:#fff;margin:0 8px 7px;padding:5px 10px;border-radius:14px;font-size:11.5px;color:#333;border:1px solid #dde1e5}
+.wb{padding:18px 20px 20px;font-size:13.5px;min-height:220px;position:relative}
+.acct{display:flex;gap:10px;align-items:center;padding:10px 6px;border-bottom:1px solid #eee}
+.av{width:30px;height:30px;border-radius:50%;background:#4b3fa8;color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;flex:0 0 30px}
+.acct small{display:block;color:#5f6368;font-size:12px}
+.lock{text-align:center;padding:18px 6px}
+.lock b{display:block;font-size:15px;margin-bottom:4px}
+.lock p{color:#5f6368;font-size:12.5px;margin:0 0 12px}
+.dbtn{display:inline-block;background:#1f2328;color:#fff;border-radius:10px;padding:9px 18px;font-weight:700;font-size:13px}
+.tabs{display:flex;gap:6px;margin:10px 0}
+.tabs span{flex:1;text-align:center;padding:7px 0;border:1px solid #ddd;border-radius:8px;font-size:12.5px}
+.tabs span.on{background:#0f6e6e;color:#fff;border-color:#0f6e6e;font-weight:700}
+.who{display:flex;justify-content:space-between;align-items:center;background:#f1faf6;border:1px solid #bfe0d6;border-radius:8px;padding:7px 10px;font-size:12px}
+.who em{font-style:normal;border:1px solid #ccc;border-radius:6px;padding:2px 8px;background:#fff}
+.err{background:#fdf3f2;border:1px solid #f2c4c0;border-radius:10px;padding:12px 14px;margin:10px 0}
+.err b{color:#b3261e}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.toc a{font-size:13.5px;border:1px solid var(--line);border-radius:99px;padding:4px 11px;color:var(--teal);text-decoration:none}
+</style>
+</head><body><div class="wrap">
+<p class="sub" style="margin:0">물따라 바람따라 · 2027 캐나다 · Hwang팀</p>
+<h1>사진·경비 페이지(upload)<br>로그인 방법</h1>
+<p class="sub">황윤경님 Gmail <b>a01052448140@gmail.com</b> 기준입니다. 컴퓨터(크롬)와 휴대폰 모두 같은 순서예요.</p>
+
+<div class="toc"><a href="#s1">1 주소 열기</a><a href="#s2">2 로그인 누르기</a><a href="#s3">3 계정 고르기</a><a href="#s4">4 경고 화면</a><a href="#s5">5 권한 체크</a><a href="#s6">6 완료</a><a href="#use">쓰는 법</a><a href="#trouble">안 될 때</a></div>
+
+<div class="box"><b>주소 (즐겨찾기 해 두세요)</b><br>
+<span class="big" style="font-size:17px">benchvue.github.io/canada/upload.html</span><br>
+<span style="font-size:14px;color:var(--muted)">여행 페이지(benchvue.github.io/canada) 맨 위 <b>사진·경비</b> 버튼을 눌러도 같은 곳으로 갑니다.</span></div>
+
+<div class="step" id="s1">
+<h2><span class="num">1</span>크롬에서 주소 열기</h2>
+<p>크롬(Chrome)을 열고 주소창에 위 주소를 넣고 Enter. 휴대폰은 크롬이나 삼성 인터넷, 사파리 아무거나 됩니다.</p>
+<p style="font-size:15px;color:var(--muted)">카카오톡 안에서 링크를 누르면 로그인이 막힐 수 있어요. 카톡에서 열렸다면 오른쪽 위 <b>⋮ → 다른 브라우저로 열기</b>를 누르세요.</p>
+</div>
+
+<div class="step" id="s2">
+<h2><span class="num">2</span>"Google 계정으로 로그인" 누르기</h2>
+<div class="win"><div class="wt"><i></i><i></i><i></i>&nbsp;Chrome</div><div class="wa">benchvue.github.io/canada/upload.html</div><div class="wb"><p class="t" style="font-size:17px;text-align:center;margin:0">물따라 바람따라</p><div class="lock"><b>등록된 사람만 볼 수 있어요</b><p>여행 사진 · 공동 경비 · 영수증 · 정산은<br>등록된 Google 계정으로 로그인해야 보여요.</p><span class="dbtn ring">Google 계정으로 로그인</span></div></div></div>
+<p class="cap">작은 Google 창이 새로 뜹니다</p>
+<div class="box"><b>창이 안 뜨면?</b> 크롬 주소창 오른쪽에 <b>팝업 차단</b> 아이콘이 생깁니다. 눌러서 "항상 허용"을 고르고 다시 누르세요.</div>
+</div>
+
+<div class="step" id="s3">
+<h2><span class="num">3</span>계정 고르기: Gmail 주소</h2>
+<p>"계정을 선택하세요" 창에서 <span class="big">a01052448140@gmail.com</span> 을 누릅니다.</p>
+<div class="win"><div class="wt"><i></i><i></i><i></i>&nbsp;로그인 - Google 계정</div><div class="wa">accounts.google.com/…/accountchooser</div><div class="wb"><p class="t">계정을 선택하세요.</p><p class="d" style="color:var(--blue)">benchvue.github.io(으)로 이동</p><div class="acct ring"><span class="av">윤경</span><div>황윤경<small>a01052448140@gmail.com</small></div></div><div class="acct"><span class="av" style="background:#555">윤경</span><div>황윤경<small>asagao650@naver.com</small></div></div><div class="acct" style="border:0;color:#444">◎ &nbsp;다른 계정 사용</div></div></div>
+<ul>
+<li>목록에 Gmail이 없으면 <b>다른 계정 사용</b> → 이메일 a01052448140@gmail.com → 비밀번호 입력.</li>
+<li>네이버 주소 계정도 등록은 되어 있지만, 헷갈리지 않게 <b>항상 Gmail 하나로만</b> 쓰세요.</li>
+</ul>
+</div>
+
+<div class="step" id="s4">
+<h2><span class="num">4</span>"확인하지 않은 앱" 경고 → 계속</h2>
+<p>우리 일행만 쓰는 작은 앱이라 Google 심사를 받지 않아서 나오는 <b>정상 안내</b>예요. <b>계속</b>을 누르세요.</p>
+<div class="win"><div class="wt"><i></i><i></i><i></i>&nbsp;로그인 - Google 계정</div><div class="wa">accounts.google.com/…</div><div class="wb"><p class="t" style="font-size:17px">Google에서 확인하지 않은 앱</p><p class="d">이 앱은 Google의 확인을 받지 않았습니다. 개발자를 알고 신뢰하는 경우에만 계속하세요.</p><p style="font-size:12.5px">a01052448140@gmail.com</p><div class="foot sp"><span class="btn ghost">고급</span><span class="btn ghost" style="border:1px solid #c9ced4">뒤로</span><span class="btn ring">계속</span></div></div></div>
+<p style="font-size:15px;color:var(--muted)">"계속" 버튼이 없으면 왼쪽 아래 <b>고급</b> → 맨 아래 <b>benchvue.github.io(으)로 이동(안전하지 않음)</b>을 누르세요.</p>
+</div>
+
+<div class="step" id="s5">
+<h2><span class="num">5</span>Google Drive 칸 체크 → 계속 (가장 중요)</h2>
+<p>권한 화면에 네모 칸이 있으면 <span class="big">반드시 체크</span>하세요. 체크를 안 하면 사진과 영수증이 안 보입니다. "모두 선택"이 보이면 그걸 눌러도 됩니다.</p>
+<div class="win"><div class="wt"><i></i><i></i><i></i>&nbsp;로그인 - Google 계정</div><div class="wa">accounts.google.com/…/consent</div><div class="wb"><p class="t" style="font-size:16px">benchvue.github.io에서 내 Google 계정에 추가로 액세스하려고 합니다</p><p class="d">a01052448140@gmail.com</p><div class="check ring"><span>✓</span><div>Google Drive의 모든 파일 보기, 수정, 생성, 삭제</div></div><div class="foot"><span class="btn ghost">취소</span><span class="btn">계속</span></div></div></div>
+</div>
+
+<div class="step" id="s6">
+<h2><span class="num">6</span>완료 화면</h2>
+<p>맨 위에 <b>Hwang팀 · a01052448140@gmail.com</b>이 보이고 탭 3개가 나오면 성공입니다.</p>
+<div class="win"><div class="wt"><i></i><i></i><i></i>&nbsp;Chrome</div><div class="wa">benchvue.github.io/canada/upload.html</div><div class="wb"><div class="who"><span><b>Hwang팀</b> · a01052448140@gmail.com</span><em>로그아웃</em></div><div class="tabs"><span class="on">사진</span><span>경비 올리기</span><span>정산</span></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px"><div style="height:60px;background:#dfe8ee;border-radius:6px"></div><div style="height:60px;background:#e8e2d6;border-radius:6px"></div><div style="height:60px;background:#dbe8dc;border-radius:6px"></div></div></div></div>
+<p style="font-size:15px;color:var(--muted)">한 번 로그인하면 같은 컴퓨터·휴대폰에서는 한동안 유지돼요. 1시간쯤 지나 "로그인이 만료됐어요"가 나오면 버튼만 다시 누르면 됩니다(2–5단계는 보통 안 나와요).</p>
+</div>
+
+<div class="step" id="use">
+<h2><span class="num" style="background:#4b3fa8">★</span>쓰는 법 한눈에</h2>
+<p><b>사진 탭</b></p>
+<ul><li><b>눌러서 사진 고르기 (여러 장 가능)</b> → 사진 선택 → <b>사진 올리기</b>.</li><li>사진을 누르면 크게 보이고 내려받을 수 있어요.</li></ul>
+<p><b>경비 올리기 탭</b> (6명이 똑같이 나누는 공동 경비만)</p>
+<ul><li><b>1/N 공동 분담</b> 체크 → 날짜 → 카테고리 → 내용 → 금액(C$ 또는 US$) → <b>결제한 팀</b> → 영수증 사진 → <b>저장하기</b>.</li><li>개인 기념품·개인 식사는 올리지 않아요.</li><li>예: 캔모어 숙소 $4,430은 카테고리 "숙박", 결제한 팀을 고르고 US$로.</li></ul>
+<p><b>정산 탭</b></p>
+<ul><li>전체 사용액, 카테고리별 예산, 팀별로 더 냈거나 덜 낸 금액과 누가 누구에게 얼마 보내면 되는지가 나와요.</li><li>내가 올린 항목은 여기서 지울 수 있어요.</li></ul>
+</div>
+
+<div class="step" id="trouble">
+<h2><span class="num" style="background:#b3261e">!</span>안 될 때</h2>
+<div class="err"><b>"액세스 차단됨 … Google 인증 절차를 완료하지 않았습니다 · 403 오류: access_denied"</b><br>아직 관리자가 이 계정을 등록(테스트 사용자)하지 않았다는 뜻이에요. 카톡으로 "등록해 주세요"라고 알려 주세요. 등록 후 5–10분 뒤 다시 하면 됩니다.</div>
+<div class="err"><b>"등록되지 않은 계정이에요"</b><br>다른 계정으로 들어간 경우예요. <b>로그아웃</b> → 다시 로그인 → 3단계에서 a01052448140@gmail.com을 고르세요.</div>
+<div class="err"><b>"Google Drive 권한이 허용되지 않았어요"</b><br>5단계 체크를 빼먹은 경우예요. <b>로그아웃</b> → 다시 로그인하면 권한 화면이 다시 나와요. 이번에는 체크하세요.</div>
+<div class="err"><b>사진이 안 보이거나 "권한 없음(403)"</b><br>구글 드라이브 사진 폴더가 아직 이 계정에 공유되지 않은 경우예요. 관리자에게 알려 주세요.</div>
+<div class="err"><b>버튼을 눌러도 아무 일이 없어요</b><br>팝업 차단(2단계 상자)을 확인하거나, 카톡 안이 아닌 크롬에서 열었는지 확인하세요.</div>
+</div>
+
+<p class="end">그림은 이해를 돕기 위한 예시라 실제 화면과 글자가 조금 다를 수 있어요.<br>막히면 그 화면을 사진 찍어 카톡으로 보내 주세요.</p>
+</div></body></html>

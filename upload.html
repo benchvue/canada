@@ -114,8 +114,11 @@ var MT_CONFIG = {
   ROOT_FOLDER: "1p4wTyifHOO1L31-CBL-GYsKZVc2PAM9k",
   USERS: {
     "jinyoungbae1987@gmail.com": { team: "yg",  name: "Young팀" },
-    "benchvue101@gmail.com":     { team: "lim", name: "Lim팀" }
-    /* Hwang팀 이메일이 정해지면 여기에 한 줄 추가:  "xxx@gmail.com": { team: "hw", name: "Hwang팀" } */
+    "benchvue101@gmail.com":     { team: "lim", name: "Lim팀" },
+    "asagao650@naver.com":       { team: "hw",  name: "Hwang팀" },
+    "a01052448140@gmail.com":    { team: "hw",  name: "Hwang팀" },
+    "chesself@naver.com":        { team: "hw",  name: "Hwang팀" }
+    /* 사람 추가:  "xxx@gmail.com": { team: "hw", name: "Hwang팀" }  (team: hw · lim · yg) */
   },
   TEAMS: { hw: { name: "Hwang팀", n: 3, c: "#1f63c6" }, lim: { name: "Lim팀", n: 2, c: "#cf2f3c" }, yg: { name: "Young팀", n: 1, c: "#e06f12" } },
   PEOPLE: 6,
@@ -352,7 +355,7 @@ var MTUI = {
 
   function gate(msg) {
     $("app").style.display = "none";
-    $("gate").innerHTML = '<div class="mt-lock"><div style="font-size:30px">🔐</div><b>등록된 사람만 볼 수 있어요</b><p>여행 사진 · 공동 경비 · 영수증 · 정산은<br>등록된 Google 계정으로 로그인해야 보여요.</p><button class="mt-btn" id="gLogin">Google 계정으로 로그인</button>' + (msg ? '<div class="mt-err">' + MT.esc(msg) + "</div>" : "") + "</div>";
+    $("gate").innerHTML = '<div class="mt-lock"><div style="font-size:30px">🔐</div><b>등록된 사람만 볼 수 있어요</b><p>여행 사진 · 공동 경비 · 영수증 · 정산은<br>등록된 Google 계정으로 로그인해야 보여요.</p><button class="mt-btn" id="gLogin">Google 계정으로 로그인</button><p style="margin:10px 0 0;font-size:13px"><a href="login-help.html" target="_blank" rel="noopener">처음이세요? 로그인 방법 보기 →</a></p>' + (msg ? '<div class="mt-err">' + MT.esc(msg) + "</div>" : "") + "</div>";
     $("gLogin").onclick = function () { this.disabled = true; this.textContent = "로그인 중…"; MT.login().then(start).catch(function (e) { gate(MT.errText(e)); }); };
   }
   function start() {
