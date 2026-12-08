@@ -280,7 +280,7 @@ body.sA .onlyB,body.sB .onlyA{display:none}
 </header>
 
 <nav aria-label="섹션"><div class="in">
-<a href="#money">사진·경비</a><a href="#overview">개요</a><a href="#maps">지도</a><a href="#plan">일정</a><a href="#stay">숙박 정리</a><a href="#canmore">캔모어 숙박</a><a href="#vanstay">밴쿠버 숙박</a><a href="#food">식사</a><a href="#flights">이동편</a><a href="#acsched">AC 시간표</a><a href="#prep">준비</a>
+<a href="#money">사진·경비</a><a href="#overview">개요</a><a href="#maps">지도</a><a href="#plan">일정</a><a href="#stay">숙박 정리</a><a href="#canmore">캔모어 숙박</a><a href="#vanstay">밴쿠버 숙박</a><a href="#food">식사</a><a href="#korean">한국 식당</a><a href="#flights">이동편</a><a href="#acsched">AC 시간표</a><a href="#prep">준비</a>
 </div></nav>
 
 <section id="overview">
@@ -705,7 +705,7 @@ document.querySelectorAll('.rmc').forEach(function(b){b.addEventListener('click'
 <tr><td>9/16</td><td>부차트 가든 <b>The Dining Room (다이닝룸)</b> 애프터눈 티 · <span class="sf">해산물</span>저녁 <b>Barb's Fish &amp; Chips (바브스)</b> 또는 <b>Red Fish Blue Fish (레드피시 블루피시)</b></td></tr>
 <tr><td>9/17</td><td><b>Granville Island Public Market (그랜빌 아일랜드 마켓)</b> — 과일, 훈제 연어(선물)</td></tr>
 </table></div>
-<h3 style="font-size:16px;margin:16px 0 6px">한국 식당 · 캘거리</h3>
+<h3 id="korean" style="font-size:16px;margin:16px 0 6px">한국 식당 · 캘거리</h3>
 <div class="card kr">
 <div class="kv"><span>SOT (솥)</span><b>잉글우드 · 1216 9 Ave SE · <i class="dist">캔모어 숙소에서 차로 약 1시간 20분 (약 110 km) · 공항에서 약 20분</i> · 셰프 Roy Oh의 한식 · 코스 요리도 있음 · <a href="https://sotyyc.com" target="_blank" rel="noopener">sotyyc.com →</a></b></div>
 <div class="kv"><span>Baekjeong Korean BBQ House (백정) ★4.7</span><b>11660 Sarcee Trl NW, Calgary · <i class="dist">캔모어 숙소에서 차로 약 1시간 (약 100 km) · 캘거리 공항에서 약 20분</i> · 왕갈비 · 꽃갈비살을 테이블에서 직접 구워 먹는 고깃집 · 영업 월–목 16:30–22:00 · 금·토 12:00–23:00 (9/11 토요일 영업) · 시내 북서쪽이라 공항에서 내려 캔모어 가는 길에 들르기 좋아요 · <a href="https://www.google.com/maps/search/?api=1&query=Baekjeong+Korean+BBQ+House+11660+Sarcee+Trl+NW+Calgary" target="_blank" rel="noopener">지도 →</a> · <a href="https://www.opentable.ca/cuisine/best-korean-restaurants-calgary-alberta" target="_blank" rel="noopener">OpenTable 예약 →</a></b></div>
@@ -1065,5 +1065,40 @@ document.querySelectorAll('#vType button').forEach(b=>b.classList.toggle('on',b.
 N.addEventListener('input',calc);
 document.querySelectorAll('#vPre button').forEach(b=>b.addEventListener('click',()=>{N.value=b.dataset.v;calc()}));
 document.querySelectorAll('#vType button').forEach(b=>b.addEventListener('click',()=>{T=b.dataset.t;calc()}));calc()})();
-</script></body>
+</script><button type="button" id="tocBtn" aria-label="목차 열기">☰ 목차</button>
+<div id="tocBg" hidden></div>
+<div id="tocSheet" hidden role="dialog" aria-label="목차">
+<div class="th"><b>목차</b><button type="button" id="tocX" aria-label="닫기">✕</button></div>
+<a href="#top">⬆ 맨 위로</a>
+<a href="#money">사진 · 경비</a>
+<a href="#overview">개요 · 팀</a>
+<a href="#maps">동선 지도</a>
+<a href="#plan">날짜별 일정</a>
+<a href="#stay">숙박 정리</a>
+<a href="#canmore">캔모어 숙박 (예약 완료)</a>
+<a href="#vanstay">밴쿠버 숙박</a>
+<a href="#food">식사 계획</a>
+<a href="#korean">한국 식당 (캘거리 · 밴쿠버)</a>
+<a href="#flights">항공편 · 배편</a>
+<a href="#acsched">Air Canada 시간표</a>
+<a href="#prep">사전 예약 · 준비</a>
+</div>
+<style>
+section,#korean{scroll-margin-top:64px}
+#tocBtn{position:fixed;right:16px;bottom:18px;z-index:60;border:0;border-radius:999px;background:#14212b;color:#fff;font:inherit;font-size:15px;font-weight:800;padding:12px 18px;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer}
+#tocBg{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:61}
+#tocSheet{position:fixed;left:0;right:0;bottom:0;z-index:62;background:#fff;border-radius:18px 18px 0 0;padding:8px 14px 22px;max-height:78vh;overflow-y:auto;box-shadow:0 -8px 24px rgba(0,0,0,.2);max-width:640px;margin:0 auto}
+#tocSheet .th{display:flex;justify-content:space-between;align-items:center;padding:8px 4px 10px;border-bottom:1px solid var(--line);margin-bottom:4px}
+#tocSheet .th b{font-size:17px}
+#tocSheet .th button{border:0;background:#eef1f3;border-radius:999px;width:34px;height:34px;font-size:16px;cursor:pointer}
+#tocSheet a{display:block;padding:12px 8px;border-bottom:1px solid #f0f2f4;color:#14212b;text-decoration:none;font-size:15.5px;font-weight:600}
+#tocSheet a:active,#tocSheet a:hover{background:#f4f8f9}
+#tocSheet a[href="#korean"]{color:#b3261e}
+</style>
+<script>(function(){var b=document.getElementById('tocBtn'),s=document.getElementById('tocSheet'),g=document.getElementById('tocBg');
+function open(){s.hidden=false;g.hidden=false}function close(){s.hidden=true;g.hidden=true}
+b.onclick=open;g.onclick=close;document.getElementById('tocX').onclick=close;
+s.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(e){var h=a.getAttribute('href');close();if(h==='#top'){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});}});});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});})();</script>
+</body>
 </html>
