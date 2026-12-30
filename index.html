@@ -280,7 +280,7 @@ body.sA .onlyB,body.sB .onlyA{display:none}
 </header>
 
 <nav aria-label="섹션"><div class="in">
-<a href="#money">사진·경비</a><a href="#overview">개요</a><a href="#maps">지도</a><a href="#plan">일정</a><a href="#stay">숙박 정리</a><a href="#canmore">캔모어 숙박</a><a href="#vanstay">밴쿠버 숙박</a><a href="#food">식사</a><a href="#korean">한국 식당</a><a href="#cafood">캘거리 맛집</a><a href="#flights">이동편</a><a href="#acsched">AC 시간표</a><a href="#rides">탈것</a><a href="#prep">준비</a>
+<a href="#money">사진·경비</a><a href="#overview">개요</a><a href="#maps">지도</a><a href="#gallery">명소 사진</a><a href="#plan">일정</a><a href="#stay">숙박 정리</a><a href="#canmore">캔모어 숙박</a><a href="#vanstay">밴쿠버 숙박</a><a href="#food">식사</a><a href="#korean">한국 식당</a><a href="#cafood">캘거리 맛집</a><a href="#flights">이동편</a><a href="#acsched">AC 시간표</a><a href="#rides">탈것</a><a href="#prep">준비</a>
 </div></nav>
 
 <section id="overview">
@@ -478,6 +478,35 @@ body.sA .onlyB,body.sB .onlyA{display:none}
 <tr><td style="color:#e0457b">9/17</td><td>② 스탠리 파크 · ③ 그랜빌 아일랜드 → Ⓨ 공항</td><td>택시 · 캐나다 라인</td></tr></table></div>
 <div class="note">빅토리아 섬 안에서는 6명이 한 번에 타는 <b>대형 택시(밴) 예약</b>이 버스보다 훨씬 편해요. 버스 노선 번호와 페리 시간은 2027년에 다시 확인해요.</div>
 <a class="glink" href="https://claude.ai/artifact/87VbHKs7Agj49ZUrBCWecy" target="_blank" rel="noopener"><i>🗺️</i><div><b>더 자세한 공식 지도 보기</b><span>Parks Canada 지도 · 빅토리아 다운타운 지도 · 걷기 동선</span></div></a>
+</section>
+
+<style>
+#gallery .gsrc{display:flex;gap:6px;margin:0 0 12px}#gallery .gsrc button{flex:1;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 6px;font:inherit;font-size:13.5px;font-weight:700;color:var(--ink);cursor:pointer}#gallery .gsrc button small{font-weight:500;color:var(--mute);margin-left:3px}#gallery .gsrc button.on{background:#14212b;color:#fff;border-color:#14212b}#gallery .gsrc button.on small{color:#cfd8dd}
+.gc{border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:0 0 16px;background:#fff;scroll-margin-top:60px}
+.gh{display:flex;align-items:center;gap:10px;padding:10px 12px;font-size:14.5px}.gh .gn{flex:none;background:#0b7a83;color:#fff;font-weight:800;font-size:12px;border-radius:8px;padding:4px 8px}.gh div{flex:1;min-width:0;line-height:1.35}.gh small{flex:none;color:var(--mute);font-size:12.5px}
+.gs{position:relative;background:#0e1a20}.gt{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}.gt::-webkit-scrollbar{display:none}
+.gsl{flex:0 0 100%;scroll-snap-align:center;margin:0;position:relative;aspect-ratio:4/3;cursor:zoom-in}.gsl img{width:100%;height:100%;object-fit:cover;display:block;background:#1d2a31}
+.gsl figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff}.gsl figcaption b{display:block;font-size:17px;line-height:1.25;text-shadow:0 1px 3px rgba(0,0,0,.5)}.gsl figcaption small{font-size:12px;opacity:.85}
+.gb{position:absolute;top:10px;left:10px;background:rgba(255,255,255,.9);color:#14212b;font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 9px}.gb.o{background:#0b7a83;color:#fff}
+.ga{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:#14212b;font-size:24px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}.ga.p{left:8px}.ga.n{right:8px}
+.gcnt{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;border-radius:999px;padding:3px 9px}
+.gdots{display:flex;justify-content:center;gap:5px;padding:8px 0 0}.gdots i{width:6px;height:6px;border-radius:50%;background:#cfd8dd}.gdots i.on{background:#0b7a83;width:16px;border-radius:4px}
+.gd{margin:6px 12px 12px;font-size:14px;color:var(--mute);min-height:1.4em}.gempty{padding:22px 12px;text-align:center;color:var(--mute);font-size:14px;background:#f7fafb}
+.gv{position:fixed;inset:0;background:#000;z-index:400;display:none;flex-direction:column;color:#fff}.gv.on{display:flex}
+.gvt{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:12px 14px}.gvt b{display:block;font-size:18px}.gvt small{font-size:12.5px;opacity:.75}.gvt button{border:0;background:rgba(255,255,255,.15);color:#fff;width:38px;height:38px;border-radius:50%;font-size:18px;cursor:pointer;flex:none}
+.gvi{flex:1;min-height:0;position:relative;display:flex}.gvi img{flex:1;min-height:0;width:100%;object-fit:contain}
+.gvb{padding:10px 14px 18px}.gvb p{margin:0 0 4px;font-size:14.5px}.gvb small{font-size:12px;opacity:.7}.gvb a{color:#9fe0e6}
+@media(min-width:760px){.gsl{aspect-ratio:16/9}}
+</style>
+<section id="gallery">
+<h2>명소 사진 · 미리 보기</h2>
+<p class="lead">우리가 갈 곳의 풍경을 날짜별로 미리 봐요. 카드가 화면에 보이는 동안 <b>3초마다</b> 사진이 바뀌어요. 손가락으로 넘기거나 화살표를 누르고, 사진을 누르면 크게 보여요.</p>
+<div id="galBox">
+<div class="gsrc"><button data-m="all">모두</button><button data-m="base">기본 사진<small>40장</small></button><button data-m="ours">우리 사진<small id="galOursN">로그인</small></button></div>
+<div id="galDays"></div>
+</div>
+<p style="font-size:12.5px;color:var(--mute);margin:4px 2px 0">기본 사진은 Wikimedia Commons의 자유 이용 사진이에요. 사진을 크게 열면 촬영자 · 라이선스 · 원본 링크가 보여요. "9월 풍경"은 9월에 찍은 사진이에요. 우리 사진은 등록된 사람만 로그인하면 보여요.</p>
+<script type="application/json" id="galData">[{"day": 1, "ko": "캘거리 시내", "en": "Calgary skyline", "description": "보우강 너머로 펼쳐지는 캘거리 스카이라인", "author": "Robert Thivierge from Calgary, Canada", "license": "CC BY-SA 2.0", "license_url": "https://creativecommons.org/licenses/by-sa/2.0/", "source": "https://commons.wikimedia.org/wiki/File:Downtown_Skyline_8%2C_Calgary.jpg", "sep": true, "f": "photos/g00.jpg"}, {"day": 1, "ko": "캔모어 시내", "en": "Downtown Canmore", "description": "로키산맥을 배경으로 한 산악 마을 중심가", "author": "J Yochem", "license": "CC BY-SA 2.0", "license_url": "https://creativecommons.org/licenses/by-sa/2.0/", "source": "https://commons.wikimedia.org/wiki/File:Downtown_Canmore%2C_Alberta_(27376532982).jpg", "sep": false, "f": "photos/g01.jpg"}, {"day": 1, "ko": "쓰리 시스터즈 산", "en": "Three Sisters", "description": "캔모어의 상징인 세 봉우리와 물에 비친 산", "author": "Jakub Fryš", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0/", "source": "https://commons.wikimedia.org/wiki/File:Three_Sisters_from_Police_Creek.jpg", "sep": false, "f": "photos/g02.jpg"}, {"day": 1, "ko": "폴리스맨스 크릭 산책로", "en": "Policeman Creek Boardwalk", "description": "마을 속 아름다운 개울가 산책길", "author": "Thank you for visiting my page from Canada", "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0/", "source": "https://commons.wikimedia.org/wiki/File:Policemans_Creek_Canmore_Walkway_Alberta_Canada_(16646671191).jpg", "sep": false, "f": "photos/g03.jpg"}, {"day": 2, "ko": "밴프 타운", "en": "Banff Avenue", "description": "캐스케이드산과 함께 보이는 밴프의 중심 거리", "author": ":en:User:(WT-en) Jonboy", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0/", "source": "https://commons.wikimedia.org/wiki/File:BanffAvenue.jpg", "sep": false, "f": "photos/g04.jpg"}, {"day": 2, "ko": "밴프 곤돌라", "en": "Banff Gondola", "description": "설퍼산을 오르는 곤돌라 풍경", "author": "KDBelliveau", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0/", "source": "https://commons.wikimedia.org/wiki/File:Gondola_Sulphur_Mountain%2C_Banff%2CAB.jpg", "sep": false, "f": "photos/g05.jpg"}, {"day": 2, "ko": "설퍼산", "en": "Sulphur Mountain", "description": "밴프 일대를 조망하는 설퍼산", "author": "Adam Bishop", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0/", "source": "https://commons.wikimedia.org/wiki/File:Sulphur_Mountain_Banff.jpg", "sep": false, "f": "photos/g06.jpg"}, {"day": 2, "ko": "케이브 앤 베이슨", "en": "Cave and Basin", "description": "캐나다 국립공원 역사의 시작이 된 지열 온천 명소", "author": "Luke Hooper", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0/", "source": "https://commons.wikimedia.org/wiki/File:Cave_and_Basin_National_Historic_Site%2C_Banff_LH.jpg", "sep": false, "f": "photos/g07.jpg"}, {"day": 2, "ko": "보우 폭포", "en": "Bow Falls", "description": "보우강의 물줄기가 떨어지는 폭포", "author": "Daniel from Glasgow, United Kingdom", "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0/", "source": "https://commons.wikimedia.org/wiki/File:Bow_Falls_(48741447267).jpg", "sep": true, "f": "photos/g08.jpg"}, {"day": 2, "ko": "밴프 스프링스 호텔", "en": "Fairmont Banff Springs", "description": "로키의 고풍스러운 성 같은 호텔", "author": "Guenter Wieschendahl", "license": "Public Domain", "license_url": "https://creativecommons.org/publicdomain/mark/1.0/", "source": "https://commons.wikimedia.org/wiki/File:Banff_Spring_Hotel.JPG", "sep": true, "f": "photos/g09.jpg"}, {"day": 3, "ko": "모레인 호수", "en": "Moraine Lake", "description": "십봉우리와 청록빛 빙하 호수", "author": "Farwestern", "license": "Public Domain", "license_url": "https://creativecommons.org/publicdomain/mark/1.0/", "source": "https://commons.wikimedia.org/wiki/File:Moraine_Lake_Panorama.jpg", "sep": true, "f": "photos/g10.jpg"}, {"day": 3, "ko": "모레인 호수 록파일 전망대", "en": "Moraine Lake Rockpile", "description": "록파일 전망대에서 바라보는 호수", "author": "DXR", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0/", "source": "https://commons.wikimedia.org/wiki/File:Moraine_Lake%2C_north_view_from_Rockpiles_20240823_1.jpg", "sep": false, "f": "photos/g11.jpg"}, {"day": 3, "ko": "레이크 루이스", "en": "Lake Louise", "description": "빅토리아 빙하를 마주한 청록빛 호수", "author": "Benefactor123", "license": "CC BY 3.0", "license_url": "https://creativecommons.org/licenses/by/3.0/", "source": "https://commons.wikimedia.org/wiki/File:Alberta_-_Lake_Louise_-_Lake_view_01.jpg", "sep": true, "f": "photos/g12.jpg"}, {"day": 3, "ko": "샤토 레이크 루이스", "en": "Fairmont Chateau Lake Louise", "description": "호숫가의 역사적인 호텔", "author": "Gorgo", "license": "Public Domain", "license_url": "https://creativecommons.org/publicdomain/mark/1.0/", "source": "https://commons.wikimedia.org/wiki/File:Lake_Louise_17092005.jpg", "sep": true, "f": "photos/g13.jpg"}, {"day": 3, "ko": "라치 밸리 황금빛 단풍", "en": "Larch Valley", "description": "황금빛으로 물드는 낙엽송 풍경", "author": "Steve Jurvetson from Menlo Park, USA", "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0/", "source": "https://commons.wikimedia.org/wiki/File:Golden_Larix_lyallii%2C_Larch_Valley%2C_Alberta.jpg", "sep": true, "f": "photos/g14.jpg"}, {"day": 3, "ko": "레이크 루이스 카누", "en": "Lake Louise Canoe", "description": "호수와 빨간 카누가 어우러진 풍경", "author": "Faye Cornish fcornish", "license": "CC0 1.0", "license_url": "https://creativecommons.org/publicdomain/zero/1.0/", "source": "https://commons.wikimedia.org/wiki/File:Red_kayaks_on_a_mountain_lake_(Unsplash).jpg", "sep": false, "f": "photos/g15.jpg"}, {"day": 4, "ko": "아이스필드 파크웨이", "en": "Icefields Parkway", "description": "로키의 산과 빙하를 잇는 경관 도로", "author": "Shaun Syvertsen", "license": "CC BY-SA 3.0", "license_url": "https://creativecommons.org/licenses/by-sa/3.0/", "source": "https://commons.wikimedia.org/wiki/File:IceFieldsParkway.jpg", "sep": false, "f": "photos/g16.jpg"}, {"day": 4, "ko": "보우 호수", "en": "Bow Lake", "description": "산과 빙하가 반영되는 호수", "author": "Jack Borno", "license": "CC BY-SA 3.0", "license_url": "https://creativecommons.org/licenses/by-sa/3.0/", "source": "https://commons.wikimedia.org/wiki/File:Bow_lake_-_panoramio.jpg", "sep": false, "f": "photos/g17.jpg"}, {"day": 4, "ko": "페이토 호수", "en": "Peyto Lake", "description": "보우 서밋에서 바라본 페이토의 파노라마", "author": "Michael Bemmerl", "license": "CC BY 3.0 DE", "license_url": "https://creativecommons.org/licenses/by/3.0/de/", "source": "https://commons.wikimedia.org/wiki/File:Peyto_Lake_Panorama.jpg", "sep": true, "f": "photos/g18.jpg"}, {"day": 4, "ko": "미스타야 캐니언", "en": "Mistaya Canyon", "description": "암벽을 깎아 흐르는 깊은 협곡", "author": "User:VashiDonsk", "license": "CC BY-SA 3.0", "license_url": "https://creativecommons.org/licenses/by-sa/3.0/", "source": "https://commons.wikimedia.org/wiki/File:Mistaya_canyon.jpg", "sep": false, "f": "photos/g19.jpg"}, {"day": 4, "ko": "사스캐처원 리버 크로싱", "en": "Saskatchewan River Crossing", "description": "산악 지역의 강과 아름다운 물줄기", "author": "Ezra Comeau", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0/", "source": "https://commons.wikimedia.org/wiki/File:Saskatchewan_River_Crossing_Shoreline.jpg", "sep": false, "f": "photos/g20.jpg"}, {"day": 4, "ko": "애서배스카 빙하", "en": "Athabasca Glacier", "description": "컬럼비아 아이스필드의 애서배스카 빙하", "author": "InSapphoWeTrust from Los Angeles, California, USA", "license": "CC BY-SA 2.0", "license_url": "https://creativecommons.org/licenses/by-sa/2.0/", "source": "https://commons.wikimedia.org/wiki/File:Athabasca_Glacier%2C_Jasper_National_Park_(7780237404).jpg", "sep": false, "f": "photos/g21.jpg"}, {"day": 4, "ko": "빙하 설상차", "en": "Ice Explorer / Snowcoach", "description": "빙하 위를 이동하는 스노코치", "author": "Ken Thomas", "license": "Public Domain", "license_url": "https://creativecommons.org/publicdomain/mark/1.0/", "source": "https://commons.wikimedia.org/wiki/File:Athabasca_Glacier-27527.jpg", "sep": true, "f": "photos/g22.jpg"}, {"day": 4, "ko": "빙하 스카이워크", "en": "Glacier Skywalk", "description": "협곡 위 공중 전망 시설", "author": "Nikky D2", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0/", "source": "https://commons.wikimedia.org/wiki/File:Glacier_Skywalk.jpg", "sep": false, "f": "photos/g23.jpg"}, {"day": 5, "ko": "밴쿠버 다운타운", "en": "Vancouver skyline", "description": "바다와 도시가 어우러지는 밴쿠버", "author": "Rob Holland from Decatur, GA, USA", "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0/", "source": "https://commons.wikimedia.org/wiki/File:Vancouver_Skyline.jpg", "sep": false, "f": "photos/g24.jpg"}, {"day": 5, "ko": "캐나다 플레이스", "en": "Canada Place", "description": "하버의 상징인 흰 돛 모양 지붕", "author": "Florian Fuchs", "license": "CC BY 3.0", "license_url": "https://creativecommons.org/licenses/by/3.0/", "source": "https://commons.wikimedia.org/wiki/File:Canada_Place_Vancouver.jpg", "sep": true, "f": "photos/g25.jpg"}, {"day": 5, "ko": "개스타운 증기시계", "en": "Gastown Steam Clock", "description": "역사적인 거리의 증기시계", "author": "Vishaljawa", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0/", "source": "https://commons.wikimedia.org/wiki/File:Gastown_Steam_Clock_at_Night.jpg", "sep": false, "f": "photos/g26.jpg"}, {"day": 5, "ko": "잉글리시 베이 석양", "en": "English Bay", "description": "태평양 연안에서 만나는 석양", "author": "Daynarama", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0/", "source": "https://commons.wikimedia.org/wiki/File:EnglishBay-Vancouver.jpg", "sep": false, "f": "photos/g27.jpg"}, {"day": 6, "ko": "BC 페리", "en": "BC Ferries", "description": "밴쿠버섬으로 향하는 페리 풍경", "author": "Gordon Leggett", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0/", "source": "https://commons.wikimedia.org/wiki/File:2022-04-06_MV_SPIRIT_OF_VANCOUVER_ISLAND_%E2%80%93_IMO_9030682.jpg", "sep": false, "f": "photos/g28.jpg"}, {"day": 6, "ko": "부차트 가든 · 선큰 가든", "en": "Butchart Gardens — Sunken Garden", "description": "꽃과 녹음이 펼쳐지는 정원", "author": "Warfieldian", "license": "CC BY-SA 3.0", "license_url": "https://creativecommons.org/licenses/by-sa/3.0/", "source": "https://commons.wikimedia.org/wiki/File:Butchart_Sunken_Gardens.jpg", "sep": false, "f": "photos/g29.jpg"}, {"day": 6, "ko": "부차트 가든 · 일본 정원", "en": "Butchart Gardens — Japanese Garden", "description": "일본식 정원 산책길", "author": "TravelingOtter from Houston, Texas, USA", "license": "CC BY-SA 2.0", "license_url": "https://creativecommons.org/licenses/by-sa/2.0/", "source": "https://commons.wikimedia.org/wiki/File:Japanese_Garden_in_Butchart_Gardens_-_Victoria_(2651490660).jpg", "sep": false, "f": "photos/g30.jpg"}, {"day": 6, "ko": "부차트 가든 · 로스 분수", "en": "Butchart Gardens — Ross Fountain", "description": "정원 속 아름다운 분수", "author": "noahhmyers", "license": "Public Domain", "license_url": "https://creativecommons.org/publicdomain/mark/1.0/", "source": "https://commons.wikimedia.org/wiki/File:Ross_Fountain.jpg", "sep": false, "f": "photos/g31.jpg"}, {"day": 6, "ko": "빅토리아 이너하버", "en": "Victoria Inner Harbour", "description": "빅토리아 도심의 항구 전경", "author": "Pat David", "license": "CC BY-SA 2.0", "license_url": "https://creativecommons.org/licenses/by-sa/2.0/", "source": "https://commons.wikimedia.org/wiki/File:Victoria%2C_BC_Inner_Harbor_View.jpg", "sep": false, "f": "photos/g32.jpg"}, {"day": 6, "ko": "BC 주의사당", "en": "BC Parliament Buildings", "description": "브리티시컬럼비아주의 역사적인 의사당", "author": "Alison Altena", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0/", "source": "https://commons.wikimedia.org/wiki/File:BC_Parliament_Buildings_in_Victoria.jpg", "sep": false, "f": "photos/g33.jpg"}, {"day": 6, "ko": "페어몬트 엠프레스 호텔", "en": "Fairmont Empress", "description": "이너하버 옆의 고풍스러운 호텔", "author": "Steffen Sledz (Zone42)", "license": "CC BY-SA 3.0", "license_url": "https://creativecommons.org/licenses/by-sa/3.0/", "source": "https://commons.wikimedia.org/wiki/File:VictoriaFairmontEmpressHotel.jpg", "sep": true, "f": "photos/g34.jpg"}, {"day": 6, "ko": "피셔맨스 워프", "en": "Fisherman's Wharf", "description": "색색의 수상가옥과 항구", "author": "Bobak Ha'Eri", "license": "CC BY 3.0", "license_url": "https://creativecommons.org/licenses/by/3.0/", "source": "https://commons.wikimedia.org/wiki/File:2009-0606-VictoriaFishermansWharf.jpg", "sep": false, "f": "photos/g35.jpg"}, {"day": 7, "ko": "스탠리 파크 씨월", "en": "Stanley Park Seawall", "description": "바다와 숲을 따라 이어지는 산책길", "author": "GoToVan", "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0/", "source": "https://commons.wikimedia.org/wiki/File:Stanley_Park_Seawall.jpg", "sep": false, "f": "photos/g36.jpg"}, {"day": 7, "ko": "스탠리 파크 토템폴", "en": "Stanley Park Totem Poles", "description": "원주민의 예술과 문화를 보여주는 토템폴", "author": "Ron Clausen", "license": "CC0 1.0", "license_url": "https://creativecommons.org/publicdomain/zero/1.0/", "source": "https://commons.wikimedia.org/wiki/File:Stanley_Park_Totem_Poles_1997.jpg", "sep": false, "f": "photos/g37.jpg"}, {"day": 7, "ko": "그랜빌 아일랜드 퍼블릭 마켓", "en": "Granville Island Public Market", "description": "활기찬 시장과 상점", "author": "Ben Franske", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0/", "source": "https://commons.wikimedia.org/wiki/File:Granville_Island_Public_Market.jpg", "sep": false, "f": "photos/g38.jpg"}, {"day": 7, "ko": "폴스 크릭 아쿠아버스", "en": "False Creek Aquabus", "description": "폴스 크릭을 오가는 작은 수상 교통수단", "author": "Joe Mabel", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0/", "source": "https://commons.wikimedia.org/wiki/File:Vancouver_-_Aquabus_on_False_Creek_02.jpg", "sep": false, "f": "photos/g39.jpg"}]</script>
 </section>
 
 <section id="plan">
@@ -894,8 +923,9 @@ document.querySelectorAll('.rmc').forEach(function(b){b.addEventListener('click'
 
 <section id="money">
 <h2>사진 · 경비</h2>
-<p class="lead">여행 사진, 공동 경비(1/N), 영수증, 정산은 <b>등록된 사람만</b> 볼 수 있어서 따로 모아 두었어요. Google 계정으로 로그인해야 열려요.</p>
-<a class="mt-go" href="upload.html"><span class="mt-gi">🔐</span><span><b>사진 · 경비 페이지 열기</b><small>사진 보기·올리기 · 영수증 올리기 · 팀별 정산(차액)</small></span><span class="mt-ga">→</span></a>
+<p class="lead">우리가 찍은 사진을 <b>날짜별 · 명소별</b>로 모아 봐요. 사진과 경비는 <b>등록된 사람만</b> 볼 수 있어서 Google 계정으로 로그인해야 열려요.</p>
+<div id="phBox"><p class="lead">불러오는 중…</p></div>
+<a class="mt-go" href="upload.html" style="margin-top:14px"><span class="mt-gi">🔐</span><span><b>사진 올리기 · 경비 페이지 열기</b><small>사진 올리기(명소 고르기) · 영수증 · 팀별 정산(차액)</small></span><span class="mt-ga">→</span></a>
 </section>
 
 <section id="prep">
@@ -1193,6 +1223,7 @@ document.querySelectorAll('#vType button').forEach(b=>b.addEventListener('click'
 <a href="#money">사진 · 경비</a>
 <a href="#overview">개요 · 팀</a>
 <a href="#maps">동선 지도</a>
+<a href="#gallery">명소 사진 · 미리 보기</a>
 <a href="#plan">날짜별 일정</a>
 <a href="#stay">숙박 정리</a>
 <a href="#canmore">캔모어 숙박 (예약 완료)</a>
@@ -1222,5 +1253,672 @@ function open(){s.hidden=false;g.hidden=false}function close(){s.hidden=true;g.h
 b.onclick=open;g.onclick=close;document.getElementById('tocX').onclick=close;
 s.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(e){var h=a.getAttribute('href');close();if(h==='#top'){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});}});});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});})();</script>
+<script>
+
+
+/* ===== 물따라 바람따라 · 공용 모듈 (index.html · upload.html 같은 코드) =====
+   로그인: Google 계정 → 아래 USERS 에 있는 이메일만 통과
+   저장소: Google Drive 폴더 하나 (ROOT_FOLDER)
+     · 사진        : 폴더 바로 안의 이미지 파일
+     · 영수증      : 하위 폴더 "receipts 영수증"
+     · 경비 기록   : 폴더 바로 안의 "_expenses.json"
+   Drive 폴더도 등록된 사람에게만 공유해 두면, 페이지를 우회해도 파일을 볼 수 없습니다. */
+var MT_CONFIG = {
+  CLIENT_ID: "593033301810-dfh86dk388fbpc8gf0rrfjgk4jrecp0h.apps.googleusercontent.com",   /* ← Google Cloud 의 OAuth 웹 클라이언트 ID (SETUP.md 참고) */
+  ROOT_FOLDER: "1p4wTyifHOO1L31-CBL-GYsKZVc2PAM9k",
+  USERS: {
+    "jinyoungbae1987@gmail.com": { team: "yg",  name: "JY" },
+    "benchvue101@gmail.com":     { team: "lim", name: "Lim팀" },
+    "asagao650@naver.com":       { team: "hw",  name: "Hwang팀" },
+    "a01052448140@gmail.com":    { team: "hw",  name: "Hwang팀" },
+    "chesself@naver.com":        { team: "hw",  name: "Hwang팀" },
+    "chesself07@gmail.com":      { team: "hw",  name: "Hwang팀" }
+    /* 사람 추가:  "xxx@gmail.com": { team: "hw", name: "Hwang팀" }  (team: hw · lim · yg) */
+  },
+  TEAMS: { hw: { name: "Hwang팀", n: 3, c: "#1f63c6" }, lim: { name: "Lim팀", n: 2, c: "#cf2f3c" }, yg: { name: "JY", n: 1, c: "#e06f12" } },
+  PEOPLE: 6,
+  /* 날짜별 사진 폴더 (ROOT_FOLDER 안의 day1 … day7) */
+  DAYS: [
+    { k: "day1", d: "9/11", w: "토", t: "인천 → 밴쿠버 → 캘거리 → 캔모어" },
+    { k: "day2", d: "9/12", w: "일", t: "밴프 타운" },
+    { k: "day3", d: "9/13", w: "월", t: "모레인 레이크 · 레이크 루이스" },
+    { k: "day4", d: "9/14", w: "화", t: "아이스필드 파크웨이" },
+    { k: "day5", d: "9/15", w: "수", t: "캔모어 → 밴쿠버" },
+    { k: "day6", d: "9/16", w: "목", t: "빅토리아" },
+    { k: "day7", d: "9/17", w: "금", t: "밴쿠버 → 귀국" }
+  ],
+  /* 날짜별 명소 · [번호, 이름, 아이콘]
+     번호는 사진 파일 이름에 들어가는 고유 번호예요 (photo_3__s20.webp = 20번 모레인 레이크).
+     한 번 정한 번호는 바꾸지 마세요. 명소를 더할 땐 안 쓴 새 번호를 붙여요. 목록 순서는 바꿔도 돼요. */
+  SPOTS: {
+    day1: [[1, "밴쿠버 공항 (YVR)", "✈️"], [2, "캘거리 공항 (YYC) · 합류", "✈️"], [3, "쓰리 시스터즈 (캔모어)", "⛰️"], [4, "캔모어 장보기", "🛒"], [5, "캔모어 숙소", "🏠"]],
+    day2: [[10, "밴프 곤돌라", "🚡"], [11, "설퍼산 정상 보드워크", "⛰️"], [12, "파크 디스틸러리 점심", "🍽️"], [13, "케이브 앤 베이슨", "🏛️"], [14, "보우 폭포", "💧"], [15, "서프라이즈 코너 전망", "📷"], [16, "밴프 애비뉴", "🏙️"], [17, "더 키그 스테이크 저녁", "🥩"], [18, "어퍼 핫스프링스", "♨️"]],
+    day3: [[20, "모레인 레이크", "🏞️"], [21, "록파일 전망", "📷"], [22, "레이크 루이스", "🏞️"], [23, "샤토 레이크 루이스", "🏨"], [24, "레이크루이스 마을 베이커리", "🥐"], [25, "보우밸리 파크웨이", "🚗"], [26, "숙소 저녁 (연어 구이)", "🍽️"]],
+    day4: [[30, "보우 레이크", "🏞️"], [31, "페이토 레이크 전망대", "📷"], [32, "미스타야 캐니언", "🏞️"], [33, "사스캐처원 리버 크로싱", "☕"], [34, "컬럼비아 아이스필드 · 설상차", "🧊"], [35, "워터파울 호수", "🏞️"], [36, "록키 마운틴 플랫브레드 피자", "🍕"]],
+    day5: [[40, "캘거리 공항 · 비행기", "✈️"], [41, "캐나다 라인 스카이트레인", "🚆"], [42, "밴쿠버 시내 점심", "🍽️"], [43, "밴쿠버 숙소", "🏠"], [44, "개스타운 · 증기시계", "🕰️"], [45, "조 포티스 해산물 저녁", "🦪"]],
+    day6: [[50, "BC 페리", "⛴️"], [51, "부차트 가든", "🌷"], [52, "빅토리아 이너 하버", "⚓"], [53, "BC 주의사당", "🏛️"], [54, "엠프레스 호텔", "🏨"], [55, "피셔맨스 워프", "🐟"], [56, "할리벗 피시앤칩스", "🍟"]],
+    day7: [[60, "스탠리 파크 씨월", "🌊"], [61, "그랜빌 아일랜드 마켓", "🛍️"], [62, "밴쿠버 공항 · 귀국", "✈️"]]
+  },
+  CAD_USD: 0.71,   /* 예비값: 인터넷 환율을 못 받을 때만 씀 (1 CAD = 0.71 USD) */
+  USD_KRW: 1470,   /* 예비값: 1 USD = 1,470원 */
+  FX: { live: false, date: "", src: "예비값" },   /* 페이지가 열릴 때 오늘 중간 환율로 바뀜 */
+  CATS: [
+    { k: "lodge",  ic: "🏠", name: "숙박 (에어비앤비·호텔)", budget: 0, note: "캔모어 · 밴쿠버 숙소" },
+    { k: "car",    ic: "🚐", name: "렌트카",               budget: 0,  note: "렌트카 대여료 · 보험" },
+    { k: "fuel",   ic: "⛽", name: "주유 · 주차",           budget: 0,  note: "주유 · 주차비" },
+    { k: "food",   ic: "🍽", name: "식당",                 budget: 0, note: "식당 · 카페" },
+    { k: "grocery",ic: "🛒", name: "장보기",               budget: 0,  note: "마트 장보기" },
+    { k: "ferry",  ic: "⛴", name: "페리",                 budget: 0,  note: "츠와슨 ↔ 스와츠 베이" },
+    { k: "ticket", ic: "🎟", name: "입장료 · 공원 패스",     budget: 0,  note: "국립공원 패스 · 부차트 가든 등" },
+    { k: "gondola",ic: "🚡", name: "곤돌라",               budget: 0,  note: "밴프 곤돌라 등" },
+    { k: "transit",ic: "🚆", name: "버스 · 택시 · 셔틀",     budget: 0,  note: "스카이트레인 · 버스 · 택시 · 셔틀" },
+    { k: "etc",    ic: "📦", name: "기타",                 budget: 0,  note: "" }
+  ]
+};
+MT_CONFIG.CATS.forEach(function (c) { MT_CONFIG.CATS[c.k] = c; });
+
+var MT = (function () {
+  var C = MT_CONFIG, S = { token: null, exp: 0, email: null, user: null };
+  var DB_NAME = "_expenses.json", RC_NAME = "receipts 영수증", rcFolder = null;
+  var API = "https://www.googleapis.com/drive/v3/files", UP = "https://www.googleapis.com/upload/drive/v3/files";
+  var ALL = "&supportsAllDrives=true&includeItemsFromAllDrives=true";
+
+  function restore() {
+    try {
+      var j = JSON.parse(localStorage.getItem("mt_auth") || "null");
+      if (j && j.exp > Date.now() + 60000 && C.USERS[j.email]) { S.token = j.token; S.exp = j.exp; S.email = j.email; S.user = C.USERS[j.email]; }
+    } catch (e) {}
+  }
+  function save() { try { localStorage.setItem("mt_auth", JSON.stringify({ token: S.token, exp: S.exp, email: S.email })); } catch (e) {} }
+  function logout() {
+    try { if (S.token && window.google && google.accounts) google.accounts.oauth2.revoke(S.token, function () {}); } catch (e) {}
+    try { localStorage.removeItem("mt_auth"); } catch (e) {}
+    S.token = null; S.email = null; S.user = null; S.exp = 0;
+  }
+  var gisP = null;
+  function gis() {
+    if (gisP) return gisP;
+    gisP = new Promise(function (res, rej) {
+      if (window.google && google.accounts && google.accounts.oauth2) return res();
+      var s = document.createElement("script"); s.src = "https://accounts.google.com/gsi/client"; s.async = true;
+      s.onload = function () { res(); }; s.onerror = function () { gisP = null; rej(new Error("NOGIS")); };
+      document.head.appendChild(s);
+    });
+    return gisP;
+  }
+  function login() {
+    return new Promise(function (res, rej) {
+      if (!C.CLIENT_ID) return rej(new Error("NOCLIENT"));
+      gis().then(function () {
+        var tc = google.accounts.oauth2.initTokenClient({
+          client_id: C.CLIENT_ID,
+          scope: "openid email https://www.googleapis.com/auth/drive",
+          callback: function (r) {
+            if (r.error) return rej(new Error(r.error));
+            /* 로그인 창에서 "Google Drive" 체크를 안 켜면 토큰에 Drive 권한이 없음 → 403 */
+            if (google.accounts.oauth2.hasGrantedAllScopes && !google.accounts.oauth2.hasGrantedAllScopes(r, "https://www.googleapis.com/auth/drive")) {
+              try { localStorage.setItem("mt_consent", "1"); } catch (e) {}
+              return rej(new Error("NOSCOPE"));
+            }
+            S.token = r.access_token; S.exp = Date.now() + (r.expires_in || 3600) * 1000;
+            fetch("https://www.googleapis.com/oauth2/v3/userinfo", { headers: { Authorization: "Bearer " + S.token } })
+              .then(function (x) { return x.json(); })
+              .then(function (u) {
+                var em = String(u.email || "").toLowerCase();
+                if (!C.USERS[em]) { logout(); return rej(new Error("NOTREG:" + em)); }
+                S.email = em; S.user = C.USERS[em]; save(); res(S.user);
+              }).catch(rej);
+          }
+        });
+        var again = false; try { again = localStorage.getItem("mt_consent") === "1"; localStorage.removeItem("mt_consent"); } catch (e) {}
+        tc.requestAccessToken({ prompt: again ? "consent" : "" });
+      }).catch(rej);
+    });
+  }
+  function api(url, opt) {
+    opt = opt || {}; opt.headers = opt.headers || {};
+    if (!S.token) return Promise.reject(new Error("LOGIN"));
+    opt.headers.Authorization = "Bearer " + S.token;
+    return fetch(url, opt).then(function (r) {
+      if (r.status === 401) { logout(); throw new Error("LOGIN"); }
+      if (r.status === 403) return r.text().then(function (t) {
+        var j = {}; try { j = JSON.parse(t).error || {}; } catch (e) {}
+        var why = ((j.errors && j.errors[0] && j.errors[0].reason) || j.status || "") + " " + (j.message || t.slice(0, 160));
+        if (/insufficient|scope/i.test(why)) { logout(); try { localStorage.setItem("mt_consent", "1"); } catch (e) {} throw new Error("NOSCOPE"); }
+        if (/has not been used|is disabled|accessNotConfigured|SERVICE_DISABLED/i.test(why)) throw new Error("NOAPI:" + why);
+        throw new Error("HTTP 403 " + why);
+      });
+      if (!r.ok) return r.text().then(function (t) { throw new Error("HTTP " + r.status + " " + t.slice(0, 160)); });
+      return r;
+    });
+  }
+  function list(folder, extra) {
+    var q = encodeURIComponent("'" + folder + "' in parents and trashed=false" + (extra ? " and " + extra : ""));
+    return api(API + "?q=" + q + "&orderBy=createdTime desc&pageSize=1000&fields=files(id,name,mimeType,thumbnailLink,createdTime,size,imageMediaMetadata(time),owners(emailAddress),videoMediaMetadata(durationMillis))" + ALL)
+      .then(function (r) { return r.json(); }).then(function (j) { return j.files || []; });
+  }
+  function blob(id) { return api(API + "/" + id + "?alt=media" + ALL).then(function (r) { return r.blob(); }); }
+  function upload(file, parent, name) {
+    var fd = new FormData();
+    fd.append("metadata", new Blob([JSON.stringify({ name: name || file.name, parents: [parent] })], { type: "application/json" }));
+    fd.append("file", file);
+    return api(UP + "?uploadType=multipart&fields=id,name,mimeType,thumbnailLink,createdTime" + ALL, { method: "POST", body: fd }).then(function (r) { return r.json(); });
+  }
+  /* 지우기는 휴지통으로 (30일 안에 Drive 에서 되살릴 수 있음) */
+  function remove(id) { return api(API + "/" + id + "?" + ALL.slice(1), { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ trashed: true }) }); }
+  function receiptsFolder() {
+    if (rcFolder) return Promise.resolve(rcFolder);
+    return list(C.ROOT_FOLDER, "mimeType='application/vnd.google-apps.folder' and name='" + RC_NAME + "'").then(function (f) {
+      if (f.length) return (rcFolder = f[0].id);
+      return api(API + "?fields=id" + ALL, { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: RC_NAME, mimeType: "application/vnd.google-apps.folder", parents: [C.ROOT_FOLDER] }) })
+        .then(function (r) { return r.json(); }).then(function (j) { return (rcFolder = j.id); });
+    });
+  }
+  /* 하위 폴더 찾기 · 없으면 만들기 (day1 …) */
+  var fCache = {};
+  function folder(name) {
+    if (fCache[name]) return Promise.resolve(fCache[name]);
+    return list(C.ROOT_FOLDER, "mimeType='application/vnd.google-apps.folder' and name='" + name + "'").then(function (f) {
+      if (f.length) return (fCache[name] = f[0].id);
+      return api(API + "?fields=id" + ALL, { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: name, mimeType: "application/vnd.google-apps.folder", parents: [C.ROOT_FOLDER] }) })
+        .then(function (r) { return r.json(); }).then(function (j) { return (fCache[name] = j.id); });
+    });
+  }
+  /* 사진 → WebP (긴 변 2000px · 품질 0.85) · 변환이 안 되면 JPEG, 그것도 안 되면 원본 */
+  function toWeb(file) {
+    if (!/^image\//.test(file.type) || /gif|svg/.test(file.type)) return Promise.resolve({ blob: file, ext: (file.name.split(".").pop() || "bin").toLowerCase() });
+    var load = window.createImageBitmap ? createImageBitmap(file, { imageOrientation: "from-image" }).catch(function () { return createImageBitmap(file); })
+      : new Promise(function (res, rej) { var im = new Image(); im.onload = function () { res(im); }; im.onerror = rej; im.src = URL.createObjectURL(file); });
+    return load.then(function (bm) {
+      var w = bm.width, h = bm.height, k = Math.min(1, 2000 / Math.max(w, h)), c = document.createElement("canvas");
+      c.width = Math.round(w * k); c.height = Math.round(h * k); c.getContext("2d").drawImage(bm, 0, 0, c.width, c.height);
+      return new Promise(function (res) { c.toBlob(function (b) { res(b); }, "image/webp", 0.85); }).then(function (b) {
+        if (b && b.type === "image/webp") return { blob: b, ext: "webp" };
+        return new Promise(function (res) { c.toBlob(function (j) { res({ blob: j, ext: "jpg" }); }, "image/jpeg", 0.85); });
+      });
+    }).catch(function () { return { blob: file, ext: (file.name.split(".").pop() || "jpg").toLowerCase() }; });
+  }
+  /* 경비 DB: {v:1, items:[...]} */
+  function dbFind() { return list(C.ROOT_FOLDER, "name='" + DB_NAME + "'").then(function (f) { return f[0] || null; }); }
+  function dbLoad() {
+    return dbFind().then(function (f) {
+      if (!f) return { file: null, data: { v: 1, items: [] } };
+      return api(API + "/" + f.id + "?alt=media" + ALL).then(function (r) { return r.json(); })
+        .then(function (d) { if (!d || !d.items) d = { v: 1, items: [] }; return { file: f, data: d }; });
+    });
+  }
+  function dbSave(file, data) {
+    var body = JSON.stringify(data, null, 1);
+    if (file) return api(UP + "/" + file.id + "?uploadType=media" + ALL, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: body });
+    return upload(new Blob([body], { type: "application/json" }), C.ROOT_FOLDER, DB_NAME);
+  }
+  /* 다시 읽고 → 고치고 → 저장 (두 사람이 동시에 저장해도 덜 꼬이게) */
+  function dbUpdate(fn) { return dbLoad().then(function (x) { fn(x.data); return dbSave(x.file, x.data).then(function () { return x.data; }); }); }
+
+  function usd(it) { var a = +it.amount || 0; return it.cur === "CAD" ? a * C.CAD_USD : it.cur === "KRW" ? a / C.USD_KRW : a; }
+  /* 통화 표시: 원래 통화(cur 지정) 또는 미국 달러 값 → 지금 고른 보기 통화(disp) */
+  var DISP = "USD"; try { DISP = localStorage.getItem("mt_disp") || "USD"; } catch (e) {} if (DISP !== "CAD") DISP = "USD";
+  function fromUSD(v, to) { return to === "CAD" ? v / C.CAD_USD : to === "KRW" ? v * C.USD_KRW : v; }
+  function fmt(v, cur) {
+    if (cur === "KRW") return "₩" + Math.round(v).toLocaleString("ko-KR");
+    var r = Math.round(v * 100) / 100, d = r % 1 ? 2 : 0;
+    return (cur === "CAD" ? "C$" : "US$") + r.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: 2 });
+  }
+  /* 보기 통화는 C$ 또는 US$ · 원화는 참고용으로 환산만 (krw) */
+  function money(v, cur) { return cur ? fmt(v, cur) : fmt(fromUSD(v, DISP), DISP); }
+  function krw(v) { return fmt(v * C.USD_KRW, "KRW"); }
+  function krwS(v) { return '<small class="mt-krw">' + krw(v) + "</small>"; }
+  function tri(v) { return [fmt(fromUSD(v, "CAD"), "CAD"), fmt(v, "USD"), krw(v)]; }
+  function setDisp(c) { DISP = c === "CAD" ? "CAD" : "USD"; try { localStorage.setItem("mt_disp", DISP); } catch (e) {} }
+  /* 환율 = 최근 3개월 평균 (유럽중앙은행 기준 환율, 영업일마다 1개) · 하루 동안 저장해 두고 씀 */
+  function loadFx() {
+    var now = new Date(), today = now.toISOString().slice(0, 10);
+    var from = new Date(now.getTime() - 92 * 864e5).toISOString().slice(0, 10);
+    function apply(x) { C.CAD_USD = x.cad_usd; C.USD_KRW = x.usd_krw; C.FX = { live: true, date: x.date, src: x.src, n: x.n }; }
+    try { var c = JSON.parse(localStorage.getItem("mt_fx3") || "null"); if (c && c.day === today && c.cad_usd && c.usd_krw) { apply(c); return Promise.resolve(c); } } catch (e) {}
+    function keep(x) { x.day = today; apply(x); try { localStorage.setItem("mt_fx3", JSON.stringify(x)); } catch (e) {} return x; }
+    function j(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error("fx " + r.status); return r.json(); }); }
+    function avg(d) {
+      var ks = Object.keys(d.rates || {}).sort(), sc = 0, sk = 0, n = 0;
+      ks.forEach(function (k) { var r = d.rates[k]; if (r && r.CAD && r.KRW) { sc += 1 / r.CAD; sk += r.KRW; n++; } });
+      if (n < 20) throw new Error("fx few");
+      return keep({ cad_usd: sc / n, usd_krw: sk / n, date: ks[0].slice(5).replace("-", "/") + "–" + ks[ks.length - 1].slice(5).replace("-", "/"), n: n, src: "유럽중앙은행 기준 환율 3개월 평균" });
+    }
+    return j("https://api.frankfurter.dev/v1/" + from + ".." + today + "?base=USD&symbols=CAD,KRW").then(avg)
+      .catch(function () { return j("https://api.frankfurter.app/" + from + ".." + today + "?from=USD&to=CAD,KRW").then(avg); })
+      .catch(function () { return null; });
+  }
+  /* 정산
+     · split "1/N"(기본): 6명이 인원 비례로 나눔
+     · split "team": for 에 있는 팀들만 인원 비례로 나눔 (예: JY가 Hwang팀 비행기표만 결제 → for:["hw"])
+     · 팀끼리 빚을 짝지어 계산 (A가 B에게 얼마) → 서로 상계
+     · pays: 받는 팀이 "받았어요"로 확인한 돈 {from,to,amt(USD)} → 남은 돈에서 뺌 */
+  function shares(it) {
+    var ks = it.split === "team" && it.for && it.for.length ? it.for : Object.keys(C.TEAMS), n = 0, o = {};
+    ks.forEach(function (k) { n += C.TEAMS[k] ? C.TEAMS[k].n : 0; });
+    ks.forEach(function (k) { if (C.TEAMS[k]) o[k] = usd(it) * C.TEAMS[k].n / n; });
+    return o;
+  }
+  function settle(items, pays) {
+    var T = Object.keys(C.TEAMS), total = 0, paid = {}, share = {}, owe = {}, out = {};
+    T.forEach(function (k) { paid[k] = 0; share[k] = 0; owe[k] = {}; T.forEach(function (j) { owe[k][j] = 0; }); });
+    items.forEach(function (it) {
+      var u = usd(it), sh = shares(it); total += u; if (paid[it.payer] != null) paid[it.payer] += u;
+      Object.keys(sh).forEach(function (k) { share[k] += sh[k]; if (k !== it.payer && owe[k]) owe[k][it.payer] += sh[k]; });
+    });
+    /* 짝끼리 상계 → 낼 돈 목록. 이미 주고받은 돈(pays)도 방향 상관없이 상계해요.
+       새 경비 때문에 방향이 바뀌면 (예: 먼저 갚았는데 상대가 더 큰 돈을 냈을 때) 반대 방향 "돌려줄 돈"이 생겨요. */
+    var tx = [];
+    function pd(f, t) { var g = 0; (pays || []).forEach(function (p) { if (p.from === f && p.to === t) g += +p.amt || 0; }); return g; }
+    function r2(v) { return Math.round(v * 100) / 100; }
+    T.forEach(function (a, x) { T.forEach(function (b, y) {
+      if (y <= x) return;
+      var d0 = owe[a][b] - owe[b][a], pp = pd(a, b) - pd(b, a), r = d0 - pp;   /* +면 a가 b에게 */
+      if (Math.abs(r) < 0.5) {
+        if (Math.abs(d0) >= 0.5) tx.push({ from: d0 > 0 ? a : b, to: d0 > 0 ? b : a, amt: r2(Math.abs(d0)), got: r2(Math.abs(d0)), left: 0 });
+        return;
+      }
+      var from = r > 0 ? a : b, to = r > 0 ? b : a;
+      if (Math.abs(d0) >= 0.5 && (d0 > 0) === (r > 0)) tx.push({ from: from, to: to, amt: r2(Math.abs(d0)), got: r2(Math.abs(d0) - Math.abs(r)), left: r2(Math.abs(r)) });
+      else {
+        var dep = (pays || []).some(function (p) { return p.from === to && p.to === from && (+p.extra || 0) >= 0.5; });
+        tx.push({ from: from, to: to, amt: r2(Math.abs(r)), got: 0, left: r2(Math.abs(r)), back: Math.abs(pp) >= 0.5, dep: dep });
+      }
+    }); });
+    T.forEach(function (k) {
+      var left = 0, has = false, open = false, dep = 0;
+      tx.forEach(function (t) {
+        if (t.to === k || t.from === k) has = true;
+        if (t.dep) { if (t.to === k) dep += t.left; if (t.from === k) dep -= t.left; return; }   /* 예비금: + 맡긴 돈, − 보관 중 */
+        if ((t.to === k || t.from === k) && t.left >= 0.5) open = true;
+        if (t.to === k) left += t.left; if (t.from === k) left -= t.left;
+      });
+      var diff = paid[k] - share[k];
+      out[k] = { paid: paid[k], share: share[k], diff: diff, net: diff, left: left, dep: dep, has: has, done: has && !open };
+    });
+    return { total: total, teams: out, tx: tx };
+  }
+  function byCat(items) { var m = {}; items.forEach(function (it) { m[it.cat] = (m[it.cat] || 0) + usd(it); }); return m; }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function errText(e) {
+    var m = String(e && e.message || e);
+    if (m === "NOCLIENT") return "아직 Google 로그인 설정(CLIENT_ID)이 비어 있어요. SETUP.md 1–4단계를 먼저 해 주세요.";
+    if (m === "NOGIS") return "Google 로그인을 불러오지 못했어요. 인터넷 연결을 확인하거나, claude.ai 미리보기가 아닌 실제 사이트(GitHub Pages)에서 열어 주세요.";
+    if (m.indexOf("NOTREG:") === 0) return "등록되지 않은 계정이에요 (" + m.slice(7) + "). 등록된 Google 계정으로 로그인해 주세요.";
+    if (m === "LOGIN") return "로그인이 만료됐어요. 다시 로그인해 주세요.";
+    if (m === "NOSCOPE") return "Google Drive 권한이 허용되지 않았어요. 로그아웃 후 다시 로그인하고, Google 창에서 “Google Drive의 모든 파일 보기, 수정…” 체크박스를 꼭 켜 주세요.";
+    if (m.indexOf("NOAPI:") === 0) return "Google Cloud 프로젝트에서 Google Drive API가 아직 꺼져 있어요. Cloud 콘솔 → APIs & Services → Library → Google Drive API → ENABLE 을 누르고 2–3분 뒤 다시 열어 주세요.";
+    if (m.indexOf("HTTP 404") === 0) return "Drive 폴더를 찾을 수 없어요. 폴더가 이 계정에 '편집자'로 공유되어 있는지 확인해 주세요. (404)";
+    if (m.indexOf("HTTP 403") === 0) return "Drive가 요청을 거절했어요 (403). Google이 알려준 이유: " + m.slice(9);
+    if (m === "popup_closed" || m === "access_denied") return "로그인이 취소됐어요.";
+    return "문제가 생겼어요: " + m;
+  }
+  /* 이미지·영수증: Drive 썸네일 → 안 되면 파일을 직접 받아 보여줌 */
+  function thumb(img, f, size) {
+    var done = false;
+    function viaBlob() { if (done) return; done = true; blob(f.id).then(function (b) { img.src = URL.createObjectURL(b); }).catch(function () { img.alt = "불러오지 못함"; }); }
+    if (f.thumbnailLink) { img.onerror = viaBlob; img.src = f.thumbnailLink.replace(/=s\d+$/, "=s" + (size || 400)); }
+    else viaBlob();
+  }
+  function download(f) {
+    return blob(f.id).then(function (b) {
+      var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = f.name || "file";
+      document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+    });
+  }
+  /* ===== 사진 ↔ 명소: 파일 이름에 명소 번호를 넣어요 (DB 없음) =====
+     photo_12.webp      = 기타 (명소 없음)
+     photo_12__s20.webp = 20번 명소 (모레인 레이크) */
+  function spotsOf(dk) { return (C.SPOTS && C.SPOTS[dk]) || []; }
+  function numOf(nm) { var m = /^photo_(\d+)(?:__s\d+)?\.[a-z0-9]+$/i.exec(nm || ""); return m ? +m[1] : 0; }
+  function spotOf(nm) { var m = /^photo_\d+__s(\d+)\.[a-z0-9]+$/i.exec(nm || ""); return m ? +m[1] : null; }
+  function photoName(num, spot, ext) { return "photo_" + num + (spot != null ? "__s" + spot : "") + "." + ext; }
+  function spotInfo(dk, n) { var L = spotsOf(dk); for (var i = 0; i < L.length; i++) if (L[i][0] === n) return { i: i + 1, n: n, k: L[i][1], e: L[i][2] }; return null; }
+  function spotLabel(dk, nm) { var n = spotOf(nm); if (n == null) return "기타"; var x = spotInfo(dk, n); return x ? x.i + ". " + x.e + " " + x.k : "#" + n; }
+  /* 묶기: 기타 먼저(새로 올린 사진이 바로 보이게) → 그날 명소 순서 → 목록에 없는 번호(#n) 맨 뒤 · 사진 있는 묶음만 */
+  function groupSpots(dk, files) {
+    var groups = [], by = {};
+    function g(key, label, n) { if (!by[key]) { by[key] = { key: key, label: label, n: n, items: [] }; groups.push(by[key]); } return by[key]; }
+    g("etc", "기타", null);
+    spotsOf(dk).forEach(function (x, i) { g("s" + x[0], (i + 1) + ". " + x[2] + " " + x[1], x[0]); });
+    files.forEach(function (f) { var n = spotOf(f.name); (n == null ? by.etc : by["s" + n] || g("s" + n, "#" + n, n)).items.push(f); });
+    return groups.filter(function (x) { return x.items.length; });
+  }
+  /* 이름만 바꾸기 (명소 바꾸기 · 다시 올리지 않음) */
+  function rename(id, name) { return api(API + "/" + id + "?fields=id,name" + ALL, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: name }) }).then(function (r) { return r.json(); }); }
+  restore();
+  return { S: S, C: C, login: login, logout: logout, list: list, blob: blob, upload: upload, remove: remove,
+    receiptsFolder: receiptsFolder, folder: folder, toWeb: toWeb, dbLoad: dbLoad, dbUpdate: dbUpdate, settle: settle, shares: shares, spotsOf: spotsOf, numOf: numOf, spotOf: spotOf, photoName: photoName, spotInfo: spotInfo, spotLabel: spotLabel, groupSpots: groupSpots, rename: rename, byCat: byCat,
+    usd: usd, money: money, fmt: fmt, tri: tri, krw: krw, krwS: krwS, fromUSD: fromUSD, loadFx: loadFx, setDisp: setDisp, disp: function () { return DISP; }, esc: esc, errText: errText, thumb: thumb, download: download,
+    isIn: function () { return !!(S.token && S.user && S.exp > Date.now()); } };
+})();
+
+/* 공용 화면 조각: 정산 카드 · 카테고리별 사용 */
+var MTUI = {
+  /* 카테고리별 사용액 (예산 없음) · 막대 = 전체 중 비율 */
+  budgetTable: function (spent) {
+    var C = MT_CONFIG, sp = 0, h = "", rows = [];
+    C.CATS.forEach(function (c) { var v = spent ? (spent[c.k] || 0) : 0; sp += v; rows.push([c, v]); });
+    rows.sort(function (a, b) { return b[1] - a[1]; });
+    rows.forEach(function (r) {
+      var c = r[0], v = r[1]; if (!v) return;
+      h += '<div class="mt-cat"><div class="mt-ch"><span>' + c.ic + " " + c.name + '</span><b>' + MT.money(v) + '<small class="mt-krw">' + MT.krw(v) + "</small></b></div>" +
+        '<div class="mt-bar"><i style="width:' + (sp ? (v / sp * 100).toFixed(1) : 0) + '%;background:var(--lake)"></i></div></div>';
+    });
+    if (!h) h = '<p style="margin:6px 0;color:var(--mute);font-size:14px">아직 쓴 경비가 없어요.</p>';
+    return h + '<div class="mt-ch mt-tot"><span>합계 (6명 · 1/N 공동 경비)</span><b>' + MT.money(sp) + '<small class="mt-krw">' + MT.krw(sp) + "</small></b></div>";
+  },
+  settleHTML: function (items, pays, myTeam) {
+    var C = MT_CONFIG, r = MT.settle(items, pays), t3 = MT.tri(r.total), all = 0;
+    items.forEach(function (it) { if (it.split !== "team") all += MT.usd(it); });
+    var h = '<div class="mt-big"><span>지금까지 쓴 경비 (함께 나누는 돈)</span><b>' + MT.money(r.total) + '</b><div class="mt-tri"><span>' + t3[0] + '</span><span>' + t3[1] + '</span><span>' + t3[2] + '</span></div><small>' + items.length + "건 · 1/N " + MT.money(all) + " · 1인당 " + MT.money(all / C.PEOPLE) + (r.total - all > 0.5 ? " · 팀 몫 " + MT.money(r.total - all) : "") + "</small></div>";
+    h += '<table class="mt-tb"><tr><th>팀</th><th>낸 돈</th><th>부담</th><th>남은 돈 · 상태</th></tr>';
+    Object.keys(C.TEAMS).forEach(function (k) {
+      var t = r.teams[k], v = t.done ? t.diff : t.left, st;
+      if (!t.has) st = "주고받을 돈 없음";
+      else if (t.done) st = '<span class="mt-done">✓ 정산 완료</span>';
+      else if (t.left > 0.5) st = "받을 돈";
+      else if (t.left < -0.5) st = "낼 돈";
+      else st = "주고받는 중";
+      if (t.has && Math.abs(t.dep) >= 0.5) st += '<span class="mt-dep">' + (t.dep > 0 ? "예비금 " + MT.money(t.dep) + " 맡김" : "예비금 " + MT.money(-t.dep) + " 보관 중") + "</span>";
+      h += '<tr' + (t.done ? ' class="mt-trdone"' : "") + '><td><b style="color:' + C.TEAMS[k].c + '">' + C.TEAMS[k].name + '</b><br><small>' + C.TEAMS[k].n + "명</small></td><td>" + MT.money(t.paid) + MT.krwS(t.paid) + "</td><td>" + MT.money(t.share) + MT.krwS(t.share) + '</td><td class="' + (t.done ? "" : v > 0.5 ? "mt-plus" : v < -0.5 ? "mt-minus" : "") + '">' + (Math.abs(v) < 0.5 ? "" : (v > 0 ? "+" : "−") + MT.money(Math.abs(v)) + MT.krwS(Math.abs(v))) + "<small>" + st + "</small></td></tr>";
+    });
+    h += "</table>";
+    if (r.tx.length) {
+      h += '<div class="mt-tx"><b>누가 누구에게</b>' + r.tx.map(function (t) {
+        var done = t.left < 0.5, mine = myTeam === t.to;
+        if (t.dep && !done) return '<div class="mt-txr dep"><span>🏦 <b>예비금</b> · ' + C.TEAMS[t.from].name + "이(가) " + C.TEAMS[t.to].name + " 돈 <b>" + MT.money(t.left) + '</b> 보관 중 <span style="color:#7a6a3a;font-size:12.5px">(' + MT.krw(t.left) + ")</span>" +
+          '<small style="display:block;color:#5a4a1a">' + C.TEAMS[t.to].name + "이(가) 미리 낸 돈이에요. 앞으로 " + C.TEAMS[t.from].name + "이(가) 낸 경비의 " + C.TEAMS[t.to].name + " 몫이 여기서 자동으로 빠져요. 여행 끝에 남으면 돌려받아요.</small></span>" +
+          (mine ? '<button class="mt-btn s g" data-recv="' + t.from + ">" + t.to + '" data-amt="' + t.left + '">돌려받았어요</button>' : "") + "</div>";
+        return '<div class="mt-txr' + (done ? " ok" : "") + '"><span>' + C.TEAMS[t.from].name + " → " + C.TEAMS[t.to].name + " <b>" + MT.money(done ? t.amt : t.left) + '</b> <span style="color:#7a6a3a;font-size:12.5px">(' + MT.krw(done ? t.amt : t.left) + ")</span>" +
+          (t.got > 0.5 && !done ? '<small style="display:block;color:var(--mute)">이미 받은 돈 ' + MT.money(t.got) + " · 전체 " + MT.money(t.amt) + "</small>" : "") +
+          (t.back && !done ? '<small style="display:block;color:#7a4300">먼저 보낸 돈보다 새 경비가 커져서 생긴 돈이에요 (주고받은 돈 모두 반영)</small>' : "") + "</span>" +
+          (done ? '<span class="mt-done">✓ 받음</span>' : mine ? '<button class="mt-btn s" data-recv="' + t.from + ">" + t.to + '" data-amt="' + t.left + '">받았어요</button>' : '<small style="color:var(--mute)">받는 팀이 확인해요</small>') + "</div>";
+      }).join("") + "</div>";
+    }
+    if (myTeam && C.TEAMS[myTeam]) {
+      h += '<details class="mt-rcv"><summary>💵 받은 돈 직접 적기 (금액이 다를 때 · 예비금 포함)</summary>' +
+        '<p>등록된 사람 누구나 적을 수 있어요(누가 적었는지 기록돼요). 낼 돈보다 <b>더 많이</b> 보냈으면 남는 돈은 <b>예비금</b>이 돼요. 앞으로 받은 팀이 내는 경비에서 보낸 팀 몫이 먼저 빠져요.</p>' +
+        '<label>보낸 팀<select id="rcFrom">' + Object.keys(C.TEAMS).map(function (k) { return '<option value="' + k + '"' + (k === (myTeam === "hw" ? "lim" : "hw") ? " selected" : "") + ">" + C.TEAMS[k].name + "</option>"; }).join("") + "</select></label>" +
+        '<label>받은 팀<select id="rcTo">' + Object.keys(C.TEAMS).map(function (k) { return '<option value="' + k + '"' + (k === "yg" ? " selected" : "") + ">" + C.TEAMS[k].name + "</option>"; }).join("") + "</select></label>" +
+        '<label>받은 금액 (' + (MT.disp() === "CAD" ? "C$" : "US$") + ')<input id="rcAmt" type="number" step="0.01" inputmode="decimal" placeholder="예: 3000"></label>' +
+        '<label>메모 (선택)<input id="rcNote" placeholder="예: 호텔 몫 + 예비금"></label>' +
+        '<button class="mt-btn s" id="rcSave">받은 돈 기록</button></details>';
+    }
+    if (pays && pays.length) {
+      h += '<details class="mt-pays"><summary>받은 돈 기록 ' + pays.length + "건</summary>" + pays.map(function (p) {
+        return "<div>" + MT.esc((p.at || "").slice(0, 10)) + " · " + C.TEAMS[p.from].name + " → " + C.TEAMS[p.to].name +  " " + MT.money(+p.amt) + ((+p.extra || 0) >= 0.5 ? " (예비금 " + MT.money(+p.extra) + " 포함)" : "") + (p.note ? " · " + MT.esc(p.note) : "") + " · 확인 " + MT.esc(p.by || "") +
+          (myTeam === p.to || (MT.S && MT.S.email && MT.S.email === p.by) ? ' <button class="rm" data-unpay="' + MT.esc(p.id) + '">취소</button>' : "") + "</div>";
+      }).join("") + "</details>";
+    }
+    return h;
+  },
+  css: ".mt-cat{padding:9px 0;border-bottom:1px solid var(--line)}.mt-ch{display:flex;justify-content:space-between;gap:10px;font-size:14px}.mt-ch b{text-align:right}.mt-cn{font-size:12px;color:var(--mute);margin-top:2px}.mt-tot{padding-top:10px;font-weight:800;font-size:15px}" +
+    ".mt-bar{height:8px;background:#e9eef1;border-radius:6px;overflow:hidden;margin-top:5px}.mt-bar i{display:block;height:100%;border-radius:6px}" +
+    ".mt-big{background:linear-gradient(135deg,#0b7a83,#24406b);color:#fff;border-radius:16px;padding:16px;margin-bottom:12px}.mt-big span{font-size:13px;opacity:.85}.mt-big b{display:block;font-size:30px;font-weight:900;line-height:1.2}.mt-big small{font-size:12.5px;opacity:.85}" +
+    ".mt-tb{width:100%;border-collapse:collapse;font-size:13.5px}.mt-tb th{font-size:12px;color:var(--mute);text-align:left;padding:6px 4px;border-bottom:1px solid var(--line)}.mt-tb td{padding:8px 4px;border-bottom:1px solid var(--line);vertical-align:top}.mt-tb small{color:var(--mute);font-size:11.5px}.mt-plus{color:#1d6b38;font-weight:800}.mt-minus{color:#cf2f3c;font-weight:800}" +
+    ".mt-krw{display:block;font-size:11.5px;font-weight:500;color:#7a6a3a}.mt-plus .mt-krw,.mt-minus .mt-krw{color:inherit;opacity:.8}" +
+    ".mt-dbar{position:sticky;top:0;z-index:5;background:#fff;display:flex;gap:6px;overflow-x:auto;padding:8px 0;margin:0 0 6px;border-bottom:1px solid var(--line)}.mt-dbar button{flex:none;border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 10px;font:inherit;font-size:12.5px;line-height:1.25;cursor:pointer;text-align:center}.mt-dbar button b{display:block;font-size:13.5px}.mt-dbar button.on{background:#14212b;color:#fff;border-color:#14212b}" +
+    ".mt-day{margin:16px 0 22px;scroll-margin-top:70px}.mt-dh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}.mt-dh h3{margin:0;font-size:16px}.mt-dh small{color:var(--mute);font-size:12.5px}" +
+    ".mt-dg{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.mt-dg>*{aspect-ratio:1;border-radius:8px;overflow:hidden;position:relative;border:0;padding:0;background:#e9eef1;cursor:pointer}.mt-dg img{width:100%;height:100%;object-fit:cover;display:block}.mt-dg .add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1.5px dashed #9fb3bf;background:#f7fafb;color:#3a5260;font-size:12.5px;font-weight:700}.mt-dg .add b{font-size:24px;line-height:1}.mt-dg .add input{display:none}.mt-dg .vid:after{content:'▶';position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;border-radius:6px;padding:2px 6px}.mt-dg .mine:before{content:'';position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:#2f8a4c;box-shadow:0 0 0 2px #fff;z-index:1}" +
+    ".mt-tri{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 4px}.mt-tri span{background:rgba(255,255,255,.16);border-radius:8px;padding:3px 8px;font-size:13px;font-weight:700}" +
+    ".mt-fx{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 16px 0;font-size:12.5px;color:var(--mute)}.mt-fx .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}.mt-fx .seg button{border:0;background:#fff;font:inherit;font-size:13.5px;font-weight:700;padding:6px 12px;cursor:pointer;color:#14212b}.mt-fx .seg button.on{background:#14212b;color:#fff}" +
+    ".mt-txr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed #cfe3d6}.mt-txr:last-child{border:0}.mt-txr.ok{opacity:.75}.mt-done{display:inline-block;background:#1d6b38;color:#fff;font-weight:800;font-size:12px;border-radius:99px;padding:2px 9px;white-space:nowrap}.mt-trdone td{background:#f1faf4}.mt-pays{margin-top:10px;font-size:13px;color:var(--mute)}.mt-pays summary{cursor:pointer;font-weight:700}.mt-pays div{padding:4px 0}" +
+    ".mt-tx{background:#f4faf6;border-radius:12px;padding:10px 12px;margin-top:10px;font-size:14px;line-height:1.8}" +
+    ".mt-btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:12px;background:#14212b;color:#fff;font:700 15px inherit;font-family:inherit;padding:12px 16px;cursor:pointer;text-decoration:none}.mt-btn.g{background:#fff;color:#14212b;border:1px solid var(--line)}.mt-btn.s{padding:7px 11px;font-size:13px;border-radius:9px}" +
+    ".mt-lock{text-align:center;padding:22px 16px;border:1px dashed #b9c7cf;border-radius:16px;background:#f7fafb}.mt-lock p{margin:6px 0 14px;color:var(--mute);font-size:14px}.mt-err{color:#a3261e;font-size:13.5px;margin-top:10px}" +
+    ".mt-who{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--soft);border-radius:12px;padding:8px 12px;font-size:13.5px;margin-bottom:12px}" +
+    ".mt-gal{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.mt-gal button{border:0;padding:0;background:#eef2f4;aspect-ratio:1;border-radius:8px;overflow:hidden;cursor:pointer}.mt-gal img{width:100%;height:100%;object-fit:cover;display:block}" +
+    ".mt-dep{display:block;margin-top:3px;font-size:11.5px;font-weight:800;color:#7a4300;background:#fff4cc;border-radius:8px;padding:2px 8px;max-width:100%;box-sizing:border-box;white-space:normal}.mt-txr.dep{background:#fffaf0;border-radius:10px;padding:8px;margin:4px -8px}.mt-rcv{margin:10px 0;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;font-size:14px}.mt-rcv summary{font-weight:800;cursor:pointer}.mt-rcv p{font-size:13px;color:var(--mute);margin:8px 0}.mt-rcv label{display:block;margin:6px 0;font-weight:600}.mt-rcv input,.mt-rcv select{display:block;width:100%;box-sizing:border-box;margin-top:3px;padding:9px;border:1px solid var(--line);border-radius:9px;font:inherit;background:#fff}.mt-edit{border:2px solid #0b6e75;border-radius:12px;padding:12px;margin:6px 0 10px;background:#f4fbfb;font-size:14px}.mt-edit label{display:block;margin:6px 0;font-weight:600}.mt-edit label.r{font-weight:500}.mt-edit input:not([type=radio]),.mt-edit select{display:block;width:100%;box-sizing:border-box;margin-top:3px;padding:9px;border:1px solid var(--line);border-radius:9px;font:inherit;background:#fff}" +
+    ".mt-rc{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}.mt-rc .ic{flex:none;width:34px;height:34px;border-radius:9px;background:var(--soft);display:grid;place-items:center;font-size:18px}.mt-rc .tx{flex:1}.mt-rc small{display:block;color:var(--mute);font-size:12px}.mt-rc .am{font-weight:800;white-space:nowrap}" +
+    ".mt-view{position:fixed;inset:0;background:rgba(10,14,18,.94);z-index:99;display:none;flex-direction:column}.mt-view.on{display:flex}.mt-view img{flex:1;min-height:0;object-fit:contain;width:100%}.mt-view .bar{display:flex;gap:8px;justify-content:space-between;padding:12px;color:#fff;font-size:13px;align-items:center}" +
+    /* 명소 묶음 · 명소 고르기 */
+    ".mt-sg{grid-column:1/-1;display:flex;align-items:baseline;gap:6px;margin:8px 0 1px;font-size:13.5px;font-weight:800;color:#0b6e75;aspect-ratio:auto!important;background:none!important;cursor:default!important;overflow:visible!important}.mt-sg small{font-weight:500;color:var(--mute)}.mt-sg.etc{color:#6b6253}" +
+    ".mt-sl{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.6));color:#fff;font-size:10.5px;font-weight:700;padding:10px 5px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}" +
+    ".mt-spick{position:fixed;inset:0;background:rgba(15,20,35,.6);z-index:120;display:flex;align-items:center;justify-content:center;padding:14px}" +
+    ".mt-spw{background:#fff;border-radius:14px;width:min(96vw,520px);max-height:88vh;display:flex;flex-direction:column;overflow:hidden}.mt-spw h3{margin:0;padding:14px 16px 4px;font-size:16px}.mt-spw .hint{margin:0;padding:0 16px 8px;font-size:12.5px;color:var(--mute)}" +
+    ".mt-spl{overflow:auto;padding:0 10px 6px;flex:1}.mt-spr{display:flex;align-items:center;gap:8px;padding:9px 8px;border-radius:9px;cursor:pointer;border:1px solid transparent;font-size:14.5px}.mt-spr input{margin:0}.mt-spr.on{background:#e3f4f5;border-color:#a9d6d9}" +
+    ".mt-spr i{flex:0 0 22px;height:22px;border-radius:50%;background:#0b7a83;color:#fff;font-style:normal;font-weight:700;font-size:11.5px;display:flex;align-items:center;justify-content:center}.mt-spr small{color:var(--mute);font-size:12px;margin-left:auto}" +
+    ".mt-spb{display:flex;justify-content:flex-end;gap:8px;padding:10px 14px;border-top:1px solid var(--line)}" +
+    ".mt-schips{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 6px}.mt-schips a{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:3px 9px;text-decoration:none;color:var(--ink);background:#fff}.mt-schips a.z{color:#a3aeb5;border-style:dashed}.mt-schips a b{color:#0b7a83;margin-left:3px}"
+};
+
+
+
+
+/* ===== index.html · 명소 사진 (기본 사진 + 우리 사진 · 날짜별 슬라이드) ===== */
+(function () {
+  var C = MT_CONFIG, $ = function (id) { return document.getElementById(id); };
+  var BASE = JSON.parse($("galData").textContent);
+  var root = $("galBox"); if (!root) return;
+  var OURS = {};            /* day k -> 우리 사진 (명소 묶음 순서) */
+  var MODE = "all"; try { MODE = localStorage.getItem("gal_mode") || "all"; } catch (e) {}
+  var RM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var SLIDES = {};          /* day k -> [{src | f, ko, en, d, cr, ours, sep}] */
+
+  function esc(s) { return MT.esc(s == null ? "" : String(s)); }
+  function build(d, n) {
+    var b = MODE === "ours" ? [] : BASE.filter(function (x) { return x.day === n + 1; }).map(function (x) {
+      return { src: x.f, ko: x.ko, en: x.en, d: x.description, sep: x.sep, cr: { a: x.author, l: x.license, lu: x.license_url, s: x.source } };
+    });
+    var o = MODE === "base" ? [] : (OURS[d.k] || []).map(function (f) {
+      var lb = f._grp || "기타";
+      return { f: f, ko: lb === "기타" ? "기타" : lb.replace(/^\d+\.\s*/, ""), en: "", d: "", ours: true };
+    });
+    return b.concat(o);
+  }
+
+  function render() {
+    root.querySelectorAll("[data-m]").forEach(function (b) { b.classList.toggle("on", b.dataset.m === MODE); });
+    var oursN = Object.keys(OURS).reduce(function (s, k) { return s + OURS[k].length; }, 0);
+    $("galOursN").textContent = MT.S.token ? (oursN ? oursN + "장" : "0장") : "로그인";
+    var h = "";
+    C.DAYS.forEach(function (d, n) {
+      var S = SLIDES[d.k] = build(d, n);
+      h += '<article class="gc" id="g-' + d.k + '"><div class="gh"><span class="gn">D' + (n + 1) + '</span><div><b>' + d.d + " (" + d.w + ")</b> " + esc(d.t) + '</div><small>' + S.length + "장</small></div>";
+      if (!S.length) {
+        h += '<div class="gempty">' + (MODE === "ours" ? (MT.S.token ? "아직 올린 사진이 없어요 · <a href=\"upload.html\">사진 올리기 →</a>" : "우리 사진은 로그인하면 보여요") : "사진이 없어요") + "</div></article>";
+        return;
+      }
+      h += '<div class="gs" data-dk="' + d.k + '"><div class="gt">' + S.map(function (x, i) {
+        return '<figure class="gsl" data-i="' + i + '"><img alt="' + esc(x.ko) + '"' + (x.src ? ' src="' + x.src + '"' : "") + (i > 1 ? ' loading="lazy"' : "") + ">" +
+          (x.ours ? '<span class="gb o">📷 우리 사진</span>' : x.sep ? '<span class="gb">9월 풍경</span>' : "") +
+          "<figcaption><b>" + esc(x.ko) + "</b>" + (x.en ? "<small>" + esc(x.en) + "</small>" : "") + "</figcaption></figure>";
+      }).join("") + '</div><button class="ga p" aria-label="이전">‹</button><button class="ga n" aria-label="다음">›</button><span class="gcnt">1 / ' + S.length + "</span></div>" +
+        '<div class="gdots">' + S.map(function (x, i) { return "<i" + (i ? "" : ' class="on"') + "></i>"; }).join("") + "</div>" +
+        '<p class="gd">' + esc(S[0].d || "") + "</p></article>";
+    });
+    $("galDays").innerHTML = h;
+    root.querySelectorAll(".gs").forEach(setup);
+  }
+
+  /* 슬라이드: 손가락으로 넘기기(스크롤 스냅) · 화살표 · 화면에 보이는 동안 3초마다 자동 */
+  var IO = "IntersectionObserver" in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { e.target._vis = e.intersectionRatio >= 0.6; }); }, { threshold: [0, 0.6, 1] }) : null;
+  function setup(gs) {
+    var dk = gs.dataset.dk, S = SLIDES[dk], T = gs.querySelector(".gt"), card = gs.parentNode;
+    gs.querySelectorAll(".gsl").forEach(function (fig, i) { var x = S[i]; if (x.f) MT.thumb(fig.querySelector("img"), x.f, 900); });
+    function idx() { return Math.round(T.scrollLeft / T.clientWidth); }
+    function go(i) { i = (i + S.length) % S.length; T.scrollTo({ left: i * T.clientWidth, behavior: "smooth" }); }
+    function upd() {
+      var i = Math.min(S.length - 1, Math.max(0, idx()));
+      gs.querySelector(".gcnt").textContent = (i + 1) + " / " + S.length;
+      card.querySelectorAll(".gdots i").forEach(function (d, j) { d.classList.toggle("on", j === i); });
+      card.querySelector(".gd").textContent = S[i].d || (S[i].ours ? "📍 " + (S[i].f._grp || "기타") : "");
+    }
+    var tm = null; T.addEventListener("scroll", function () { clearTimeout(tm); tm = setTimeout(upd, 80); }, { passive: true });
+    gs.querySelector(".ga.p").onclick = function () { hold(); go(idx() - 1); };
+    gs.querySelector(".ga.n").onclick = function () { hold(); go(idx() + 1); };
+    var until = 0; function hold() { until = Date.now() + 8000; }
+    T.addEventListener("touchstart", hold, { passive: true }); T.addEventListener("pointerdown", hold);
+    T.addEventListener("click", function (e) { var f = e.target.closest(".gsl"); if (f) openV(dk, +f.dataset.i); });
+    gs._tick = function () { if (RM || S.length < 2 || !gs._vis || Date.now() < until || V.classList.contains("on") || document.hidden) return; go(idx() + 1); };
+    if (IO) IO.observe(gs); else gs._vis = true;
+  }
+  setInterval(function () { root.querySelectorAll(".gs").forEach(function (g) { g._tick && g._tick(); }); }, 3000);
+
+  /* 크게 보기 */
+  var V = document.createElement("div"); V.className = "gv";
+  V.innerHTML = '<div class="gvt"><div><b id="gvK"></b><small id="gvE"></small></div><button id="gvX" aria-label="닫기">✕</button></div>' +
+    '<div class="gvi"><img id="gvI" alt=""><button class="ga p" id="gvP" aria-label="이전">‹</button><button class="ga n" id="gvN" aria-label="다음">›</button></div>' +
+    '<div class="gvb"><p id="gvD"></p><small id="gvC"></small></div>';
+  document.body.appendChild(V);
+  var cur = { dk: null, i: 0 };
+  function showV() {
+    var S = SLIDES[cur.dk] || [], x = S[cur.i]; if (!x) return;
+    var n = C.DAYS.map(function (d) { return d.k; }).indexOf(cur.dk), d = C.DAYS[n];
+    $("gvK").textContent = x.ko; $("gvE").textContent = "D" + (n + 1) + " " + d.d + (x.en ? " · " + x.en : "") + " · " + (cur.i + 1) + " / " + S.length;
+    $("gvD").textContent = x.d || (x.ours ? "📍 " + (x.f._grp || "기타") : "");
+    $("gvC").innerHTML = x.ours ? "우리가 올린 사진 · 등록된 사람만 볼 수 있어요" :
+      "사진: " + esc(x.cr.a) + ' · <a href="' + esc(x.cr.lu) + '" target="_blank" rel="noopener">' + esc(x.cr.l) + '</a> · <a href="' + esc(x.cr.s) + '" target="_blank" rel="noopener">원본 (Wikimedia Commons)</a>';
+    var im = $("gvI"); im.removeAttribute("src"); if (x.src) im.src = x.src; else MT.thumb(im, x.f, 1600);
+    $("gvP").style.visibility = cur.i > 0 ? "" : "hidden"; $("gvN").style.visibility = cur.i < S.length - 1 ? "" : "hidden";
+  }
+  function openV(dk, i) { cur.dk = dk; cur.i = i; showV(); V.classList.add("on"); document.body.style.overflow = "hidden"; }
+  function closeV() { V.classList.remove("on"); document.body.style.overflow = ""; }
+  function stepV(k) { var j = cur.i + k, S = SLIDES[cur.dk] || []; if (j >= 0 && j < S.length) { cur.i = j; showV(); } }
+  $("gvX").onclick = closeV; $("gvP").onclick = function () { stepV(-1); }; $("gvN").onclick = function () { stepV(1); };
+  V.addEventListener("click", function (e) { if (e.target === V || e.target.classList.contains("gvi")) closeV(); });
+  document.addEventListener("keydown", function (e) { if (!V.classList.contains("on")) return; if (e.key === "Escape") closeV(); if (e.key === "ArrowLeft") stepV(-1); if (e.key === "ArrowRight") stepV(1); });
+  var sx = null; V.addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  V.addEventListener("touchend", function (e) { if (sx == null) return; var dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 50) stepV(dx < 0 ? 1 : -1); });
+
+  /* 보기 선택: 기본 · 우리 · 모두 */
+  root.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-m]"); if (!b) return;
+    if (b.dataset.m === "ours" && !MT.S.token && window.PHOTOS) { window.PHOTOS.login().then(function () { setMode("ours"); }).catch(function (er) { alert(MT.errText(er)); }); return; }
+    setMode(b.dataset.m);
+  });
+  function setMode(m) { MODE = m; try { localStorage.setItem("gal_mode", m); } catch (e) {} render(); }
+
+  /* 우리 사진: 사진 · 경비 섹션이 불러오면 받아서 붙여요 */
+  var rt = null;
+  document.addEventListener("ph-day", function (e) { OURS[e.detail.dk] = e.detail.flat; clearTimeout(rt); rt = setTimeout(function () { if (MODE !== "base") render(); else $("galOursN").textContent = Object.keys(OURS).reduce(function (s, k) { return s + OURS[k].length; }, 0) + "장"; }, 300); });
+  document.addEventListener("ph-logout", function () { OURS = {}; render(); });
+  render();
+})();
+
+/* ===== index.html · 여행 사진 (날짜 → 명소별 보기 · 등록된 사람만) ===== */
+(function () {
+  var C = MT_CONFIG, $ = function (id) { return document.getElementById(id); };
+  var st = document.createElement("style"); st.textContent = MTUI.css +
+    ".ph-login{border:1px solid var(--line);border-radius:14px;padding:14px;background:#f7fafb;margin:0 0 12px}.ph-login p{margin:0 0 10px;font-size:14px;color:var(--mute)}" +
+    ".ph-btn{border:0;border-radius:999px;background:#0b7a83;color:#fff;font:inherit;font-weight:800;padding:10px 18px;cursor:pointer}.ph-btn.g{background:#fff;color:#14212b;border:1px solid var(--line)}" +
+    ".ph-who{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin:0 0 6px}" +
+    ".ph-day{margin:14px 0 20px;scroll-margin-top:110px}.ph-day .mt-dh small a{color:#0b7a83}" +
+    ".ph-empty{font-size:13.5px;color:var(--mute);border:1.5px dashed var(--line);border-radius:10px;padding:12px;text-align:center}" +
+    ".ph-lb{z-index:300}.ph-lb .bar{flex-wrap:wrap}.ph-lb .nav{position:absolute;top:50%;transform:translateY(-50%);border:0;background:rgba(255,255,255,.15);color:#fff;font-size:26px;width:44px;height:64px;border-radius:10px;cursor:pointer}.ph-lb .nav.p{left:8px}.ph-lb .nav.n{right:8px}" +
+    ".mt-phl{display:inline-block;margin:10px 0 0;font-size:13.5px;font-weight:700;color:#0b7a83;text-decoration:none;border:1px solid #a9d6d9;background:#f2fafa;border-radius:999px;padding:5px 12px}" +
+    "#phBar{top:44px;z-index:4}" +
+    "@media(min-width:700px){.ph-day .mt-dg{grid-template-columns:repeat(4,1fr)}}";
+  document.head.appendChild(st);
+
+  var box = $("phBox"); if (!box) return;
+  var DAYF = {};
+
+  /* 일정 카드마다 "이날 사진" 바로가기 */
+  document.querySelectorAll("#dayList .day").forEach(function (a, i) {
+    var d = C.DAYS[i]; if (!d) return;
+    a.insertAdjacentHTML("beforeend", '<a class="mt-phl" href="#ph-' + d.k + '">📷 이날 사진 · 명소별 보기</a>');
+  });
+
+  function loginCard(err) {
+    box.innerHTML = '<div class="ph-login"><p>여행 사진은 <b>등록된 사람만</b>볼 수 있어요. 사진 · 경비 페이지와 같은 Google 계정으로 로그인하세요.</p>' +
+      (err ? '<div class="mt-err" style="margin:0 0 10px">' + MT.esc(err) + "</div>" : "") +
+      '<button class="ph-btn" id="phIn">Google 계정으로 로그인</button></div>';
+    $("phIn").onclick = function () {
+      this.disabled = true;
+      MT.login().then(start).catch(function (e) { loginCard(MT.errText(e)); });
+    };
+  }
+
+  function start() {
+    box.innerHTML = '<div class="ph-who"><span>' + MT.esc(MT.S.user.name) + " · " + MT.esc(MT.S.email) + '</span><button class="ph-btn g" id="phOut" style="padding:6px 12px;font-size:12.5px">로그아웃</button></div>' +
+      '<div class="mt-dbar" id="phBar"></div><div id="phDays">' +
+      C.DAYS.map(function (d) { return '<section class="ph-day" id="ph-' + d.k + '"><p class="lead">불러오는 중…</p></section>'; }).join("") + "</div>";
+    $("phOut").onclick = function () { MT.logout(); loginCard(); document.dispatchEvent(new CustomEvent("ph-logout")); };
+    bar();
+    MT.list(C.ROOT_FOLDER, "mimeType='application/vnd.google-apps.folder'").then(function (fd) {
+      var id = {}; fd.forEach(function (f) { id[f.name] = f.id; });
+      return C.DAYS.reduce(function (p, d, n) {
+        return p.then(function () {
+          if (!id[d.k]) { DAYF[d.k] = []; draw(d, n); fire(d.k); return; }
+          return MT.list(id[d.k]).then(function (fs) {
+            fs = fs.filter(function (f) { return /^(image|video)\//.test(f.mimeType); });
+            fs.sort(function (a, b) { var x = MT.numOf(a.name), y = MT.numOf(b.name); return x && y ? x - y : (x ? -1 : y ? 1 : a.name.localeCompare(b.name)); });
+            DAYF[d.k] = fs; draw(d, n); fire(d.k);
+          });
+        }).then(bar);
+      }, Promise.resolve());
+    }).catch(function (e) {
+      if (String(e.message) === "LOGIN") return loginCard("로그인이 끝났어요. 다시 로그인해 주세요.");
+      $("phDays").innerHTML = '<div class="mt-err">' + MT.esc(MT.errText(e)) + "</div>";
+    });
+  }
+
+  function fire(dk) { document.dispatchEvent(new CustomEvent("ph-day", { detail: { dk: dk, flat: FLAT[dk] || [] } })); }
+  window.PHOTOS = { login: function () { return MT.login().then(start); } };
+  function bar() {
+    $("phBar").innerHTML = C.DAYS.map(function (d, n) { var c = (DAYF[d.k] || []).length; return '<button data-k="' + d.k + '"><b>D' + (n + 1) + " " + d.d + "</b>" + d.w + (c ? " · " + c + "장" : "") + "</button>"; }).join("");
+  }
+  box.addEventListener("click", function (e) {
+    var b = e.target.closest("#phBar button");
+    if (b) { var el = $("ph-" + b.dataset.k); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+    var c = e.target.closest("[data-sg]");
+    if (c) { e.preventDefault(); var g = $(c.dataset.sg); if (g) g.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+    var t = e.target.closest("[data-pi]");
+    if (t) openLB(t.dataset.dk, +t.dataset.pi);
+  });
+
+  var FLAT = {};   /* day k -> 묶음 순서대로 편 사진 목록 (크게 보기에서 넘기기) */
+  function draw(d, n) {
+    var fs = DAYF[d.k] || [], sec = $("ph-" + d.k), groups = MT.groupSpots(d.k, fs), cnt = {};
+    groups.forEach(function (g) { cnt[g.key] = g.items.length; });
+    var h = '<div class="mt-dh"><h3>D' + (n + 1) + " · " + d.d + " (" + d.w + ")</h3><small>" + MT.esc(d.t) + " · " + fs.length + "장</small></div>";
+    var L = MT.spotsOf(d.k);
+    if (L.length) h += '<div class="mt-schips">' + L.map(function (x, i) { var c = cnt["s" + x[0]] || 0; return '<a href="#" data-sg="phg-' + d.k + "-s" + x[0] + '" class="' + (c ? "" : "z") + '">' + (i + 1) + ". " + x[2] + " " + MT.esc(x[1]) + (c ? "<b>" + c + "</b>" : "") + "</a>"; }).join("") + "</div>";
+    if (!fs.length) { sec.innerHTML = h + '<div class="ph-empty">아직 사진이 없어요 · <a href="upload.html">사진 올리기 →</a></div>'; FLAT[d.k] = []; return; }
+    var flat = [];
+    h += '<div class="mt-dg">';
+    groups.forEach(function (g) {
+      h += '<div class="mt-sg' + (g.key === "etc" ? " etc" : "") + '" id="phg-' + d.k + "-" + g.key + '">📍 ' + MT.esc(g.label) + " <small>" + g.items.length + "장</small></div>";
+      g.items.forEach(function (f) {
+        f._grp = g.label; var i = flat.length; flat.push(f);
+        h += '<button data-dk="' + d.k + '" data-pi="' + i + '" class="' + (/^video\//.test(f.mimeType) ? "vid" : "") + '"><img loading="lazy" alt=""></button>';
+      });
+    });
+    h += "</div>";
+    sec.innerHTML = h; FLAT[d.k] = flat;
+    sec.querySelectorAll("[data-pi]").forEach(function (b) { var f = flat[+b.dataset.pi], im = b.querySelector("img"); if (f.thumbnailLink || /^image\//.test(f.mimeType)) MT.thumb(im, f, 400); else { im.remove(); b.textContent = "▶ 동영상"; } });
+  }
+
+  /* 크게 보기 · 그날 사진을 묶음 순서대로 좌우로 넘겨요 */
+  var lb = document.createElement("div"); lb.className = "mt-view ph-lb";
+  lb.innerHTML = '<div class="bar"><span><b id="plS" style="display:block;font-size:14.5px"></b><span id="plN" style="opacity:.7"></span></span><span><button class="ph-btn g" id="plD" style="padding:6px 12px;font-size:12.5px">내려받기</button> <button class="ph-btn g" id="plX" style="padding:6px 12px;font-size:12.5px">닫기</button></span></div>' +
+    '<div style="position:relative;flex:1;min-height:0;display:flex"><img id="plI" alt="" style="flex:1;min-height:0;object-fit:contain;width:100%"><button class="nav p" id="plP">‹</button><button class="nav n" id="plNx">›</button></div>';
+  document.body.appendChild(lb);
+  var cur = { dk: null, i: 0 };
+  function show() {
+    var L = FLAT[cur.dk] || [], f = L[cur.i]; if (!f) return;
+    var n = C.DAYS.map(function (d) { return d.k; }).indexOf(cur.dk), d = C.DAYS[n];
+    $("plS").textContent = "D" + (n + 1) + " " + d.d + " · 📍 " + f._grp;
+    $("plN").textContent = (cur.i + 1) + " / " + L.length;
+    var im = $("plI"); im.removeAttribute("src"); MT.thumb(im, f, 1600);
+    $("plP").style.visibility = cur.i > 0 ? "" : "hidden"; $("plNx").style.visibility = cur.i < L.length - 1 ? "" : "hidden";
+  }
+  function openLB(dk, i) { cur.dk = dk; cur.i = i; show(); lb.classList.add("on"); document.body.style.overflow = "hidden"; }
+  function closeLB() { lb.classList.remove("on"); document.body.style.overflow = ""; }
+  function step(k) { var L = FLAT[cur.dk] || []; var j = cur.i + k; if (j >= 0 && j < L.length) { cur.i = j; show(); } }
+  $("plX").onclick = closeLB; $("plP").onclick = function () { step(-1); }; $("plNx").onclick = function () { step(1); };
+  $("plD").onclick = function () { var f = (FLAT[cur.dk] || [])[cur.i]; if (f) MT.download(f).catch(function (e) { alert(MT.errText(e)); }); };
+  document.addEventListener("keydown", function (e) { if (!lb.classList.contains("on")) return; if (e.key === "Escape") closeLB(); if (e.key === "ArrowLeft") step(-1); if (e.key === "ArrowRight") step(1); });
+  var tx = null; lb.addEventListener("touchstart", function (e) { tx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener("touchend", function (e) { if (tx == null) return; var dx = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); });
+
+  if (MT.S.token) start(); else loginCard();
+})();
+
+</script>
 </body>
 </html>

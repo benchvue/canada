@@ -87,7 +87,7 @@ textarea{min-height:64px}
 
 <div class="pane on" id="p-pho">
 <h2>여행 사진 · 날짜별</h2>
-<p class="lead">날짜를 고르고 <b>＋ 사진 추가</b>를 누르세요. 여러 장 한 번에 · 동영상도 돼요. 사진은 자동으로 가볍게(WebP) 바꿔서 그날 폴더(day1 … day7)에 저장돼요. 초록 점 = 내가 올린 사진 (눌러서 지울 수 있어요).</p>
+<p class="lead">날짜를 고르고 <b>＋ 사진 추가</b>를 누르세요. 여러 장 한 번에 · 동영상도 돼요. 사진은 자동으로 가볍게(WebP) 바꿔서 그날 폴더(day1 … day7)에 저장돼요. 올릴 때 <b>명소</b>를 고르면 여행 페이지에서 날짜 · 명소별로 묶여 보여요(나중에 사진을 눌러 <b>📍 명소</b>로 바꿀 수 있어요). 초록 점 = 내가 올린 사진 (눌러서 지울 수 있어요).</p>
 <div class="mt-dbar" id="dBar"></div>
 <div class="prog" id="pProg"><i></i></div>
 <div class="msg" id="pMsg"></div>
@@ -138,6 +138,18 @@ var MT_CONFIG = {
     { k: "day6", d: "9/16", w: "목", t: "빅토리아" },
     { k: "day7", d: "9/17", w: "금", t: "밴쿠버 → 귀국" }
   ],
+  /* 날짜별 명소 · [번호, 이름, 아이콘]
+     번호는 사진 파일 이름에 들어가는 고유 번호예요 (photo_3__s20.webp = 20번 모레인 레이크).
+     한 번 정한 번호는 바꾸지 마세요. 명소를 더할 땐 안 쓴 새 번호를 붙여요. 목록 순서는 바꿔도 돼요. */
+  SPOTS: {
+    day1: [[1, "밴쿠버 공항 (YVR)", "✈️"], [2, "캘거리 공항 (YYC) · 합류", "✈️"], [3, "쓰리 시스터즈 (캔모어)", "⛰️"], [4, "캔모어 장보기", "🛒"], [5, "캔모어 숙소", "🏠"]],
+    day2: [[10, "밴프 곤돌라", "🚡"], [11, "설퍼산 정상 보드워크", "⛰️"], [12, "파크 디스틸러리 점심", "🍽️"], [13, "케이브 앤 베이슨", "🏛️"], [14, "보우 폭포", "💧"], [15, "서프라이즈 코너 전망", "📷"], [16, "밴프 애비뉴", "🏙️"], [17, "더 키그 스테이크 저녁", "🥩"], [18, "어퍼 핫스프링스", "♨️"]],
+    day3: [[20, "모레인 레이크", "🏞️"], [21, "록파일 전망", "📷"], [22, "레이크 루이스", "🏞️"], [23, "샤토 레이크 루이스", "🏨"], [24, "레이크루이스 마을 베이커리", "🥐"], [25, "보우밸리 파크웨이", "🚗"], [26, "숙소 저녁 (연어 구이)", "🍽️"]],
+    day4: [[30, "보우 레이크", "🏞️"], [31, "페이토 레이크 전망대", "📷"], [32, "미스타야 캐니언", "🏞️"], [33, "사스캐처원 리버 크로싱", "☕"], [34, "컬럼비아 아이스필드 · 설상차", "🧊"], [35, "워터파울 호수", "🏞️"], [36, "록키 마운틴 플랫브레드 피자", "🍕"]],
+    day5: [[40, "캘거리 공항 · 비행기", "✈️"], [41, "캐나다 라인 스카이트레인", "🚆"], [42, "밴쿠버 시내 점심", "🍽️"], [43, "밴쿠버 숙소", "🏠"], [44, "개스타운 · 증기시계", "🕰️"], [45, "조 포티스 해산물 저녁", "🦪"]],
+    day6: [[50, "BC 페리", "⛴️"], [51, "부차트 가든", "🌷"], [52, "빅토리아 이너 하버", "⚓"], [53, "BC 주의사당", "🏛️"], [54, "엠프레스 호텔", "🏨"], [55, "피셔맨스 워프", "🐟"], [56, "할리벗 피시앤칩스", "🍟"]],
+    day7: [[60, "스탠리 파크 씨월", "🌊"], [61, "그랜빌 아일랜드 마켓", "🛍️"], [62, "밴쿠버 공항 · 귀국", "✈️"]]
+  },
   CAD_USD: 0.71,   /* 예비값: 인터넷 환율을 못 받을 때만 씀 (1 CAD = 0.71 USD) */
   USD_KRW: 1470,   /* 예비값: 1 USD = 1,470원 */
   FX: { live: false, date: "", src: "예비값" },   /* 페이지가 열릴 때 오늘 중간 환율로 바뀜 */
@@ -347,18 +359,35 @@ var MT = (function () {
       var u = usd(it), sh = shares(it); total += u; if (paid[it.payer] != null) paid[it.payer] += u;
       Object.keys(sh).forEach(function (k) { share[k] += sh[k]; if (k !== it.payer && owe[k]) owe[k][it.payer] += sh[k]; });
     });
-    /* 짝끼리 상계 → 낼 돈 목록 */
+    /* 짝끼리 상계 → 낼 돈 목록. 이미 주고받은 돈(pays)도 방향 상관없이 상계해요.
+       새 경비 때문에 방향이 바뀌면 (예: 먼저 갚았는데 상대가 더 큰 돈을 냈을 때) 반대 방향 "돌려줄 돈"이 생겨요. */
     var tx = [];
+    function pd(f, t) { var g = 0; (pays || []).forEach(function (p) { if (p.from === f && p.to === t) g += +p.amt || 0; }); return g; }
+    function r2(v) { return Math.round(v * 100) / 100; }
     T.forEach(function (a, x) { T.forEach(function (b, y) {
-      if (y <= x) return; var d = owe[a][b] - owe[b][a], from = d > 0 ? a : b, to = d > 0 ? b : a, amt = Math.round(Math.abs(d) * 100) / 100;
-      if (amt < 0.5) return;
-      var got = 0; (pays || []).forEach(function (p) { if (p.from === from && p.to === to) got += +p.amt || 0; });
-      tx.push({ from: from, to: to, amt: amt, got: Math.round(got * 100) / 100, left: Math.max(0, Math.round((amt - got) * 100) / 100) });
+      if (y <= x) return;
+      var d0 = owe[a][b] - owe[b][a], pp = pd(a, b) - pd(b, a), r = d0 - pp;   /* +면 a가 b에게 */
+      if (Math.abs(r) < 0.5) {
+        if (Math.abs(d0) >= 0.5) tx.push({ from: d0 > 0 ? a : b, to: d0 > 0 ? b : a, amt: r2(Math.abs(d0)), got: r2(Math.abs(d0)), left: 0 });
+        return;
+      }
+      var from = r > 0 ? a : b, to = r > 0 ? b : a;
+      if (Math.abs(d0) >= 0.5 && (d0 > 0) === (r > 0)) tx.push({ from: from, to: to, amt: r2(Math.abs(d0)), got: r2(Math.abs(d0) - Math.abs(r)), left: r2(Math.abs(r)) });
+      else {
+        var dep = (pays || []).some(function (p) { return p.from === to && p.to === from && (+p.extra || 0) >= 0.5; });
+        tx.push({ from: from, to: to, amt: r2(Math.abs(r)), got: 0, left: r2(Math.abs(r)), back: Math.abs(pp) >= 0.5, dep: dep });
+      }
     }); });
     T.forEach(function (k) {
-      var due = 0, left = 0;
-      tx.forEach(function (t) { if (t.to === k) { due += t.amt; left += t.left; } if (t.from === k) { due -= t.amt; left -= t.left; } });
-      out[k] = { paid: paid[k], share: share[k], diff: paid[k] - share[k], net: due, left: left, done: Math.abs(due) >= 0.5 && Math.abs(left) < 0.5 };
+      var left = 0, has = false, open = false, dep = 0;
+      tx.forEach(function (t) {
+        if (t.to === k || t.from === k) has = true;
+        if (t.dep) { if (t.to === k) dep += t.left; if (t.from === k) dep -= t.left; return; }   /* 예비금: + 맡긴 돈, − 보관 중 */
+        if ((t.to === k || t.from === k) && t.left >= 0.5) open = true;
+        if (t.to === k) left += t.left; if (t.from === k) left -= t.left;
+      });
+      var diff = paid[k] - share[k];
+      out[k] = { paid: paid[k], share: share[k], diff: diff, net: diff, left: left, dep: dep, has: has, done: has && !open };
     });
     return { total: total, teams: out, tx: tx };
   }
@@ -390,9 +419,29 @@ var MT = (function () {
       document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
     });
   }
+  /* ===== 사진 ↔ 명소: 파일 이름에 명소 번호를 넣어요 (DB 없음) =====
+     photo_12.webp      = 기타 (명소 없음)
+     photo_12__s20.webp = 20번 명소 (모레인 레이크) */
+  function spotsOf(dk) { return (C.SPOTS && C.SPOTS[dk]) || []; }
+  function numOf(nm) { var m = /^photo_(\d+)(?:__s\d+)?\.[a-z0-9]+$/i.exec(nm || ""); return m ? +m[1] : 0; }
+  function spotOf(nm) { var m = /^photo_\d+__s(\d+)\.[a-z0-9]+$/i.exec(nm || ""); return m ? +m[1] : null; }
+  function photoName(num, spot, ext) { return "photo_" + num + (spot != null ? "__s" + spot : "") + "." + ext; }
+  function spotInfo(dk, n) { var L = spotsOf(dk); for (var i = 0; i < L.length; i++) if (L[i][0] === n) return { i: i + 1, n: n, k: L[i][1], e: L[i][2] }; return null; }
+  function spotLabel(dk, nm) { var n = spotOf(nm); if (n == null) return "기타"; var x = spotInfo(dk, n); return x ? x.i + ". " + x.e + " " + x.k : "#" + n; }
+  /* 묶기: 기타 먼저(새로 올린 사진이 바로 보이게) → 그날 명소 순서 → 목록에 없는 번호(#n) 맨 뒤 · 사진 있는 묶음만 */
+  function groupSpots(dk, files) {
+    var groups = [], by = {};
+    function g(key, label, n) { if (!by[key]) { by[key] = { key: key, label: label, n: n, items: [] }; groups.push(by[key]); } return by[key]; }
+    g("etc", "기타", null);
+    spotsOf(dk).forEach(function (x, i) { g("s" + x[0], (i + 1) + ". " + x[2] + " " + x[1], x[0]); });
+    files.forEach(function (f) { var n = spotOf(f.name); (n == null ? by.etc : by["s" + n] || g("s" + n, "#" + n, n)).items.push(f); });
+    return groups.filter(function (x) { return x.items.length; });
+  }
+  /* 이름만 바꾸기 (명소 바꾸기 · 다시 올리지 않음) */
+  function rename(id, name) { return api(API + "/" + id + "?fields=id,name" + ALL, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: name }) }).then(function (r) { return r.json(); }); }
   restore();
   return { S: S, C: C, login: login, logout: logout, list: list, blob: blob, upload: upload, remove: remove,
-    receiptsFolder: receiptsFolder, folder: folder, toWeb: toWeb, dbLoad: dbLoad, dbUpdate: dbUpdate, settle: settle, shares: shares, byCat: byCat,
+    receiptsFolder: receiptsFolder, folder: folder, toWeb: toWeb, dbLoad: dbLoad, dbUpdate: dbUpdate, settle: settle, shares: shares, spotsOf: spotsOf, numOf: numOf, spotOf: spotOf, photoName: photoName, spotInfo: spotInfo, spotLabel: spotLabel, groupSpots: groupSpots, rename: rename, byCat: byCat,
     usd: usd, money: money, fmt: fmt, tri: tri, krw: krw, krwS: krwS, fromUSD: fromUSD, loadFx: loadFx, setDisp: setDisp, disp: function () { return DISP; }, esc: esc, errText: errText, thumb: thumb, download: download,
     isIn: function () { return !!(S.token && S.user && S.exp > Date.now()); } };
 })();
@@ -416,28 +465,43 @@ var MTUI = {
     var C = MT_CONFIG, r = MT.settle(items, pays), t3 = MT.tri(r.total), all = 0;
     items.forEach(function (it) { if (it.split !== "team") all += MT.usd(it); });
     var h = '<div class="mt-big"><span>지금까지 쓴 경비 (함께 나누는 돈)</span><b>' + MT.money(r.total) + '</b><div class="mt-tri"><span>' + t3[0] + '</span><span>' + t3[1] + '</span><span>' + t3[2] + '</span></div><small>' + items.length + "건 · 1/N " + MT.money(all) + " · 1인당 " + MT.money(all / C.PEOPLE) + (r.total - all > 0.5 ? " · 팀 몫 " + MT.money(r.total - all) : "") + "</small></div>";
-    h += '<table class="mt-tb"><tr><th>팀</th><th>낸 돈</th><th>부담</th><th>차액 · 상태</th></tr>';
+    h += '<table class="mt-tb"><tr><th>팀</th><th>낸 돈</th><th>부담</th><th>남은 돈 · 상태</th></tr>';
     Object.keys(C.TEAMS).forEach(function (k) {
-      var t = r.teams[k], d = t.net, st;
-      if (Math.abs(d) < 0.5) st = "주고받을 돈 없음";
+      var t = r.teams[k], v = t.done ? t.diff : t.left, st;
+      if (!t.has) st = "주고받을 돈 없음";
       else if (t.done) st = '<span class="mt-done">✓ 정산 완료</span>';
-      else if (Math.abs(t.left) + 0.5 < Math.abs(d)) st = (d > 0 ? "받을 돈" : "낼 돈") + " · 남은 " + MT.money(Math.abs(t.left));
-      else st = d > 0 ? "받을 돈" : "낼 돈";
-      h += '<tr' + (t.done ? ' class="mt-trdone"' : "") + '><td><b style="color:' + C.TEAMS[k].c + '">' + C.TEAMS[k].name + '</b><br><small>' + C.TEAMS[k].n + "명</small></td><td>" + MT.money(t.paid) + MT.krwS(t.paid) + "</td><td>" + MT.money(t.share) + MT.krwS(t.share) + '</td><td class="' + (t.done ? "" : d > 0.5 ? "mt-plus" : d < -0.5 ? "mt-minus" : "") + '">' + (Math.abs(d) < 0.5 ? "" : (d > 0 ? "+" : "−") + MT.money(Math.abs(d)) + MT.krwS(Math.abs(d))) + "<small>" + st + "</small></td></tr>";
+      else if (t.left > 0.5) st = "받을 돈";
+      else if (t.left < -0.5) st = "낼 돈";
+      else st = "주고받는 중";
+      if (t.has && Math.abs(t.dep) >= 0.5) st += '<span class="mt-dep">' + (t.dep > 0 ? "예비금 " + MT.money(t.dep) + " 맡김" : "예비금 " + MT.money(-t.dep) + " 보관 중") + "</span>";
+      h += '<tr' + (t.done ? ' class="mt-trdone"' : "") + '><td><b style="color:' + C.TEAMS[k].c + '">' + C.TEAMS[k].name + '</b><br><small>' + C.TEAMS[k].n + "명</small></td><td>" + MT.money(t.paid) + MT.krwS(t.paid) + "</td><td>" + MT.money(t.share) + MT.krwS(t.share) + '</td><td class="' + (t.done ? "" : v > 0.5 ? "mt-plus" : v < -0.5 ? "mt-minus" : "") + '">' + (Math.abs(v) < 0.5 ? "" : (v > 0 ? "+" : "−") + MT.money(Math.abs(v)) + MT.krwS(Math.abs(v))) + "<small>" + st + "</small></td></tr>";
     });
     h += "</table>";
     if (r.tx.length) {
       h += '<div class="mt-tx"><b>누가 누구에게</b>' + r.tx.map(function (t) {
         var done = t.left < 0.5, mine = myTeam === t.to;
+        if (t.dep && !done) return '<div class="mt-txr dep"><span>🏦 <b>예비금</b> · ' + C.TEAMS[t.from].name + "이(가) " + C.TEAMS[t.to].name + " 돈 <b>" + MT.money(t.left) + '</b> 보관 중 <span style="color:#7a6a3a;font-size:12.5px">(' + MT.krw(t.left) + ")</span>" +
+          '<small style="display:block;color:#5a4a1a">' + C.TEAMS[t.to].name + "이(가) 미리 낸 돈이에요. 앞으로 " + C.TEAMS[t.from].name + "이(가) 낸 경비의 " + C.TEAMS[t.to].name + " 몫이 여기서 자동으로 빠져요. 여행 끝에 남으면 돌려받아요.</small></span>" +
+          (mine ? '<button class="mt-btn s g" data-recv="' + t.from + ">" + t.to + '" data-amt="' + t.left + '">돌려받았어요</button>' : "") + "</div>";
         return '<div class="mt-txr' + (done ? " ok" : "") + '"><span>' + C.TEAMS[t.from].name + " → " + C.TEAMS[t.to].name + " <b>" + MT.money(done ? t.amt : t.left) + '</b> <span style="color:#7a6a3a;font-size:12.5px">(' + MT.krw(done ? t.amt : t.left) + ")</span>" +
-          (t.got > 0.5 && !done ? '<small style="display:block;color:var(--mute)">이미 받은 돈 ' + MT.money(t.got) + " · 전체 " + MT.money(t.amt) + "</small>" : "") + "</span>" +
+          (t.got > 0.5 && !done ? '<small style="display:block;color:var(--mute)">이미 받은 돈 ' + MT.money(t.got) + " · 전체 " + MT.money(t.amt) + "</small>" : "") +
+          (t.back && !done ? '<small style="display:block;color:#7a4300">먼저 보낸 돈보다 새 경비가 커져서 생긴 돈이에요 (주고받은 돈 모두 반영)</small>' : "") + "</span>" +
           (done ? '<span class="mt-done">✓ 받음</span>' : mine ? '<button class="mt-btn s" data-recv="' + t.from + ">" + t.to + '" data-amt="' + t.left + '">받았어요</button>' : '<small style="color:var(--mute)">받는 팀이 확인해요</small>') + "</div>";
       }).join("") + "</div>";
     }
+    if (myTeam && C.TEAMS[myTeam]) {
+      h += '<details class="mt-rcv"><summary>💵 받은 돈 직접 적기 (금액이 다를 때 · 예비금 포함)</summary>' +
+        '<p>등록된 사람 누구나 적을 수 있어요(누가 적었는지 기록돼요). 낼 돈보다 <b>더 많이</b> 보냈으면 남는 돈은 <b>예비금</b>이 돼요. 앞으로 받은 팀이 내는 경비에서 보낸 팀 몫이 먼저 빠져요.</p>' +
+        '<label>보낸 팀<select id="rcFrom">' + Object.keys(C.TEAMS).map(function (k) { return '<option value="' + k + '"' + (k === (myTeam === "hw" ? "lim" : "hw") ? " selected" : "") + ">" + C.TEAMS[k].name + "</option>"; }).join("") + "</select></label>" +
+        '<label>받은 팀<select id="rcTo">' + Object.keys(C.TEAMS).map(function (k) { return '<option value="' + k + '"' + (k === "yg" ? " selected" : "") + ">" + C.TEAMS[k].name + "</option>"; }).join("") + "</select></label>" +
+        '<label>받은 금액 (' + (MT.disp() === "CAD" ? "C$" : "US$") + ')<input id="rcAmt" type="number" step="0.01" inputmode="decimal" placeholder="예: 3000"></label>' +
+        '<label>메모 (선택)<input id="rcNote" placeholder="예: 호텔 몫 + 예비금"></label>' +
+        '<button class="mt-btn s" id="rcSave">받은 돈 기록</button></details>';
+    }
     if (pays && pays.length) {
       h += '<details class="mt-pays"><summary>받은 돈 기록 ' + pays.length + "건</summary>" + pays.map(function (p) {
-        return "<div>" + MT.esc((p.at || "").slice(0, 10)) + " · " + C.TEAMS[p.from].name + " → " + C.TEAMS[p.to].name + " " + MT.money(+p.amt) + " · 확인 " + MT.esc(p.by || "") +
-          (myTeam === p.to ? ' <button class="rm" data-unpay="' + MT.esc(p.id) + '">취소</button>' : "") + "</div>";
+        return "<div>" + MT.esc((p.at || "").slice(0, 10)) + " · " + C.TEAMS[p.from].name + " → " + C.TEAMS[p.to].name +  " " + MT.money(+p.amt) + ((+p.extra || 0) >= 0.5 ? " (예비금 " + MT.money(+p.extra) + " 포함)" : "") + (p.note ? " · " + MT.esc(p.note) : "") + " · 확인 " + MT.esc(p.by || "") +
+          (myTeam === p.to || (MT.S && MT.S.email && MT.S.email === p.by) ? ' <button class="rm" data-unpay="' + MT.esc(p.id) + '">취소</button>' : "") + "</div>";
       }).join("") + "</details>";
     }
     return h;
@@ -458,8 +522,18 @@ var MTUI = {
     ".mt-lock{text-align:center;padding:22px 16px;border:1px dashed #b9c7cf;border-radius:16px;background:#f7fafb}.mt-lock p{margin:6px 0 14px;color:var(--mute);font-size:14px}.mt-err{color:#a3261e;font-size:13.5px;margin-top:10px}" +
     ".mt-who{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--soft);border-radius:12px;padding:8px 12px;font-size:13.5px;margin-bottom:12px}" +
     ".mt-gal{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.mt-gal button{border:0;padding:0;background:#eef2f4;aspect-ratio:1;border-radius:8px;overflow:hidden;cursor:pointer}.mt-gal img{width:100%;height:100%;object-fit:cover;display:block}" +
+    ".mt-dep{display:block;margin-top:3px;font-size:11.5px;font-weight:800;color:#7a4300;background:#fff4cc;border-radius:8px;padding:2px 8px;max-width:100%;box-sizing:border-box;white-space:normal}.mt-txr.dep{background:#fffaf0;border-radius:10px;padding:8px;margin:4px -8px}.mt-rcv{margin:10px 0;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;font-size:14px}.mt-rcv summary{font-weight:800;cursor:pointer}.mt-rcv p{font-size:13px;color:var(--mute);margin:8px 0}.mt-rcv label{display:block;margin:6px 0;font-weight:600}.mt-rcv input,.mt-rcv select{display:block;width:100%;box-sizing:border-box;margin-top:3px;padding:9px;border:1px solid var(--line);border-radius:9px;font:inherit;background:#fff}.mt-edit{border:2px solid #0b6e75;border-radius:12px;padding:12px;margin:6px 0 10px;background:#f4fbfb;font-size:14px}.mt-edit label{display:block;margin:6px 0;font-weight:600}.mt-edit label.r{font-weight:500}.mt-edit input:not([type=radio]),.mt-edit select{display:block;width:100%;box-sizing:border-box;margin-top:3px;padding:9px;border:1px solid var(--line);border-radius:9px;font:inherit;background:#fff}" +
     ".mt-rc{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}.mt-rc .ic{flex:none;width:34px;height:34px;border-radius:9px;background:var(--soft);display:grid;place-items:center;font-size:18px}.mt-rc .tx{flex:1}.mt-rc small{display:block;color:var(--mute);font-size:12px}.mt-rc .am{font-weight:800;white-space:nowrap}" +
-    ".mt-view{position:fixed;inset:0;background:rgba(10,14,18,.94);z-index:99;display:none;flex-direction:column}.mt-view.on{display:flex}.mt-view img{flex:1;min-height:0;object-fit:contain;width:100%}.mt-view .bar{display:flex;gap:8px;justify-content:space-between;padding:12px;color:#fff;font-size:13px;align-items:center}"
+    ".mt-view{position:fixed;inset:0;background:rgba(10,14,18,.94);z-index:99;display:none;flex-direction:column}.mt-view.on{display:flex}.mt-view img{flex:1;min-height:0;object-fit:contain;width:100%}.mt-view .bar{display:flex;gap:8px;justify-content:space-between;padding:12px;color:#fff;font-size:13px;align-items:center}" +
+    /* 명소 묶음 · 명소 고르기 */
+    ".mt-sg{grid-column:1/-1;display:flex;align-items:baseline;gap:6px;margin:8px 0 1px;font-size:13.5px;font-weight:800;color:#0b6e75;aspect-ratio:auto!important;background:none!important;cursor:default!important;overflow:visible!important}.mt-sg small{font-weight:500;color:var(--mute)}.mt-sg.etc{color:#6b6253}" +
+    ".mt-sl{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.6));color:#fff;font-size:10.5px;font-weight:700;padding:10px 5px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}" +
+    ".mt-spick{position:fixed;inset:0;background:rgba(15,20,35,.6);z-index:120;display:flex;align-items:center;justify-content:center;padding:14px}" +
+    ".mt-spw{background:#fff;border-radius:14px;width:min(96vw,520px);max-height:88vh;display:flex;flex-direction:column;overflow:hidden}.mt-spw h3{margin:0;padding:14px 16px 4px;font-size:16px}.mt-spw .hint{margin:0;padding:0 16px 8px;font-size:12.5px;color:var(--mute)}" +
+    ".mt-spl{overflow:auto;padding:0 10px 6px;flex:1}.mt-spr{display:flex;align-items:center;gap:8px;padding:9px 8px;border-radius:9px;cursor:pointer;border:1px solid transparent;font-size:14.5px}.mt-spr input{margin:0}.mt-spr.on{background:#e3f4f5;border-color:#a9d6d9}" +
+    ".mt-spr i{flex:0 0 22px;height:22px;border-radius:50%;background:#0b7a83;color:#fff;font-style:normal;font-weight:700;font-size:11.5px;display:flex;align-items:center;justify-content:center}.mt-spr small{color:var(--mute);font-size:12px;margin-left:auto}" +
+    ".mt-spb{display:flex;justify-content:flex-end;gap:8px;padding:10px 14px;border-top:1px solid var(--line)}" +
+    ".mt-schips{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 6px}.mt-schips a{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:3px 9px;text-decoration:none;color:var(--ink);background:#fff}.mt-schips a.z{color:#a3aeb5;border-style:dashed}.mt-schips a b{color:#0b7a83;margin-left:3px}"
 };
 
 /* ===== upload.html ===== */
@@ -583,29 +657,47 @@ var MTUI = {
     $("bList").innerHTML = items.length ? items.map(function (it) {
       var c = C.CATS[it.cat] || C.CATS.etc, t = C.TEAMS[it.payer] || { name: it.payer }, mine = it.by === MT.S.email;
       return '<div class="mt-rc"><span class="ic">' + c.ic + '</span><span class="tx">' + MT.esc(it.title) + "<small>" + MT.esc(it.date) + " · " + MT.esc(t.name) + " 결제 · " + (it.split === "team" ? '<b style="color:#7a4300">' + (it.for || []).map(function (k) { return C.TEAMS[k] ? C.TEAMS[k].name : k; }).join("·") + " 몫</b> · " : "1/N · ") + MT.esc(it.by || "") + (it.note ? " · " + MT.esc(it.note) : "") + "</small>" +
-        (mine ? '<button class="rm" data-del="' + it.id + '">지우기</button>' : "") + '</span><span class="am">' + MT.money(+it.amount, it.cur) + (MT.disp() !== (it.cur || "USD") ? '<small style="display:block;font-weight:500;color:var(--mute);font-size:11.5px">≈ ' + MT.money(MT.usd(it)) + "</small>" : "") + '<small class="mt-krw">≈ ' + MT.krw(MT.usd(it)) + "</small>" + "</span>" +
+        (it.edits && it.edits.length ? '<small style="color:#7a4300">고침: ' + MT.esc(it.edits[it.edits.length - 1].by) + " · " + MT.esc((it.edits[it.edits.length - 1].at || "").slice(0, 10)) + "</small>" : "") +
+        '<button class="rm" data-edit="' + it.id + '" style="color:#0b6e75">고치기</button>' + (mine ? '<button class="rm" data-del="' + it.id + '">지우기</button>' : "") + '</span><span class="am">' + MT.money(+it.amount, it.cur) + (MT.disp() !== (it.cur || "USD") ? '<small style="display:block;font-weight:500;color:var(--mute);font-size:11.5px">≈ ' + MT.money(MT.usd(it)) + "</small>" : "") + '<small class="mt-krw">≈ ' + MT.krw(MT.usd(it)) + "</small>" + "</span>" +
         (it.receiptId ? ' <button class="mt-btn s g" data-rid="' + MT.esc(it.receiptId) + '" data-rn="' + MT.esc(it.receiptName || "receipt") + '">영수증</button>' : "") + "</div>";
     }).join("") : '<p class="lead" style="margin:0">아직 올린 경비가 없어요.</p>';
   }
   $("bSettle").onclick = function (e) {
     var b = e.target.closest("[data-recv]"), x = e.target.closest("[data-unpay]");
+    if (e.target.id === "rcSave") {
+      var me = $("rcTo").value, from = $("rcFrom").value, v = +$("rcAmt").value, note = $("rcNote").value.trim();
+      if (!MT.S.user) return;
+      if (from === me) { alert("보낸 팀과 받은 팀이 같아요."); return; }
+      if (!(v > 0)) { alert("받은 금액을 적어 주세요."); return; }
+      var amtU = Math.round(MT.usd({ amount: v, cur: MT.disp() }) * 100) / 100;
+      var owed = 0; MT.settle(DATA, PAYS).tx.forEach(function (t) { if (t.from === from && t.to === me && !t.dep) owed += t.left; });
+      owed = Math.round(owed * 100) / 100;
+      var extra = Math.max(0, Math.round((amtU - owed) * 100) / 100);
+      var msg = C.TEAMS[from].name + "에게서 " + MT.money(amtU) + " (" + MT.krw(amtU) + ") 받음\n· 낼 돈 정산: " + MT.money(Math.min(amtU, owed)) + (extra >= 0.5 ? "\n· 남는 " + MT.money(extra) + " → 예비금 (" + C.TEAMS[me].name + " 보관)" : amtU + 0.5 < owed ? "\n· 아직 남은 낼 돈: " + MT.money(owed - amtU) : "") + "\n(적는 사람: " + MT.S.email + ")\n\n이대로 기록할까요?";
+      if (!confirm(msg)) return;
+      e.target.disabled = true;
+      MT.dbUpdate(function (d) { d.pays = d.pays || []; d.pays.push({ id: Date.now().toString(36), from: from, to: me, amt: amtU, extra: extra >= 0.5 ? extra : 0, note: note, by: MT.S.email, at: new Date().toISOString() }); })
+        .then(function (d) { DATA = d.items; PAYS = d.pays || []; render(); }).catch(function (er) { e.target.disabled = false; alert(MT.errText(er)); });
+      return;
+    }
     if (b) {
       var pr = b.dataset.recv.split(">"), amt = +b.dataset.amt;
       if (!MT.S.user || MT.S.user.team !== pr[1]) return;
-      if (!confirm(C.TEAMS[pr[0]].name + "에게서 " + MT.money(amt) + " (" + MT.krw(amt) + ") 받은 게 맞나요?\n정산 완료로 바뀌어요.")) return;
+      if (!confirm(C.TEAMS[pr[0]].name + "에게서 " + MT.money(amt) + " (" + MT.krw(amt) + ") " + (b.textContent.indexOf("돌려") >= 0 ? "돌려받은" : "받은") + " 게 맞나요?\n정산 완료로 바뀌어요.")) return;
       b.disabled = true;
       MT.dbUpdate(function (d) { d.pays = d.pays || []; d.pays.push({ id: Date.now().toString(36), from: pr[0], to: pr[1], amt: amt, by: MT.S.email, at: new Date().toISOString() }); })
         .then(function (d) { DATA = d.items; PAYS = d.pays || []; render(); }).catch(function (er) { b.disabled = false; alert(MT.errText(er)); });
     }
     if (x) {
-      var p = PAYS.filter(function (q) { return q.id === x.dataset.unpay; })[0]; if (!p || !MT.S.user || MT.S.user.team !== p.to) return;
+      var p = PAYS.filter(function (q) { return q.id === x.dataset.unpay; })[0]; if (!p || !MT.S.user || (MT.S.user.team !== p.to && MT.S.email !== p.by)) return;
       if (!confirm("이 받은 돈 기록을 취소할까요?")) return;
-      MT.dbUpdate(function (d) { d.pays = (d.pays || []).filter(function (q) { return !(q.id === p.id && q.to === MT.S.user.team); }); })
+      MT.dbUpdate(function (d) { d.pays = (d.pays || []).filter(function (q) { return q.id !== p.id; }); })
         .then(function (d) { DATA = d.items; PAYS = d.pays || []; render(); }).catch(function (er) { alert(MT.errText(er)); });
     }
   };
   $("bList").onclick = function (e) {
-    var r = e.target.closest("[data-rid]"), d = e.target.closest("[data-del]");
+    var r = e.target.closest("[data-rid]"), d = e.target.closest("[data-del]"), ed = e.target.closest("[data-edit]");
+    if (ed) { editOpen(ed.dataset.edit, ed.closest(".mt-rc")); return; }
     if (r) MT.download({ id: r.dataset.rid, name: r.dataset.rn }).catch(function (er) { alert(MT.errText(er)); });
     if (d) {
       var it = DATA.filter(function (x) { return x.id === d.dataset.del; })[0]; if (!it) return;
@@ -616,10 +708,48 @@ var MTUI = {
         .catch(function (er) { alert(MT.errText(er)); });
     }
   };
+  /* 경비 고치기: 등록된 사람 누구나 · 낸 팀 · 나누기 · 금액 · 제목. 바꾼 기록은 it.edits 에 남아요 */
+  function editOpen(id, row) {
+    var old = document.querySelector(".mt-edit"); if (old) { var same = old.dataset.id === id; old.remove(); if (same) return; }
+    var it = DATA.filter(function (x) { return x.id === id; })[0]; if (!it) return;
+    var T = Object.keys(C.TEAMS), forT = (it.for || []).slice(), mode = it.split === "team" ? "team" : "all";
+    var box = document.createElement("div"); box.className = "mt-edit"; box.dataset.id = id;
+    box.innerHTML = '<b>경비 고치기</b><small style="display:block;color:var(--mute);margin:2px 0 8px">영수증은 그대로 두고 아래만 바꿔요. 누가 고쳤는지 기록돼요.</small>' +
+      '<label>제목<input id="eTitle" value="' + MT.esc(it.title) + '"></label>' +
+      '<label>금액 (' + MT.esc(it.cur || "USD") + ')<input id="eAmt" type="number" step="0.01" inputmode="decimal" value="' + MT.esc(it.amount) + '"></label>' +
+      '<label>실제로 낸 팀<select id="ePayer">' + T.map(function (k) { return '<option value="' + k + '"' + (k === it.payer ? " selected" : "") + ">" + C.TEAMS[k].name + " (" + C.TEAMS[k].n + "명)</option>"; }).join("") + "</select></label>" +
+      '<div style="margin:8px 0 4px;font-weight:700">나누기</div>' +
+      '<label class="r"><input type="radio" name="eMode" value="all"' + (mode === "all" ? " checked" : "") + '> 6명 모두 · 1/N</label>' +
+      '<label class="r"><input type="radio" name="eMode" value="team"' + (mode === "team" ? " checked" : "") + '> 특정 팀 몫</label>' +
+      '<div class="chips" id="eFor" style="margin:6px 0 0 24px;' + (mode === "team" ? "" : "display:none") + '">' + T.map(function (k) { return '<button type="button" data-t="' + k + '" class="' + (forT.indexOf(k) >= 0 ? "on" : "") + '">' + C.TEAMS[k].name + "</button>"; }).join("") + "</div>" +
+      '<div class="mt-err" id="eErr" style="display:none"></div>' +
+      '<div style="display:flex;gap:8px;margin-top:10px"><button class="mt-btn s" id="eSave">저장</button><button class="mt-btn s g" id="eX">닫기</button></div>';
+    row.after(box);
+    box.querySelectorAll("input[name=eMode]").forEach(function (r) { r.onchange = function () { mode = r.value; box.querySelector("#eFor").style.display = mode === "team" ? "" : "none"; }; });
+    box.querySelector("#eFor").onclick = function (e) { var b = e.target.closest("[data-t]"); if (!b) return; var k = b.dataset.t, i = forT.indexOf(k); if (i >= 0) forT.splice(i, 1); else forT.push(k); b.classList.toggle("on", i < 0); };
+    box.querySelector("#eX").onclick = function () { box.remove(); };
+    box.querySelector("#eSave").onclick = function () {
+      var er = box.querySelector("#eErr"), amt = +box.querySelector("#eAmt").value, payer = box.querySelector("#ePayer").value, title = box.querySelector("#eTitle").value.trim();
+      function bad(m) { er.textContent = m; er.style.display = "block"; }
+      if (!title) return bad("제목을 적어 주세요.");
+      if (!(amt > 0)) return bad("금액을 확인해 주세요.");
+      if (mode === "team" && !forT.length) return bad("누구 몫인지 팀을 골라 주세요.");
+      if (mode === "team" && forT.length === 1 && forT[0] === payer) return bad("낸 팀 자기 몫만이면 나눌 돈이 없어요. 다른 팀을 골라 주세요.");
+      var sb = this; sb.disabled = true;
+      MT.dbUpdate(function (db) {
+        var x = db.items.filter(function (q) { return q.id === id; })[0]; if (!x) throw new Error("이미 지워진 경비예요.");
+        x.edits = x.edits || [];
+        x.edits.push({ by: MT.S.email, at: new Date().toISOString(), before: { title: x.title, amount: x.amount, payer: x.payer, split: x.split, for: x.for || null } });
+        x.title = title; x.amount = Math.round(amt * 100) / 100; x.payer = payer;
+        if (mode === "team") { x.split = "team"; x.for = forT.slice(); } else { x.split = "1/N"; delete x.for; }
+      }).then(function (db) { DATA = db.items; PAYS = db.pays || []; render(); cats(); })
+        .catch(function (e) { sb.disabled = false; bad(MT.errText(e)); });
+    };
+  }
   /* 사진 */
   /* 사진 크게 보기 */
   var view = document.createElement("div"); view.className = "mt-view";
-  view.innerHTML = '<div class="bar"><span id="vName"></span><span><button class="mt-btn s g" id="vDel" style="display:none;color:#b3261e">지우기</button> <button class="mt-btn s g" id="vDl">내려받기</button> <button class="mt-btn s g" id="vX">닫기</button></span></div><img id="vImg" alt="">';
+  view.innerHTML = '<div class="bar"><span><b id="vSpot" style="display:block;font-size:14px"></b><span id="vName" style="opacity:.7"></span></span><span style="text-align:right"><button class="mt-btn s g" id="vSp" style="display:none">📍 명소</button> <button class="mt-btn s g" id="vDel" style="display:none;color:#b3261e">지우기</button> <button class="mt-btn s g" id="vDl">내려받기</button> <button class="mt-btn s g" id="vX">닫기</button></span></div><img id="vImg" alt="">';
   document.body.appendChild(view);
   var curF = null;
   view.querySelector("#vX").onclick = function () { view.classList.remove("on"); };
@@ -628,7 +758,37 @@ var MTUI = {
     var f = curF; if (!f || !confirm(f.name + " 를 지울까요? (Drive 휴지통으로 가요)")) return;
     MT.remove(f.id).then(function () { view.classList.remove("on"); photos(); }).catch(function (e) { alert(MT.errText(e)); });
   };
-  function openPhoto(f) { view.querySelector("#vDel").style.display = f.owners && f.owners[0] && f.owners[0].emailAddress === MT.S.email ? "" : "none"; curF = f; var im = view.querySelector("#vImg"); im.removeAttribute("src"); view.querySelector("#vName").textContent = f.name; MT.thumb(im, f, 1600); view.classList.add("on"); }
+  view.querySelector("#vSp").onclick = function () {
+    var f = curF; if (!f || !f._dk) return;
+    var keep = MT.numOf(f.name); if (!keep) { alert("photo_번호 형식이 아닌 사진은 명소를 붙일 수 없어요."); return; }
+    chooseSpot(f._dk, "명소 바꾸기 · " + f.name, MT.spotOf(f.name)).then(function (v) {
+      if (v === undefined) return;
+      var ext = (f.name.split(".").pop() || "webp").toLowerCase(), nn = MT.photoName(keep, v, ext); if (nn === f.name) return;
+      return MT.rename(f.id, nn).then(function () {
+        f.name = nn; view.querySelector("#vName").textContent = nn; view.querySelector("#vSpot").textContent = "📍 " + MT.spotLabel(f._dk, nn);
+        var d = C.DAYS.filter(function (x) { return x.k === f._dk; })[0]; if (d) loadDay(d, C.DAYS.indexOf(d));
+      });
+    }).catch(function (e) { alert(MT.errText(e)); });
+  };
+  /* 명소 고르기 · resolve: null = 기타, 숫자 = 명소 번호, undefined = 취소 */
+  var lastSpot = {};
+  function chooseSpot(dk, title, cur) {
+    return new Promise(function (res) {
+      var L = MT.spotsOf(dk), sel = cur !== undefined ? cur : (lastSpot[dk] !== undefined ? lastSpot[dk] : null);
+      var box = document.createElement("div"); box.className = "mt-spick";
+      box.innerHTML = '<div class="mt-spw"><h3>' + MT.esc(title) + '</h3><p class="hint">이 사진은 어디서 찍었나요? 여행 페이지에서 날짜 · 명소별로 묶여 보여요.</p><div class="mt-spl">' +
+        '<label class="mt-spr' + (sel == null ? " on" : "") + '"><input type="radio" name="mtsp" value=""' + (sel == null ? " checked" : "") + '><b>기타</b><small>길 · 차 안 · 식사 등</small></label>' +
+        L.map(function (x, i) { return '<label class="mt-spr' + (sel === x[0] ? " on" : "") + '"><input type="radio" name="mtsp" value="' + x[0] + '"' + (sel === x[0] ? " checked" : "") + '><i>' + (i + 1) + "</i><b>" + x[2] + " " + MT.esc(x[1]) + "</b></label>"; }).join("") +
+        '</div><div class="mt-spb"><button type="button" class="mt-btn s g" data-x="no">취소</button><button type="button" class="mt-btn s" data-x="ok">확인</button></div></div>';
+      document.body.appendChild(box);
+      box.querySelectorAll("input[name=mtsp]").forEach(function (r) { r.onchange = function () { box.querySelectorAll(".mt-spr").forEach(function (l) { l.classList.toggle("on", l.querySelector("input").checked); }); }; });
+      function close(v) { box.remove(); res(v); }
+      box.querySelector("[data-x=no]").onclick = function () { close(undefined); };
+      box.querySelector("[data-x=ok]").onclick = function () { var r = box.querySelector("input[name=mtsp]:checked"), v = r && r.value !== "" ? +r.value : null; if (cur === undefined) lastSpot[dk] = v; close(v); };
+      box.onclick = function (e) { if (e.target === box) close(undefined); };
+    });
+  }
+  function openPhoto(f) { view.querySelector("#vSp").style.display = f._dk ? "" : "none"; view.querySelector("#vSpot").textContent = f._dk ? "📍 " + MT.spotLabel(f._dk, f.name) : ""; view.querySelector("#vDel").style.display = f.owners && f.owners[0] && f.owners[0].emailAddress === MT.S.email ? "" : "none"; curF = f; var im = view.querySelector("#vImg"); im.removeAttribute("src"); view.querySelector("#vName").textContent = f.name; MT.thumb(im, f, 1600); view.classList.add("on"); }
   /* ===== 날짜별 사진 ===== */
   var DAYF = {};   /* day k -> files */
   function dayBar() {
@@ -651,16 +811,20 @@ var MTUI = {
     var add = document.createElement("label"); add.className = "add"; add.innerHTML = '<b>＋</b>사진 추가<input type="file" accept="image/*,video/*" multiple>';
     add.querySelector("input").onchange = function () { var fl = Array.prototype.slice.call(this.files); this.value = ""; if (fl.length) upDay(d, n, fl); };
     G.appendChild(add);
-    fs.forEach(function (f) { G.appendChild(tile(f)); });
+    MT.groupSpots(d.k, fs).forEach(function (g) {
+      var h = document.createElement("div"); h.className = "mt-sg" + (g.key === "etc" ? " etc" : ""); h.innerHTML = "📍 " + MT.esc(g.label) + " <small>" + g.items.length + "장</small>"; G.appendChild(h);
+      g.items.forEach(function (f) { G.appendChild(tile(f)); });
+    });
   }
   function loadDay(d, n) {
     return MT.folder(d.k).then(function (id) { return MT.list(id); }).then(function (fs) {
       fs = fs.filter(function (f) { return /^(image|video)\//.test(f.mimeType); });
       fs.sort(function (a, b) { var x = num(a.name), y = num(b.name); return x && y ? x - y : (x ? -1 : y ? 1 : a.name.localeCompare(b.name)); });
+      fs.forEach(function (f) { f._dk = d.k; });
       DAYF[d.k] = fs; drawDay(d, n); dayBar();
     });
   }
-  function num(nm) { var m = /^photo_(\d+)\./i.exec(nm || ""); return m ? +m[1] : 0; }
+  function num(nm) { return MT.numOf(nm); }
   function photos() {
     $("dDays").innerHTML = C.DAYS.map(function (d) { return '<section class="mt-day" id="day-' + d.k + '"><p class="lead">불러오는 중…</p></section>'; }).join("");
     dayBar();
@@ -675,6 +839,12 @@ var MTUI = {
     }).catch(function () {});
   }
   function upDay(d, n, fl) {
+    chooseSpot(d.k, "D" + (n + 1) + " " + d.d + " · " + fl.length + "장 · 명소 고르기").then(function (spot) {
+      if (spot === undefined) { msg("pMsg", "올리기를 취소했어요."); return; }
+      upDay2(d, n, fl, spot);
+    });
+  }
+  function upDay2(d, n, fl, spot) {
     var ok = 0, bad = 0, next = (DAYF[d.k] || []).reduce(function (m, f) { return Math.max(m, num(f.name)); }, 0);
     prog("pProg", 2); $("pMsg").scrollIntoView({ block: "nearest" });
     MT.folder(d.k).then(function (fid) {
@@ -682,12 +852,12 @@ var MTUI = {
         return p.then(function () {
           msg("pMsg", "D" + (n + 1) + " " + d.d + " · 올리는 중 " + (i + 1) + " / " + fl.length, true);
           var go = /^video\//.test(f.type) ? Promise.resolve({ blob: f, ext: (f.name.split(".").pop() || "mp4").toLowerCase() }) : MT.toWeb(f);
-          return go.then(function (r) { next++; return MT.upload(r.blob, fid, "photo_" + next + "." + r.ext); })
+          return go.then(function (r) { next++; return MT.upload(r.blob, fid, MT.photoName(next, spot, r.ext)); })
             .then(function () { ok++; }).catch(function (e) { bad++; if (String(e.message) === "LOGIN") throw e; });
         }).then(function () { prog("pProg", Math.round((i + 1) / fl.length * 100)); });
       }, Promise.resolve());
     })
-      .then(function () { msg("pMsg", "✓ D" + (n + 1) + " " + d.d + "에 " + ok + "장 올렸어요" + (bad ? " · " + bad + "장 실패" : ""), !bad); return loadDay(d, n); })
+      .then(function () { msg("pMsg", "✓ D" + (n + 1) + " " + d.d + " · " + (spot == null ? "기타" : MT.spotLabel(d.k, MT.photoName(1, spot, "webp"))) + "에 " + ok + "장 올렸어요" + (bad ? " · " + bad + "장 실패" : ""), !bad); return loadDay(d, n); })
       .catch(function (e) { msg("pMsg", MT.errText(e)); if (String(e.message) === "LOGIN") gate(MT.errText(e)); })
       .then(function () { setTimeout(function () { prog("pProg", null); }, 800); });
   }
